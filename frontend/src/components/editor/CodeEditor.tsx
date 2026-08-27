@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Editor from '@monaco-editor/react';
 import {
   Play,
@@ -33,7 +33,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
   themeMode = 'slate',
   onSelectSnippet
 }) => {
-  const [dropdownOpen, setDropdownOpen] = React.useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const snippets = [
     {
@@ -67,75 +67,84 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
   ];
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden bg-slate-950">
+    <div className="flex-1 min-h-0 flex flex-col h-full bg-slate-950 relative w-full overflow-hidden">
       {/* Editor Top Toolbar */}
-      <div className="h-11 px-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
-        <div className="flex items-center gap-2">
+      <div className="h-11 px-2 sm:px-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-1.5 shrink-0 relative z-30 select-none">
+        <div className="flex items-center gap-1.5 min-w-0">
           {/* Snippet Picker Dropdown */}
           <div className="relative">
             <button
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="flex items-center gap-2 bg-slate-800 hover:bg-slate-750 border border-slate-700 px-2.5 py-1 rounded-lg text-xs text-slate-200 transition-colors"
+              aria-expanded={dropdownOpen}
+              aria-haspopup="true"
+              className="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-750 border border-slate-700 px-2 py-1 rounded-lg text-xs text-slate-200 transition-colors"
             >
-              <Code2 className="w-3.5 h-3.5 text-indigo-400" />
-              <span className="font-semibold max-w-[150px] sm:max-w-[200px] truncate">
+              <Code2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+              <span className="font-semibold max-w-[100px] sm:max-w-[150px] md:max-w-[190px] truncate">
                 {activeSnippetName}
               </span>
-              <ChevronDown className="w-3 h-3 text-slate-400" />
+              <ChevronDown className="w-3 h-3 text-slate-400 shrink-0" />
             </button>
 
             {dropdownOpen && (
-              <div className="absolute left-0 mt-2 w-72 bg-slate-800 border border-slate-700 rounded-xl shadow-2xl z-50 p-1.5 space-y-1">
-                <div className="px-2 py-1 text-[10px] text-slate-400 uppercase font-bold tracking-wider">
-                  Preset C# Snippets
+              <>
+                {/* Backdrop to close dropdown on click outside */}
+                <div
+                  className="fixed inset-0 z-40 bg-black/10"
+                  onClick={() => setDropdownOpen(false)}
+                />
+                <div className="absolute left-0 top-full mt-1.5 w-72 sm:w-80 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl z-50 p-1.5 space-y-1 snippet-dropdown-menu animate-in fade-in slide-in-from-top-1 duration-150">
+                  <div className="px-2 py-1 text-[10px] text-slate-400 uppercase font-bold tracking-wider border-b border-slate-800/80 mb-1">
+                    Preset C# Snippets
+                  </div>
+                  {snippets.map((snip, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => {
+                        onSelectSnippet(snip.code, snip.name);
+                        setDropdownOpen(false);
+                      }}
+                      className="w-full text-left px-2.5 py-2 rounded-lg text-xs text-slate-200 hover:bg-indigo-600 hover:text-white transition-colors truncate"
+                    >
+                      {snip.name}
+                    </button>
+                  ))}
                 </div>
-                {snippets.map((snip, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => {
-                      onSelectSnippet(snip.code, snip.name);
-                      setDropdownOpen(false);
-                    }}
-                    className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-slate-200 hover:bg-indigo-600 hover:text-white transition-colors truncate"
-                  >
-                    {snip.name}
-                  </button>
-                ))}
-              </div>
+              </>
             )}
           </div>
 
           <button
             onClick={onResetCode}
             title="Reset to starter snippet"
-            className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition-colors"
+            className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition-colors shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
         </div>
 
         {/* Run Button & Shortcut Tip */}
-        <div className="flex items-center gap-2">
-          <span className="hidden sm:inline text-[10px] text-slate-500 font-mono">
-            Ctrl + Enter to Run
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="hidden xl:inline text-[10px] text-slate-500 font-mono whitespace-nowrap">
+            Ctrl+Enter
           </span>
 
           <button
             onClick={onRunCode}
             disabled={isRunning}
             title="Execute C# Code (Ctrl + Enter)"
-            className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white px-4 py-1.5 rounded-xl text-xs font-bold shadow-md shadow-emerald-600/30 transition-all hover:scale-105"
+            className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white px-3 py-1 rounded-xl text-xs font-bold shadow-md shadow-emerald-600/30 transition-all shrink-0 hover:scale-105"
           >
-            <Play className={`w-3.5 h-3.5 fill-white ${isRunning ? 'animate-spin' : ''}`} />
-            <span>{isRunning ? "Running..." : "Run"}</span>
+            <Play className={`w-3.5 h-3.5 fill-white shrink-0 ${isRunning ? 'animate-spin' : ''}`} />
+            <span>{isRunning ? "..." : "Run"}</span>
           </button>
         </div>
       </div>
 
       {/* Monaco Code Editor */}
-      <div className="flex-1 overflow-hidden">
+      <div className="flex-1 min-h-[280px] overflow-hidden w-full">
         <Editor
-          height="100%"
+          height="500px"
           language="csharp"
           theme={themeMode === 'light' ? 'vs' : 'vs-dark'}
           value={code}
@@ -148,10 +157,13 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
             automaticLayout: true,
             padding: { top: 12, bottom: 12 },
             lineNumbers: 'on',
+            lineNumbersMinChars: 3,
+            lineDecorationsWidth: 4,
+            glyphMargin: false,
             renderLineHighlight: 'all',
             tabSize: 4,
             bracketPairColorization: { enabled: true },
-            wordWrap: 'on'
+            wordWrap: 'on',
           }}
         />
       </div>

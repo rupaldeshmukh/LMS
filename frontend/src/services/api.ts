@@ -10,9 +10,15 @@ import {
 import { simulateExecution, simulateCodeAnalysis } from './simulator';
 import { initialModulesData, studentPersonasData } from '../data/curriculumData';
 
-const API_BASE = 'http://localhost:5000/api';
+// Supports ASP.NET Core default port 5191 or 5000
+const API_BASE = 'http://localhost:5191/api';
 
-async function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutMs = 4000): Promise<Response> {
+let backendOffline = false;
+
+async function fetchWithFastTimeout(url: string, options: RequestInit = {}, timeoutMs = 600): Promise<Response> {
+  if (backendOffline) {
+    throw new Error("Backend marked offline");
+  }
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -21,6 +27,9 @@ async function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutM
     return response;
   } catch (err) {
     clearTimeout(id);
+    backendOffline = true;
+    // Re-check backend after 30 seconds
+    setTimeout(() => { backendOffline = false; }, 30000);
     throw err;
   }
 }
@@ -28,38 +37,38 @@ async function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutM
 export const ApiService = {
   async getModules(): Promise<CourseModule[]> {
     try {
-      const res = await fetchWithTimeout(`${API_BASE}/curriculum/modules`);
+      const res = await fetchWithFastTimeout(`${API_BASE}/curriculum/modules`);
       if (res.ok) return await res.json();
     } catch {
-      // Backend not running, use embedded curriculum
+      // Backend offline, fallback to curriculum data instantly
     }
     return initialModulesData;
   },
 
   async runCode(code: string): Promise<ExecutionResult> {
     try {
-      const res = await fetchWithTimeout(`${API_BASE}/codeexecution/run`, {
+      const res = await fetchWithFastTimeout(`${API_BASE}/codeexecution/run`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ code })
-      }, 6000);
+      }, 800);
 
       if (res.ok) {
         return await res.json();
       }
-    } catch (e) {
-      console.warn("Backend API unreachable, using client-side execution simulation.", e);
+    } catch {
+      // Client-side Roslyn Simulator instant fallback
     }
     return simulateExecution(code);
   },
 
   async analyzeCode(code: string): Promise<CodeAnalysisResult> {
     try {
-      const res = await fetchWithTimeout(`${API_BASE}/codeexecution/analyze`, {
+      const res = await fetchWithFastTimeout(`${API_BASE}/codeexecution/analyze`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ code })
-      });
+      }, 500);
 
       if (res.ok) {
         return await res.json();
@@ -72,7 +81,7 @@ export const ApiService = {
 
   async getUserProfile(userId = 'user_alex'): Promise<UserProfile> {
     try {
-      const res = await fetchWithTimeout(`${API_BASE}/user/profile?userId=${userId}`);
+      const res = await fetchWithFastTimeout(`${API_BASE}/user/profile?userId=${userId}`, {}, 400);
       if (res.ok) return await res.json();
     } catch {
       // Fallback
@@ -88,10 +97,10 @@ export const ApiService = {
       totalXp: persona.totalXp,
       currentStreak: persona.streakDays,
       bestStreak: 12,
-      completedLessonIds: ['mod1_less1'],
-      completedQuizIds: ['mod1_q1'],
-      completedChallengeIds: ['mod1_dd1'],
-      bookmarkedLessonIds: ['mod2_less1', 'mod5_less1'],
+      completedLessonIds: ['ch1_less1'],
+      completedQuizIds: ['ch1_quiz'],
+      completedChallengeIds: ['ch1_challenge'],
+      bookmarkedLessonIds: ['ch2_less1', 'ch5_less1'],
       badges: [
         { id: 'badge_first_code', title: 'First Execution', description: 'Run your very first C# program in the online coding editor.', icon: '⚡', category: 'Basics', xpReward: 50, isUnlocked: true, criteria: 'Execute code 1 time' },
         { id: 'badge_stack_master', title: 'Stack Master', description: 'Complete the Stack vs Heap memory allocation lesson.', icon: '📚', category: 'Memory', xpReward: 100, isUnlocked: false, criteria: 'Finish Module 2 Lesson 1' },
@@ -115,11 +124,11 @@ export const ApiService = {
 
   async updateProgress(params: { userId?: string; lessonId?: string; quizId?: string; challengeId?: string; xpEarned: number }): Promise<UserProfile> {
     try {
-      const res = await fetchWithTimeout(`${API_BASE}/user/progress`, {
+      const res = await fetchWithFastTimeout(`${API_BASE}/user/progress`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(params)
-      });
+      }, 400);
       if (res.ok) return await res.json();
     } catch {
       // Fallback
@@ -142,7 +151,7 @@ export const ApiService = {
 
   async getLeaderboard(): Promise<LeaderboardEntry[]> {
     try {
-      const res = await fetchWithTimeout(`${API_BASE}/leaderboard`);
+      const res = await fetchWithFastTimeout(`${API_BASE}/leaderboard`, {}, 400);
       if (res.ok) return await res.json();
     } catch {
       // Fallback
@@ -159,7 +168,7 @@ export const ApiService = {
 
   async getPersonas(): Promise<StudentPersona[]> {
     try {
-      const res = await fetchWithTimeout(`${API_BASE}/user/personas`);
+      const res = await fetchWithFastTimeout(`${API_BASE}/user/personas`, {}, 400);
       if (res.ok) return await res.json();
     } catch {
       // Fallback
@@ -169,11 +178,11 @@ export const ApiService = {
 
   async loginMicrosoft(email: string, name: string): Promise<UserProfile> {
     try {
-      const res = await fetchWithTimeout(`${API_BASE}/auth/microsoft-login`, {
+      const res = await fetchWithFastTimeout(`${API_BASE}/auth/microsoft-login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, userName: name })
-      });
+      }, 500);
       if (res.ok) {
         const data = await res.json();
         return data.profile;

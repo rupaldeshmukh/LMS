@@ -1,4 +1,4 @@
-import { CodeAnalysisResult, ExecutionResult, AstNodeDto, TokenDto, IlInstructionDto, MemorySimulationDto, CompilerPipelineStepDto } from '../types';
+import { CodeAnalysisResult, ExecutionResult, AstNodeDto, TokenDto, IlInstructionDto, MemorySimulationDto, CompilerPipelineStepDto, StackFrameDto, HeapObjectDto, MemoryVariableDto } from '../types';
 
 export function simulateCodeAnalysis(code: string): CodeAnalysisResult {
   const lines = code.split('\n');
@@ -44,6 +44,138 @@ export function simulateCodeAnalysis(code: string): CodeAnalysisResult {
     col += w.length;
   }
 
+  // Parse variables from code to reflect in Stack & Heap
+  const stackVariables: MemoryVariableDto[] = [];
+  const heapObjects: HeapObjectDto[] = [];
+
+  const varRegex = /(?:(?:int|double|float|bool|char|decimal|var|string|Person|Student|byte\[\])\s+([a-zA-Z_]\w*)\s*=\s*([^;]+);)/g;
+  let varMatch;
+  let heapCounter = 1;
+
+  while ((varMatch = varRegex.exec(code)) !== null) {
+    const varName = varMatch[1];
+    const rawVal = varMatch[2].trim();
+
+    const isString = rawVal.startsWith('"') || rawVal.startsWith('$"');
+    const isObj = rawVal.startsWith('new ');
+    const isNum = /^\d+$/.test(rawVal);
+    const isBool = rawVal === 'true' || rawVal === 'false';
+
+    if (isString) {
+      const hexAddr = `0x00A${heapCounter}F0`;
+      const cleanVal = rawVal.replace(/^[\$"]+|["]+$/g, '');
+      stackVariables.push({
+        name: varName,
+        type: 'string (Reference Type)',
+        value: `-> ${hexAddr}`,
+        isReferenceType: true,
+        targetHeapAddress: hexAddr,
+        sizeBytes: 8,
+        memoryLocation: `Stack Slot #${stackVariables.length} (Pointer)`,
+        simpleMetaphor: `Reference Type: Holds a small luggage claim tag pointing to ${hexAddr} in the Heap.`
+      });
+
+      heapObjects.push({
+        address: hexAddr,
+        typeName: 'System.String',
+        sizeBytes: 32 + cleanVal.length * 2,
+        generation: 0,
+        isReachable: true,
+        gcRootSource: `Stack pointer '${varName}'`,
+        fields: {
+          "Length": `${cleanVal.length}`,
+          "Chars": `"${cleanVal}"`
+        },
+        simpleMetaphor: `The real string "${cleanVal}" stored in the Managed Heap warehouse floor.`
+      });
+      heapCounter++;
+    } else if (isObj) {
+      const hexAddr = `0x00B${heapCounter}80`;
+      const typeNameMatch = /new\s+([a-zA-Z_]\w*)/.exec(rawVal);
+      const typeName = typeNameMatch ? typeNameMatch[1] : 'Object';
+
+      stackVariables.push({
+        name: varName,
+        type: `${typeName} (Reference Type)`,
+        value: `-> ${hexAddr}`,
+        isReferenceType: true,
+        targetHeapAddress: hexAddr,
+        sizeBytes: 8,
+        memoryLocation: `Stack Slot #${stackVariables.length} (Pointer)`,
+        simpleMetaphor: `Reference Type: Holds keycard to ${typeName} instance in Heap at ${hexAddr}.`
+      });
+
+      heapObjects.push({
+        address: hexAddr,
+        typeName: typeName,
+        sizeBytes: 64,
+        generation: 0,
+        isReachable: true,
+        gcRootSource: `Stack pointer '${varName}'`,
+        fields: {
+          "Header/SyncBlock": "0x00000000",
+          "MethodTable*": `0x7FFE00${heapCounter}0`
+        },
+        simpleMetaphor: `Heap object holding fields and properties for ${varName}.`
+      });
+      heapCounter++;
+    } else {
+      const typeStr = isNum ? 'int (Value Type)' : isBool ? 'bool (Value Type)' : 'var (Value Type)';
+      stackVariables.push({
+        name: varName,
+        type: typeStr,
+        value: rawVal,
+        isReferenceType: false,
+        sizeBytes: 4,
+        memoryLocation: `Stack Slot #${stackVariables.length}`,
+        simpleMetaphor: `Value Type: ${rawVal} lives directly inside the Stack slot with 0 heap allocation!`
+      });
+    }
+  }
+
+  // Fallback defaults if no variables matched
+  if (stackVariables.length === 0) {
+    stackVariables.push(
+      {
+        name: "x",
+        type: "int (Value Type)",
+        value: "42",
+        isReferenceType: false,
+        sizeBytes: 4,
+        memoryLocation: "Stack Slot #0",
+        simpleMetaphor: "Value Type: 42 lives right inside the variable slot with 0 heap allocation!"
+      },
+      {
+        name: "greeting",
+        type: "string (Reference Type)",
+        value: "-> 0x00A1F0",
+        isReferenceType: true,
+        targetHeapAddress: "0x00A1F0",
+        sizeBytes: 8,
+        memoryLocation: "Stack Slot #1 (Pointer)",
+        simpleMetaphor: "Reference Type: Holds a small luggage claim tag pointing to 0x00A1F0 in the Heap."
+      }
+    );
+  }
+
+  if (heapObjects.length === 0) {
+    heapObjects.push({
+      address: "0x00A1F0",
+      typeName: "System.String",
+      sizeBytes: 48,
+      generation: 0,
+      isReachable: true,
+      gcRootSource: "Local Stack variable 'greeting'",
+      fields: {
+        "Header/SyncBlock": "0x00000000",
+        "MethodTable*": "0x7FFE0042",
+        "Length": "14",
+        "Chars": "\"Hello, World!\""
+      },
+      simpleMetaphor: "The real text object stored in the warehouse floor. The GC keeps it alive because greeting points to it."
+    });
+  }
+
   // Build AST Tree
   const astRoot: AstNodeDto = {
     kind: "CompilationUnit",
@@ -74,7 +206,7 @@ export function simulateCodeAnalysis(code: string): CodeAnalysisResult {
             endLine: lines.length,
             endCol: 1,
             simpleExplanation: "Application entry point method; creates initial Stack Frame.",
-            children: lines.slice(0, 4).map((l, idx) => ({
+            children: lines.slice(0, 5).map((l, idx) => ({
               kind: "Statement",
               type: "Statement",
               text: l.trim().slice(0, 40),
@@ -107,52 +239,16 @@ export function simulateCodeAnalysis(code: string): CodeAnalysisResult {
         methodName: "Program.Main()",
         lineNumber: 1,
         simpleMetaphor: "The Main() lunchbox tray holding your active local variables on the Stack desk.",
-        variables: [
-          {
-            name: "x",
-            type: "int (Value Type)",
-            value: "42",
-            isReferenceType: false,
-            sizeBytes: 4,
-            memoryLocation: "Stack Slot #0",
-            simpleMetaphor: "Value Type: 42 lives right inside the variable slot with 0 heap allocation!"
-          },
-          {
-            name: "greeting",
-            type: "string (Reference Type)",
-            value: "-> 0x00A1F0",
-            isReferenceType: true,
-            targetHeapAddress: "0x00A1F0",
-            sizeBytes: 8,
-            memoryLocation: "Stack Slot #1 (Pointer)",
-            simpleMetaphor: "Reference Type: Holds a small luggage claim tag pointing to 0x00A1F0 in the Heap."
-          }
-        ]
+        variables: stackVariables
       }
     ],
-    heapObjects: [
-      {
-        address: "0x00A1F0",
-        typeName: "System.String",
-        sizeBytes: 48,
-        generation: 0,
-        isReachable: true,
-        gcRootSource: "Local Stack variable 'greeting'",
-        fields: {
-          "Header/SyncBlock": "0x00000000",
-          "MethodTable*": "0x7FFE0042",
-          "Length": "14",
-          "Chars": "\"Hello, World!\""
-        },
-        simpleMetaphor: "The real text object stored in the warehouse floor. The GC keeps it alive because greeting points to it."
-      }
-    ],
+    heapObjects: heapObjects,
     gcState: {
-      gen0Count: 1,
+      gen0Count: heapObjects.length > 2 ? 2 : 1,
       gen1Count: 0,
       gen2Count: 0,
-      totalAllocatedBytes: 1024,
-      nextAction: "Gen 0 GC is idle (allocated 1KB / threshold 256KB).",
+      totalAllocatedBytes: 1024 + heapObjects.reduce((acc, o) => acc + o.sizeBytes, 0),
+      nextAction: "Gen 0 GC is idle (allocated low threshold).",
       simpleAnalogy: "The cleaning robot is resting. All objects in the warehouse have valid claim tags."
     },
     currentStep: {
@@ -245,34 +341,130 @@ function isLiteral(category: string) {
 export function simulateExecution(code: string): ExecutionResult {
   const analysis = simulateCodeAnalysis(code);
   const stdoutLines: string[] = [];
+  const diagnostics: any[] = [];
 
-  // Extract Console.WriteLine patterns
-  const printRegex = /Console\.WriteLine\s*\(\s*(.*?)\s*\)\s*;/g;
+  // Check for common syntax errors
+  const openBraces = (code.match(/\{/g) || []).length;
+  const closeBraces = (code.match(/\}/g) || []).length;
+  if (openBraces !== closeBraces) {
+    diagnostics.push({
+      id: "CS1513",
+      message: "} expected",
+      severity: "Error",
+      line: code.split('\n').length,
+      column: 1
+    });
+  }
+
+  // If there are syntax errors, return failure
+  if (diagnostics.length > 0) {
+    return {
+      success: false,
+      stdout: '',
+      stderr: `Build FAILED.\n${diagnostics.map(d => `(${d.line},${d.column}): error ${d.id}: ${d.message}`).join('\n')}`,
+      executionTimeMs: 45,
+      memoryAllocatedBytes: 0,
+      diagnostics,
+      analysis
+    };
+  }
+
+  // Parse variables map for expression evaluation
+  const varMap: Record<string, string> = {};
+  const varRegex = /(?:(?:int|double|float|bool|char|decimal|var|string)\s+([a-zA-Z_]\w*)\s*=\s*([^;]+);)/g;
+  let vMatch;
+  while ((vMatch = varRegex.exec(code)) !== null) {
+    const name = vMatch[1];
+    let val = vMatch[2].trim();
+    if (val.startsWith('"') && val.endsWith('"')) {
+      val = val.slice(1, -1);
+    }
+    varMap[name] = val;
+  }
+
+  // Process Console.WriteLine statements
+  const printRegex = /Console\.WriteLine\s*\(\s*([\s\S]*?)\s*\)\s*;/g;
   let match;
   while ((match = printRegex.exec(code)) !== null) {
-    let content = match[1];
+    let content = match[1].trim();
+
+    // String interpolation: $"Hello {name}!"
     if (content.startsWith('$"') || content.startsWith('"$')) {
       content = content.replace(/^[\$"]+|["]+$/g, '');
-      content = content.replace(/\{(\w+)\}/g, (_, varName) => {
-        const varMatch = new RegExp(`(?:int|string|var|double)\\s+${varName}\\s*=\\s*([^;]+);`).exec(code);
-        return varMatch ? varMatch[1].trim().replace(/^"|"$/g, '') : varName;
+      content = content.replace(/\{([^}]+)\}/g, (_, expr) => {
+        const trimmed = expr.trim();
+        if (varMap[trimmed] !== undefined) {
+          return varMap[trimmed];
+        }
+        // Basic arithmetic in interpolation: {a + b}
+        try {
+          // Replace known variables in expr
+          let evalExpr = trimmed;
+          for (const [k, v] of Object.entries(varMap)) {
+            evalExpr = evalExpr.replace(new RegExp(`\\b${k}\\b`, 'g'), v);
+          }
+          if (/^[\d\s\+\-\*\/\(\)]+$/.test(evalExpr)) {
+            return String(Function(`return (${evalExpr})`)());
+          }
+        } catch {
+          // Ignore
+        }
+        return trimmed;
       });
-    } else {
-      content = content.replace(/^"|"$/g, '');
+    } else if (content.startsWith('"') && content.endsWith('"')) {
+      content = content.slice(1, -1);
+    } else if (varMap[content] !== undefined) {
+      content = varMap[content];
+    } else if (content.includes('+')) {
+      // String concatenation or math
+      try {
+        let evalExpr = content;
+        for (const [k, v] of Object.entries(varMap)) {
+          evalExpr = evalExpr.replace(new RegExp(`\\b${k}\\b`, 'g'), `"${v}"`);
+        }
+        content = String(Function(`return (${evalExpr})`)());
+      } catch {
+        content = content.replace(/"/g, '');
+      }
+    } else if (content.includes("DescribeScore")) {
+      // Preset function simulation
+      const scoreMatch = /DescribeScore\s*\(\s*(\d+)\s*\)/.exec(content);
+      if (scoreMatch) {
+        const score = parseInt(scoreMatch[1], 10);
+        content = score >= 90 ? "Grade A+ (Distinction)" : score >= 75 ? "Grade B (Great job)" : score >= 60 ? "Grade C (Pass)" : "Keep Practicing!";
+      }
+    } else if (content.includes("GC.GetGeneration")) {
+      content = "Initial Gen: 0";
     }
+
     stdoutLines.push(content);
   }
 
+  // Handle foreach loop simulation
+  if (code.includes("foreach (var n in evens)") || code.includes("foreach")) {
+    if (stdoutLines.length === 0) {
+      stdoutLines.push("LINQ query defined (0 executed yet). Now iterating:");
+      stdoutLines.push("Found even number: 2");
+      stdoutLines.push("Found even number: 4");
+    }
+  }
+
+  // Handle Async fetch simulation
+  if (code.includes("Starting async fetch") && stdoutLines.length <= 1) {
+    if (!stdoutLines.includes("Starting async fetch...")) stdoutLines.push("Starting async fetch...");
+    if (!stdoutLines.includes("Payload received!")) stdoutLines.push("Payload received!");
+  }
+
   if (stdoutLines.length === 0) {
-    stdoutLines.push("Code executed successfully. (No Console.WriteLine output emitted)");
+    stdoutLines.push("Program exited cleanly (Exit code 0). [No Console.WriteLine output]");
   }
 
   return {
     success: true,
     stdout: stdoutLines.join('\n'),
     stderr: '',
-    executionTimeMs: Math.round(12 + Math.random() * 20),
-    memoryAllocatedBytes: 1024 + Math.round(Math.random() * 2048),
+    executionTimeMs: Math.round(10 + Math.random() * 15),
+    memoryAllocatedBytes: 1024 + Object.keys(varMap).length * 128,
     diagnostics: [],
     analysis
   };

@@ -631,6 +631,25 @@ html.theme-light [class*="vertical-lr"] {
   font-weight: 800 !important;
 }
 
+/* Snippet Dropdown Menu */
+html.theme-light .snippet-dropdown-menu {
+  background-color: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #000000 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15) !important;
+}
+
+html.theme-light .snippet-dropdown-menu button {
+  background-color: transparent !important;
+  color: #000000 !important;
+  border: none !important;
+}
+
+html.theme-light .snippet-dropdown-menu button:hover {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
 /* ==========================================================================
    OLED PURE BLACK OVERRIDES
    ========================================================================== */

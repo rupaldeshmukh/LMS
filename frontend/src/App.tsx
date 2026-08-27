@@ -26,6 +26,7 @@ import { BadgeCabinet } from './components/gamification/BadgeCabinet';
 import { LeaderboardModal } from './components/gamification/LeaderboardModal';
 import { MicrosoftAuthModal } from './components/auth/MicrosoftAuthModal';
 import { simulateCodeAnalysis } from './services/simulator';
+import { initialModulesData } from './data/curriculumData';
 import { ThemeMode } from './types';
 
 export const App: React.FC = () => {
@@ -53,11 +54,12 @@ export const App: React.FC = () => {
   const [isPrintMode, setIsPrintMode] = useState(false);
 
   // Editor & Execution State
-  const [editorCode, setEditorCode] = useState<string>('');
-  const [activeSnippetName, setActiveSnippetName] = useState<string>('Lesson Starter Code');
+  const defaultStarter = initialModulesData[0]?.lessons[0]?.starterCode || `using System;\n\nclass Program\n{\n    static void Main()\n    {\n        string name = "Alex";\n        int streak = 5;\n        Console.WriteLine($"Hello, {name}! Current streak: {streak} days.");\n    }\n}`;
+  const [editorCode, setEditorCode] = useState<string>(defaultStarter);
+  const [activeSnippetName, setActiveSnippetName] = useState<string>('Ch 1 Lesson 1 (Starter)');
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [executionResult, setExecutionResult] = useState<ExecutionResult | null>(null);
-  const [analysisResult, setAnalysisResult] = useState<CodeAnalysisResult>(() => simulateCodeAnalysis(''));
+  const [analysisResult, setAnalysisResult] = useState<CodeAnalysisResult>(() => simulateCodeAnalysis(defaultStarter));
 
   // Visualizer View Mode: Simple (Metaphors) vs Advanced (Technical CLR)
   const [viewMode, setViewMode] = useState<'simple' | 'advanced'>('simple');
@@ -337,8 +339,8 @@ export const App: React.FC = () => {
         }
         /* COLUMN 3: C# Code Studio */
         editorCol={
-          <div className="h-full flex flex-col overflow-hidden">
-            <div className="flex-1 overflow-hidden">
+          <div className="h-full flex flex-col min-h-0">
+            <div className="flex-1 min-h-0 flex flex-col relative">
               <CodeEditor
                 code={editorCode}
                 themeMode={themeMode}
@@ -367,6 +369,7 @@ export const App: React.FC = () => {
             <ConsoleOutput
               result={executionResult}
               isRunning={isRunning}
+              onRunCode={handleRunCode}
             />
           </div>
         }

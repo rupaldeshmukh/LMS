@@ -8,17 +8,20 @@ import {
   AlertTriangle,
   XCircle,
   Copy,
-  Check
+  Check,
+  Play
 } from 'lucide-react';
 
 interface ConsoleOutputProps {
   result: ExecutionResult | null;
   isRunning: boolean;
+  onRunCode?: () => void;
 }
 
 export const ConsoleOutput: React.FC<ConsoleOutputProps> = ({
   result,
-  isRunning
+  isRunning,
+  onRunCode
 }) => {
   const [copied, setCopied] = React.useState(false);
 
@@ -87,8 +90,19 @@ export const ConsoleOutput: React.FC<ConsoleOutputProps> = ({
             Roslyn is compiling C# code to CIL bytecode and invoking RyuJIT execution engine...
           </div>
         ) : !result ? (
-          <div className="text-slate-600 italic">
-            Click "Run C# Code" to execute in the virtual sandbox and view real-time stdout.
+          <div className="flex flex-col items-start gap-2.5 text-slate-400 py-1">
+            <p className="text-slate-400 text-xs">
+              Click <span className="font-bold text-emerald-400">"Run"</span> above or press <kbd className="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-[10px] text-slate-300 font-mono">Ctrl + Enter</kbd> to execute in the virtual sandbox and view real-time stdout.
+            </p>
+            {onRunCode && (
+              <button
+                onClick={onRunCode}
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 hover:text-white border border-emerald-500/40 rounded-lg text-xs font-semibold cursor-pointer transition-all hover:scale-105"
+              >
+                <Play className="w-3 h-3 fill-emerald-400 text-emerald-400" />
+                <span>Click here to Run C# Code</span>
+              </button>
+            )}
           </div>
         ) : (
           <>

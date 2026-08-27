@@ -222,7 +222,7 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
       </div>
 
       {/* Main 4-Column Workspace Grid */}
-      <div className="flex-1 flex flex-col md:flex-row overflow-hidden relative w-full">
+      <div className="flex-1 flex flex-col md:flex-row overflow-x-auto overflow-y-hidden relative w-full">
         {/* =========================================================================
             COLUMN 1: CONTENT (Modules & Syllabus Tree / Index Sidebar)
            ========================================================================= */}
@@ -233,8 +233,8 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
                 maximizedCol === 'content' || openCount === 1
                   ? 'flex-1 w-full'
                   : openCount === 4
-                  ? 'w-full md:w-72 lg:w-80 md:shrink-0'
-                  : 'flex-1 min-w-[280px]'
+                  ? 'w-full md:w-60 lg:w-64 md:shrink-0'
+                  : 'flex-1 min-w-[240px]'
               }`}
             >
               {/* Column 1 Header */}
@@ -291,8 +291,8 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
         {maximizedCol === 'none' || maximizedCol === 'theory' ? (
           isTheoryOpen ? (
             <div
-              className={`flex flex-col h-full border-b md:border-b-0 md:border-r border-slate-800 bg-slate-900/70 transition-all flex-1 min-w-0 ${
-                maximizedCol === 'theory' || openCount === 1 ? 'w-full' : ''
+              className={`flex flex-col h-full border-b md:border-b-0 md:border-r border-slate-800 bg-slate-900/70 transition-all flex-1 min-w-[280px] lg:min-w-[320px] ${
+                maximizedCol === 'theory' || openCount === 1 ? 'w-full flex-1' : ''
               }`}
             >
               {/* Column 2 Header */}
@@ -349,8 +349,8 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
         {maximizedCol === 'none' || maximizedCol === 'editor' ? (
           isEditorOpen ? (
             <div
-              className={`flex flex-col h-full border-b md:border-b-0 md:border-r border-slate-800 bg-slate-950 transition-all flex-1 min-w-0 ${
-                maximizedCol === 'editor' || openCount === 1 ? 'w-full' : ''
+              className={`flex flex-col h-full border-b md:border-b-0 md:border-r border-slate-800 bg-slate-950 transition-all flex-[1.4] min-w-[360px] lg:min-w-[420px] ${
+                maximizedCol === 'editor' || openCount === 1 ? 'w-full flex-1' : ''
               }`}
             >
               {/* Column 3 Header */}
@@ -378,7 +378,7 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
               </div>
 
               {/* Column 3 Body */}
-              <div className="flex-1 overflow-hidden flex flex-col">
+              <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
                 {editorCol}
               </div>
             </div>
@@ -407,8 +407,8 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
         {maximizedCol === 'none' || maximizedCol === 'runtime' ? (
           isRuntimeOpen ? (
             <div
-              className={`flex flex-col h-full bg-slate-950 transition-all flex-1 min-w-0 ${
-                maximizedCol === 'runtime' || openCount === 1 ? 'w-full' : ''
+              className={`flex flex-col h-full bg-slate-950 transition-all flex-1 min-w-[280px] lg:min-w-[320px] ${
+                maximizedCol === 'runtime' || openCount === 1 ? 'w-full flex-1' : ''
               }`}
             >
               {/* Column 4 Header */}
