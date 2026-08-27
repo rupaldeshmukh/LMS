@@ -12,8 +12,7 @@ import {
   Laptop,
   Sparkles,
   BookMarked,
-  Terminal,
-  Activity
+  Terminal
 } from 'lucide-react';
 
 export type WorkspacePreset = 'all' | 'study' | 'dev' | 'runtime' | 'editor-only';
@@ -82,6 +81,15 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
   const toggleMaximize = (col: 'content' | 'theory' | 'editor' | 'runtime') => {
     setMaximizedCol(prev => (prev === col ? 'none' : col));
   };
+
+  // Count open columns to dynamically distribute flex
+  const openCols = [
+    isContentOpen && 'content',
+    isTheoryOpen && 'theory',
+    isEditorOpen && 'editor',
+    isRuntimeOpen && 'runtime'
+  ].filter(Boolean);
+  const openCount = openCols.length;
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden bg-slate-950">
@@ -214,7 +222,7 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
       </div>
 
       {/* Main 4-Column Workspace Grid */}
-      <div className="flex-1 flex flex-col md:flex-row overflow-hidden relative">
+      <div className="flex-1 flex flex-col md:flex-row overflow-hidden relative w-full">
         {/* =========================================================================
             COLUMN 1: CONTENT (Modules & Syllabus Tree / Index Sidebar)
            ========================================================================= */}
@@ -222,9 +230,11 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
           isContentOpen ? (
             <div
               className={`flex flex-col h-full border-b md:border-b-0 md:border-r border-slate-800 bg-slate-900 transition-all ${
-                maximizedCol === 'content'
-                  ? 'w-full'
-                  : 'w-full md:w-72 lg:w-80 shrink-0'
+                maximizedCol === 'content' || openCount === 1
+                  ? 'flex-1 w-full'
+                  : openCount === 4
+                  ? 'w-full md:w-72 lg:w-80 md:shrink-0'
+                  : 'flex-1 min-w-[280px]'
               }`}
             >
               {/* Column 1 Header */}
@@ -280,10 +290,8 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
         {maximizedCol === 'none' || maximizedCol === 'theory' ? (
           isTheoryOpen ? (
             <div
-              className={`flex flex-col h-full border-b md:border-b-0 md:border-r border-slate-800 bg-slate-900/70 transition-all ${
-                maximizedCol === 'theory'
-                  ? 'w-full'
-                  : 'flex-1 min-w-[280px]'
+              className={`flex flex-col h-full border-b md:border-b-0 md:border-r border-slate-800 bg-slate-900/70 transition-all flex-1 min-w-0 ${
+                maximizedCol === 'theory' || openCount === 1 ? 'w-full' : ''
               }`}
             >
               {/* Column 2 Header */}
@@ -339,10 +347,8 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
         {maximizedCol === 'none' || maximizedCol === 'editor' ? (
           isEditorOpen ? (
             <div
-              className={`flex flex-col h-full border-b md:border-b-0 md:border-r border-slate-800 bg-slate-950 transition-all ${
-                maximizedCol === 'editor'
-                  ? 'w-full'
-                  : 'flex-1 min-w-[320px]'
+              className={`flex flex-col h-full border-b md:border-b-0 md:border-r border-slate-800 bg-slate-950 transition-all flex-1 min-w-0 ${
+                maximizedCol === 'editor' || openCount === 1 ? 'w-full' : ''
               }`}
             >
               {/* Column 3 Header */}
@@ -398,10 +404,8 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
         {maximizedCol === 'none' || maximizedCol === 'runtime' ? (
           isRuntimeOpen ? (
             <div
-              className={`flex flex-col h-full bg-slate-950 transition-all ${
-                maximizedCol === 'runtime'
-                  ? 'w-full'
-                  : 'flex-1 min-w-[300px]'
+              className={`flex flex-col h-full bg-slate-950 transition-all flex-1 min-w-0 ${
+                maximizedCol === 'runtime' || openCount === 1 ? 'w-full' : ''
               }`}
             >
               {/* Column 4 Header */}

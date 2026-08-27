@@ -78,7 +78,7 @@ export const ModuleSidebar: React.FC<ModuleSidebarProps> = ({
   });
 
   return (
-    <div className="w-full sm:w-80 bg-slate-900 border-r border-slate-800 flex flex-col h-full shrink-0">
+    <div className="w-full bg-slate-900 flex flex-col h-full">
       {/* Search & Header */}
       <div className="p-3 border-b border-slate-800 space-y-2">
         <div className="relative">
