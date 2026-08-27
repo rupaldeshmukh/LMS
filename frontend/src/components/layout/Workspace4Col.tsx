@@ -268,11 +268,12 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
             </div>
           ) : (
             /* Collapsed Column 1 Strip */
-            <div className="hidden md:flex flex-col items-center py-3 px-1 bg-slate-900 border-r border-slate-800 select-none shrink-0 w-9 hover:bg-slate-850 transition-colors">
+            <div className="hidden md:flex flex-col items-center py-4 px-1 bg-slate-900 border-r border-slate-800 select-none shrink-0 w-9 hover:bg-slate-850 transition-colors collapsed-column-strip cursor-pointer" onClick={() => setIsContentOpen(true)}>
               <button
-                onClick={() => setIsContentOpen(true)}
+                onClick={(e) => { e.stopPropagation(); setIsContentOpen(true); }}
                 title="Expand 1. Content & Curriculum"
-                className="flex flex-col items-center gap-3 text-slate-400 hover:text-indigo-400"
+                aria-label="Expand 1. Content & Curriculum"
+                className="flex flex-col items-center gap-3 text-slate-400 hover:text-indigo-400 w-full collapsed-strip-btn"
               >
                 <ChevronRight className="w-4 h-4 text-indigo-400" />
                 <BookOpen className="w-3.5 h-3.5" />
@@ -325,11 +326,12 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
             </div>
           ) : (
             /* Collapsed Column 2 Strip */
-            <div className="hidden md:flex flex-col items-center py-3 px-1 bg-slate-900 border-r border-slate-800 select-none shrink-0 w-9 hover:bg-slate-850 transition-colors">
+            <div className="hidden md:flex flex-col items-center py-4 px-1 bg-slate-900 border-r border-slate-800 select-none shrink-0 w-9 hover:bg-slate-850 transition-colors collapsed-column-strip cursor-pointer" onClick={() => setIsTheoryOpen(true)}>
               <button
-                onClick={() => setIsTheoryOpen(true)}
+                onClick={(e) => { e.stopPropagation(); setIsTheoryOpen(true); }}
                 title="Expand 2. Learning Area & Theory"
-                className="flex flex-col items-center gap-3 text-slate-400 hover:text-blue-400"
+                aria-label="Expand 2. Learning Area & Theory"
+                className="flex flex-col items-center gap-3 text-slate-400 hover:text-blue-400 w-full collapsed-strip-btn"
               >
                 <ChevronRight className="w-4 h-4 text-blue-400" />
                 <Layers className="w-3.5 h-3.5" />
@@ -382,11 +384,12 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
             </div>
           ) : (
             /* Collapsed Column 3 Strip */
-            <div className="hidden md:flex flex-col items-center py-3 px-1 bg-slate-900 border-r border-slate-800 select-none shrink-0 w-9 hover:bg-slate-850 transition-colors">
+            <div className="hidden md:flex flex-col items-center py-4 px-1 bg-slate-900 border-r border-slate-800 select-none shrink-0 w-9 hover:bg-slate-850 transition-colors collapsed-column-strip cursor-pointer" onClick={() => setIsEditorOpen(true)}>
               <button
-                onClick={() => setIsEditorOpen(true)}
+                onClick={(e) => { e.stopPropagation(); setIsEditorOpen(true); }}
                 title="Expand 3. C# Code Studio"
-                className="flex flex-col items-center gap-3 text-slate-400 hover:text-emerald-400"
+                aria-label="Expand 3. C# Code Studio"
+                className="flex flex-col items-center gap-3 text-slate-400 hover:text-emerald-400 w-full collapsed-strip-btn"
               >
                 <ChevronRight className="w-4 h-4 text-emerald-400" />
                 <Code2 className="w-3.5 h-3.5" />
@@ -439,11 +442,12 @@ export const Workspace4Col: React.FC<Workspace4ColProps> = ({
             </div>
           ) : (
             /* Collapsed Column 4 Strip */
-            <div className="hidden md:flex flex-col items-center py-3 px-1 bg-slate-900 select-none shrink-0 w-9 hover:bg-slate-850 transition-colors">
+            <div className="hidden md:flex flex-col items-center py-4 px-1 bg-slate-900 select-none shrink-0 w-9 hover:bg-slate-850 transition-colors collapsed-column-strip cursor-pointer" onClick={() => setIsRuntimeOpen(true)}>
               <button
-                onClick={() => setIsRuntimeOpen(true)}
+                onClick={(e) => { e.stopPropagation(); setIsRuntimeOpen(true); }}
                 title="Expand 4. Behind the Scene"
-                className="flex flex-col items-center gap-3 text-slate-400 hover:text-purple-400"
+                aria-label="Expand 4. Behind the Scene"
+                className="flex flex-col items-center gap-3 text-slate-400 hover:text-purple-400 w-full collapsed-strip-btn"
               >
                 <ChevronLeft className="w-4 h-4 text-purple-400" />
                 <Cpu className="w-3.5 h-3.5" />

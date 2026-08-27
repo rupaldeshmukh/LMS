@@ -274,6 +274,19 @@ html.theme-light [class*="bg-purple-100"] * {
   stroke: #581c87 !important;
 }
 
+/* Header Studio Tag (Interactive C# Studio) */
+html.theme-light .header-studio-tag,
+html.theme-light [class*="bg-indigo-950"] {
+  background-color: #f3e8ff !important;
+  color: #581c87 !important;
+  border: 1.5px solid #d8b4fe !important;
+  font-weight: 700 !important;
+}
+html.theme-light .header-studio-tag *,
+html.theme-light [class*="bg-indigo-950"] * {
+  color: #581c87 !important;
+}
+
 /* Direct Tag Hover Inverts Cleanly */
 html.theme-light .tag:hover,
 html.theme-light .tag:focus-visible {
@@ -589,6 +602,30 @@ html.theme-light a:focus-visible * {
 }
 
 /* Collapsed Side Strips */
+html.theme-light .collapsed-column-strip {
+  background-color: #ffffff !important;
+  border-right: 1.5px solid #cbd5e1 !important;
+}
+
+html.theme-light .collapsed-strip-btn,
+.collapsed-strip-btn {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 8px 2px !important;
+}
+
+html.theme-light .collapsed-column-strip:hover {
+  background-color: #000000 !important;
+}
+
+html.theme-light .collapsed-column-strip:hover .collapsed-strip-btn,
+html.theme-light .collapsed-column-strip:hover .collapsed-strip-btn * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
 html.theme-light [class*="vertical-lr"] {
   color: #000000 !important;
   font-weight: 800 !important;

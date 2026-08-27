@@ -56,7 +56,7 @@ export const Header: React.FC<HeaderProps> = ({
             <h1 className="font-bold text-sm sm:text-base tracking-tight text-white flex items-center gap-1.5">
               .NET <span className={isLight ? "text-slate-900 font-extrabold" : "text-indigo-400"}>LearnLab</span>
             </h1>
-            <span className="hidden md:inline bg-indigo-950 text-indigo-300 text-[10px] font-semibold px-2 py-0.2 rounded-full border border-indigo-700/50">
+            <span className="hidden md:inline bg-indigo-100 dark:bg-indigo-950 text-indigo-950 dark:text-indigo-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-indigo-300 dark:border-indigo-700/50 header-studio-tag">
               Interactive C# Studio
             </span>
           </div>

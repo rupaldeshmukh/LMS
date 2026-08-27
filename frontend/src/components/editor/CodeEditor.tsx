@@ -123,10 +123,11 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
           <button
             onClick={onRunCode}
             disabled={isRunning}
+            title="Execute C# Code (Ctrl + Enter)"
             className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white px-4 py-1.5 rounded-xl text-xs font-bold shadow-md shadow-emerald-600/30 transition-all hover:scale-105"
           >
             <Play className={`w-3.5 h-3.5 fill-white ${isRunning ? 'animate-spin' : ''}`} />
-            <span>{isRunning ? "Compiling..." : "Run C# Code"}</span>
+            <span>{isRunning ? "Running..." : "Run"}</span>
           </button>
         </div>
       </div>
