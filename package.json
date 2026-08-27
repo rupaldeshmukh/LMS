@@ -1,0 +1,12 @@
+{
+  "name": "dotnet-learnlab-workspace",
+  "version": "1.0.0",
+  "description": "Interactive C# and .NET Learning Portal Virtual Classroom",
+  "scripts": {
+    "start": "powershell -ExecutionPolicy Bypass -File ./start.ps1",
+    "start:bat": "cmd /c start.bat",
+    "start:sh": "bash start.sh",
+    "build": "cd frontend && npm run build && cd ../backend/DotnetLearnPortal.Api && dotnet build",
+    "test": "cd backend/DotnetLearnPortal.Tests && dotnet test"
+  }
+}
