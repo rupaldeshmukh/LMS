@@ -54,6 +54,8 @@ export const App: React.FC = () => {
 
   // Visualizer View Mode: Simple (Metaphors) vs Advanced (Technical CLR)
   const [viewMode, setViewMode] = useState<'simple' | 'advanced'>('simple');
+  // Right Studio Layout: Split (Editor + Runtime), Editor Only, or Visualizer Only
+  const [studioLayout, setStudioLayout] = useState<'split' | 'editor' | 'visualizer'>('split');
 
   // Load initial data
   useEffect(() => {
@@ -269,7 +271,7 @@ export const App: React.FC = () => {
         <SplitView
           leftTitle="Learning Area & Theory"
           rightTitle="Behind-the-Scenes & C# Studio"
-          defaultRatio={0.48}
+          defaultRatio={0.46}
           leftPane={
             <div className="h-full overflow-y-auto">
               {learningTab === 'lesson' && currentLesson && (
@@ -324,48 +326,102 @@ export const App: React.FC = () => {
           }
           rightPane={
             <div className="h-full flex flex-col overflow-hidden">
-              {/* Upper Section: Monaco C# Editor & Behind-the-Scenes Split or Tabs */}
-              <div className="flex-1 flex flex-col lg:flex-row overflow-hidden border-b border-slate-800">
-                {/* C# Code Editor */}
-                <div className="flex-1 flex flex-col overflow-hidden border-b lg:border-b-0 lg:border-r border-slate-800">
-                  <CodeEditor
-                    code={editorCode}
-                    onChange={(val) => {
-                      setEditorCode(val);
-                      setAnalysisResult(simulateCodeAnalysis(val));
-                    }}
-                    onRunCode={handleRunCode}
-                    onResetCode={() => {
-                      if (currentLesson?.starterCode) {
-                        setEditorCode(currentLesson.starterCode);
-                        setAnalysisResult(simulateCodeAnalysis(currentLesson.starterCode));
-                      }
-                    }}
-                    isRunning={isRunning}
-                    activeSnippetName={activeSnippetName}
-                    onSelectSnippet={(snipCode, name) => {
-                      setEditorCode(snipCode);
-                      setActiveSnippetName(name);
-                      setAnalysisResult(simulateCodeAnalysis(snipCode));
-                    }}
-                  />
+              {/* Studio Layout Control Header */}
+              <div className="h-9 px-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                <div className="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[11px]">
+                  <button
+                    onClick={() => setStudioLayout('split')}
+                    className={`px-2.5 py-0.5 rounded-md font-semibold transition-all ${
+                      studioLayout === 'split'
+                        ? 'bg-indigo-600 text-white shadow-xs'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    Split Studio
+                  </button>
+                  <button
+                    onClick={() => setStudioLayout('editor')}
+                    className={`px-2.5 py-0.5 rounded-md font-semibold transition-all ${
+                      studioLayout === 'editor'
+                        ? 'bg-indigo-600 text-white shadow-xs'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    C# Editor Only
+                  </button>
+                  <button
+                    onClick={() => setStudioLayout('visualizer')}
+                    className={`px-2.5 py-0.5 rounded-md font-semibold transition-all ${
+                      studioLayout === 'visualizer'
+                        ? 'bg-indigo-600 text-white shadow-xs'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    Behind-the-Scenes Only
+                  </button>
                 </div>
 
-                {/* Behind-the-Scenes Runtime & Memory Visualizer */}
-                <div className="flex-1 flex flex-col overflow-hidden bg-slate-950">
-                  <BehindTheScenesView
-                    analysis={analysisResult}
-                    viewMode={viewMode}
-                    onToggleViewMode={setViewMode}
-                  />
-                </div>
+                <span className="text-[10px] text-slate-500 font-mono hidden sm:inline">
+                  Roslyn Compiler & CoreCLR RyuJIT Virtual Runtime
+                </span>
               </div>
 
-              {/* Lower Section: Real-time Live Console Output */}
-              <ConsoleOutput
-                result={executionResult}
-                isRunning={isRunning}
-              />
+              {/* Upper Section: Monaco C# Editor & Behind-the-Scenes */}
+              <div className="flex-1 flex flex-col xl:flex-row overflow-hidden border-b border-slate-800">
+                {/* C# Code Editor (Shown in 'split' or 'editor' layout) */}
+                {studioLayout !== 'visualizer' && (
+                  <div
+                    className={`flex flex-col overflow-hidden border-b xl:border-b-0 ${
+                      studioLayout === 'split' ? 'flex-1 xl:border-r border-slate-800' : 'w-full flex-1'
+                    }`}
+                  >
+                    <CodeEditor
+                      code={editorCode}
+                      onChange={(val) => {
+                        setEditorCode(val);
+                        setAnalysisResult(simulateCodeAnalysis(val));
+                      }}
+                      onRunCode={handleRunCode}
+                      onResetCode={() => {
+                        if (currentLesson?.starterCode) {
+                          setEditorCode(currentLesson.starterCode);
+                          setAnalysisResult(simulateCodeAnalysis(currentLesson.starterCode));
+                        }
+                      }}
+                      isRunning={isRunning}
+                      activeSnippetName={activeSnippetName}
+                      onSelectSnippet={(snipCode, name) => {
+                        setEditorCode(snipCode);
+                        setActiveSnippetName(name);
+                        setAnalysisResult(simulateCodeAnalysis(snipCode));
+                      }}
+                    />
+                  </div>
+                )}
+
+                {/* Behind-the-Scenes Runtime & Memory Visualizer (Shown in 'split' or 'visualizer' layout) */}
+                {studioLayout !== 'editor' && (
+                  <div
+                    className={`flex flex-col overflow-hidden bg-slate-950 ${
+                      studioLayout === 'split' ? 'flex-1' : 'w-full flex-1'
+                    }`}
+                  >
+                    <BehindTheScenesView
+                      analysis={analysisResult}
+                      viewMode={viewMode}
+                      onToggleViewMode={setViewMode}
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* Lower Section: Real-time Live Console Output (Shown when editor is visible) */}
+              {studioLayout !== 'visualizer' && (
+                <ConsoleOutput
+                  result={executionResult}
+                  isRunning={isRunning}
+                />
+              )}
             </div>
           }
         />

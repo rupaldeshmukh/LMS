@@ -35,59 +35,67 @@ export const BehindTheScenesView: React.FC<BehindTheScenesViewProps> = ({
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden bg-slate-950">
       {/* Sub-Header Toolbar */}
-      <div className="px-4 py-2 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div className="px-3 py-2 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
         {/* Visualizer Category Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto">
+        <div className="flex items-center gap-1 overflow-x-auto scrollbar-thin max-w-full">
           {/* Memory Tab */}
           <button
             onClick={() => setActiveTab('memory')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
               activeTab === 'memory'
-                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30 font-bold'
-                : 'bg-slate-800 text-slate-300 hover:bg-slate-750'
+                ? 'bg-indigo-600 text-white shadow-sm font-bold'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
             }`}
+            title="Stack vs Heap Memory Allocation"
           >
-            <Layers className="w-3.5 h-3.5 text-indigo-400" />
-            <span>Memory (Stack vs Heap)</span>
+            <Layers className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+            <span>Memory</span>
+            <span className="hidden xl:inline text-slate-300 font-normal">(Stack vs Heap)</span>
           </button>
 
           {/* Compiler Pipeline Tab */}
           <button
             onClick={() => setActiveTab('compiler')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
               activeTab === 'compiler'
-                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30 font-bold'
-                : 'bg-slate-800 text-slate-300 hover:bg-slate-750'
+                ? 'bg-indigo-600 text-white shadow-sm font-bold'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
             }`}
+            title="Roslyn Parser, AST, CIL Bytecode and RyuJIT"
           >
-            <Cpu className="w-3.5 h-3.5 text-purple-400" />
-            <span>Compiler Pipeline (Roslyn/JIT)</span>
+            <Cpu className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+            <span>Compiler</span>
+            <span className="hidden xl:inline text-slate-300 font-normal">(Roslyn/JIT)</span>
           </button>
 
           {/* Garbage Collection Tab */}
           <button
             onClick={() => setActiveTab('gc')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
               activeTab === 'gc'
-                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30 font-bold'
-                : 'bg-slate-800 text-slate-300 hover:bg-slate-750'
+                ? 'bg-indigo-600 text-white shadow-sm font-bold'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
             }`}
+            title="Garbage Collection Generations 0, 1, 2, LOH"
           >
-            <Trash2 className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Garbage Collection (Gen 0/1/2)</span>
+            <Trash2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <span>GC</span>
+            <span className="hidden xl:inline text-slate-300 font-normal">(Gen 0/1/2)</span>
           </button>
 
           {/* Debugger Step Tab */}
           <button
             onClick={() => setActiveTab('debugger')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
               activeTab === 'debugger'
-                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30 font-bold'
-                : 'bg-slate-800 text-slate-300 hover:bg-slate-750'
+                ? 'bg-indigo-600 text-white shadow-sm font-bold'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
             }`}
+            title="Step-by-step instruction execution"
           >
-            <Activity className="w-3.5 h-3.5 text-amber-400" />
-            <span>Execution Flow</span>
+            <Activity className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <span>Flow</span>
+            <span className="hidden xl:inline text-slate-300 font-normal">(Execution)</span>
           </button>
         </div>
 

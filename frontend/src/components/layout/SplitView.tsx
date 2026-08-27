@@ -66,14 +66,22 @@ export const SplitView: React.FC<SplitViewProps> = ({
   return (
     <div
       ref={containerRef}
-      className="flex-1 flex flex-col md:flex-row overflow-hidden select-none relative bg-slate-950"
+      className={`flex-1 flex flex-col md:flex-row overflow-hidden relative bg-slate-950 ${
+        isDragging ? 'select-none' : ''
+      }`}
       style={{ cursor: isDragging ? 'col-resize' : 'default' }}
     >
       {/* Left Pane (Learning Area) */}
       {fullscreenPane !== 'right' && (
         <div
-          style={{ width: `${leftWidthPercent}%` }}
-          className="flex flex-col h-full overflow-hidden border-r border-slate-800 bg-slate-900/60"
+          style={
+            fullscreenPane === 'left'
+              ? { width: '100%' }
+              : { width: `${leftWidthPercent}%` }
+          }
+          className={`flex flex-col h-full overflow-hidden border-b md:border-b-0 md:border-r border-slate-800 bg-slate-900/60 transition-all ${
+            fullscreenPane === 'none' ? 'w-full md:w-auto' : 'w-full'
+          }`}
         >
           {/* Left Header Toolbar */}
           <div className="h-10 px-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between shrink-0">
@@ -103,7 +111,7 @@ export const SplitView: React.FC<SplitViewProps> = ({
       {fullscreenPane === 'none' && (
         <div
           onMouseDown={handleMouseDown}
-          className="hidden md:flex items-center justify-center w-2.5 hover:w-3 bg-slate-850 hover:bg-indigo-600/50 cursor-col-resize transition-all z-20 group relative border-x border-slate-800"
+          className="hidden md:flex items-center justify-center w-2 hover:w-2.5 bg-slate-850 hover:bg-indigo-600/50 cursor-col-resize transition-all z-20 group relative border-x border-slate-800 shrink-0"
           title="Drag to resize learning and execution views"
         >
           <div className="h-8 w-1 bg-slate-600 group-hover:bg-indigo-300 rounded-full transition-colors" />
@@ -113,8 +121,14 @@ export const SplitView: React.FC<SplitViewProps> = ({
       {/* Right Pane (Behind-the-Scenes & Code Studio) */}
       {fullscreenPane !== 'left' && (
         <div
-          style={{ width: `${rightWidthPercent}%` }}
-          className="flex flex-col h-full overflow-hidden bg-slate-950"
+          style={
+            fullscreenPane === 'right'
+              ? { width: '100%' }
+              : { width: `${rightWidthPercent}%` }
+          }
+          className={`flex flex-col h-full overflow-hidden bg-slate-950 transition-all ${
+            fullscreenPane === 'none' ? 'w-full md:w-auto' : 'w-full'
+          }`}
         >
           {/* Right Header Toolbar */}
           <div className="h-10 px-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between shrink-0">
