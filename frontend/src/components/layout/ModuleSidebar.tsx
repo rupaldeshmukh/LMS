@@ -3,6 +3,7 @@ import {
   CourseModule,
   Lesson
 } from '../../types';
+import { Tag } from '../common/Tag';
 import {
   BookOpen,
   CheckCircle2,
@@ -153,15 +154,16 @@ export const ModuleSidebar: React.FC<ModuleSidebarProps> = ({
                       {module.description || module.shortDescription}
                     </p>
                     <div className="flex items-center gap-1.5 mt-0.5">
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${
-                        module.difficulty === 'Beginner'
-                          ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800/40'
-                          : module.difficulty === 'Intermediate'
-                          ? 'bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-400 border border-amber-300 dark:border-amber-800/40'
-                          : 'bg-purple-100 dark:bg-purple-950 text-purple-900 dark:text-purple-400 border border-purple-300 dark:border-purple-800/40'
-                      }`}>
-                        {module.difficulty}
-                      </span>
+                      <Tag
+                        label={module.difficulty || 'Beginner'}
+                        variant={
+                          module.difficulty === 'Intermediate'
+                            ? 'intermediate'
+                            : module.difficulty === 'Advanced'
+                            ? 'advanced'
+                            : 'beginner'
+                        }
+                      />
                       <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
                         {module.estimatedMinutes} min
                       </span>

@@ -20,12 +20,12 @@
    ========================================================================== */
 
 :root, html.theme-slate {
-  --bg-white: #ffffff;
-  --bg-light: #fafbfc;
-  --text-black: #000000;
-  --text-white: #ffffff;
-  --hover-bg-dark: #000000;
-  --hover-bg-light: #ffffff;
+  --day-bg: #ffffff;
+  --day-text: #000000;
+  --day-tag-bg: #ffffff;
+  --day-tag-text: #000000;
+  --day-hover-bg: #000000;
+  --day-hover-text: #ffffff;
   --transition: 180ms ease;
 
   --bg-color: #020617;
@@ -43,7 +43,7 @@
 }
 
 /* DAY MODE PALETTE: Pure White (#FFFFFF) & Pure Black (#000000) */
-html.theme-light {
+html.theme-light, .daymode {
   --bg-color: #ffffff;
   --bg-surface: #ffffff;
   --bg-panel: #ffffff;
@@ -149,6 +149,11 @@ html.theme-light .learning-pane,
 html.theme-light .studio-pane,
 html.theme-light .theory-card,
 html.theme-light .workspace-panel,
+html.theme-light .learning-area,
+html.theme-light .theory-section,
+html.theme-light .content-section,
+html.theme-light .memory-section,
+html.theme-light .runtime-section,
 html.theme-light .bg-slate-950,
 html.theme-light .bg-slate-900,
 html.theme-light .bg-slate-900\/90,
@@ -197,7 +202,7 @@ html.theme-light .text-blue-400 {
 }
 
 /* 3. All icons on white backgrounds default to Crisp Black (#000000) */
-html.theme-light svg {
+html.theme-light svg:not(.banner-icon) {
   color: #000000 !important;
   stroke: #000000 !important;
 }
@@ -217,6 +222,69 @@ html.theme-light [role="button"] *,
 html.theme-light a * {
   color: #000000 !important;
   stroke: #000000 !important;
+}
+
+/* ==========================================================================
+   TAGS & BADGES VISIBILITY (100% READABLE EVEN ON PARENT HOVER)
+   ========================================================================== */
+/* Beginner Tag (Green) */
+html.theme-light button:hover .tag,
+html.theme-light button:hover [class*="bg-emerald-100"],
+html.theme-light .tag,
+html.theme-light [class*="bg-emerald-100"] {
+  background-color: #dcfce7 !important;
+  color: #064e3b !important;
+  border: 1.5px solid #86efac !important;
+  font-weight: 700 !important;
+}
+
+html.theme-light button:hover .tag *,
+html.theme-light button:hover [class*="bg-emerald-100"] *,
+html.theme-light .tag *,
+html.theme-light [class*="bg-emerald-100"] * {
+  color: #064e3b !important;
+  stroke: #064e3b !important;
+}
+
+/* Intermediate Tag (Amber) */
+html.theme-light button:hover [class*="bg-amber-100"],
+html.theme-light [class*="bg-amber-100"] {
+  background-color: #fef9c3 !important;
+  color: #78350f !important;
+  border: 1.5px solid #facc15 !important;
+  font-weight: 700 !important;
+}
+html.theme-light button:hover [class*="bg-amber-100"] *,
+html.theme-light [class*="bg-amber-100"] * {
+  color: #78350f !important;
+  stroke: #78350f !important;
+}
+
+/* Advanced Tag (Purple) */
+html.theme-light button:hover [class*="bg-purple-100"],
+html.theme-light [class*="bg-purple-100"] {
+  background-color: #f3e8ff !important;
+  color: #581c87 !important;
+  border: 1.5px solid #d8b4fe !important;
+  font-weight: 700 !important;
+}
+html.theme-light button:hover [class*="bg-purple-100"] *,
+html.theme-light [class*="bg-purple-100"] * {
+  color: #581c87 !important;
+  stroke: #581c87 !important;
+}
+
+/* Direct Tag Hover Inverts Cleanly */
+html.theme-light .tag:hover,
+html.theme-light .tag:focus-visible {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+html.theme-light .tag:hover *,
+html.theme-light .tag:focus-visible * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
 }
 
 /* ==========================================================================
@@ -240,7 +308,6 @@ html.theme-light a:hover * {
 
 /* ==========================================================================
    ACTIVE / SOLID BLACK ELEMENTS (Presets, Active Lessons, Active Tabs)
-   Default: Solid Black Background (#000000) with Pure White text (#FFFFFF)
    ========================================================================== */
 html.theme-light .bg-indigo-600,
 html.theme-light .bg-black,
@@ -261,7 +328,7 @@ html.theme-light .active-black-pill * {
   stroke: #ffffff !important;
 }
 
-/* On hover over an active black button -> Inverts to White background with Black text */
+/* Active buttons hover inversion */
 html.theme-light .bg-indigo-600:hover,
 html.theme-light .bg-black:hover,
 html.theme-light [aria-selected="true"]:hover {
@@ -278,59 +345,208 @@ html.theme-light [aria-selected="true"]:hover * {
 }
 
 /* ==========================================================================
-   LIGHT PASTEL ACCENTS (Strictly Black Text & High Contrast)
+   BEHIND-THE-SCENES & MEMORY VISUALIZER (DAY MODE PERFECTION)
    ========================================================================== */
 
-/* 1. Everyday Analogy (Kid-Friendly Metaphor) */
-html.theme-light [class*="from-amber"],
-html.theme-light [class*="bg-amber-950"],
-html.theme-light .analogy-card {
-  background: #fef9c3 !important;
+/* Outer Memory Container */
+html.theme-light .memory-visualizer-container {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Intro Architecture Banner */
+html.theme-light .intro-banner {
   background-color: #fef9c3 !important;
   border: 1.5px solid #facc15 !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  color: #000000 !important;
 }
-html.theme-light [class*="from-amber"] *,
-html.theme-light [class*="bg-amber-950"] *,
-html.theme-light .analogy-card * {
+html.theme-light .intro-banner * {
   color: #000000 !important;
   stroke: #000000 !important;
 }
 
-/* 2. Memory Trick & Mnemonic */
-html.theme-light [class*="from-purple"],
-html.theme-light [class*="bg-purple-950"],
-html.theme-light .mnemonic-card {
-  background: #f3e8ff !important;
+/* The Stack & The Managed Heap Outer Cards */
+html.theme-light .memory-card {
+  background-color: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.theme-light .section-heading {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+html.theme-light .section-subheading {
+  color: #475569 !important;
+}
+
+html.theme-light .count-pill {
+  background-color: #ffffff !important;
+  border: 1.5px solid #000000 !important;
+  color: #000000 !important;
+}
+
+html.theme-light .stack-icon-box {
+  background-color: #e0e7ff !important;
+  border: 1px solid #a5b4fc !important;
+}
+html.theme-light .stack-icon-box svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+html.theme-light .heap-icon-box {
   background-color: #f3e8ff !important;
-  border: 1.5px solid #d8b4fe !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #d8b4fe !important;
 }
-html.theme-light [class*="from-purple"] *,
-html.theme-light [class*="bg-purple-950"] *,
-html.theme-light .mnemonic-card * {
+html.theme-light .heap-icon-box svg {
   color: #000000 !important;
   stroke: #000000 !important;
 }
 
-/* 3. Difficulty Tags (Beginner / Intermediate / Advanced) */
-html.theme-light [class*="bg-emerald-100"] {
+/* Stack Frame Box */
+html.theme-light .stack-frame-box {
+  background-color: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+
+html.theme-light .frame-title {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+html.theme-light .frame-index {
+  color: #475569 !important;
+}
+
+html.theme-light .metaphor-box {
+  background-color: #fef9c3 !important;
+  border: 1.5px solid #facc15 !important;
+  color: #000000 !important;
+}
+
+/* Value Type Card (Green - x = 42) */
+html.theme-light .var-card-val {
   background-color: #dcfce7 !important;
   border: 1.5px solid #86efac !important;
+}
+html.theme-light .var-card-val * {
+  color: #000000 !important;
+}
+html.theme-light .var-card-val .var-name {
   color: #064e3b !important;
-  font-weight: 700 !important;
+  font-weight: 800 !important;
 }
-html.theme-light [class*="bg-amber-100"] {
-  background-color: #fef9c3 !important;
-  border: 1.5px solid #facc15 !important;
-  color: #78350f !important;
-  font-weight: 700 !important;
+html.theme-light .var-card-val .var-type {
+  color: #047857 !important;
 }
-html.theme-light [class*="bg-purple-100"] {
+html.theme-light .var-card-val .var-desc {
+  color: #064e3b !important;
+}
+
+/* Reference Type Card (Purple - string) */
+html.theme-light .var-card-ref {
+  background-color: #f3e8ff !important;
+  border: 1.5px solid #d8b4fe !important;
+}
+html.theme-light .var-card-ref * {
+  color: #000000 !important;
+}
+html.theme-light .var-card-ref .var-name {
+  color: #581c87 !important;
+  font-weight: 800 !important;
+}
+html.theme-light .var-card-ref .var-type {
+  color: #6b21a8 !important;
+}
+html.theme-light .var-card-ref .var-desc {
+  color: #581c87 !important;
+}
+
+/* Value Badges (42, 0x00A1F0) */
+html.theme-light .value-badge-pill {
+  background-color: #ffffff !important;
+  border: 1.5px solid #000000 !important;
+  color: #000000 !important;
+}
+html.theme-light .value-badge-pill * {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* Heap Objects */
+html.theme-light .heap-object-box {
+  background-color: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+html.theme-light .heap-metaphor-box {
   background-color: #f3e8ff !important;
   border: 1.5px solid #d8b4fe !important;
   color: #581c87 !important;
-  font-weight: 700 !important;
+}
+html.theme-light .object-typename {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+html.theme-light .heap-fields-box {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #000000 !important;
+}
+html.theme-light .empty-heap-text {
+  color: #64748b !important;
+}
+
+/* ==========================================================================
+   SLATE & OLED MODES STYLING FOR MEMORY VISUALIZER
+   ========================================================================== */
+:root, html.theme-slate {
+  .intro-banner { background-color: rgba(15, 23, 42, 0.8); border: 1px solid #334155; color: #f8fafc; }
+  .memory-card { background-color: #0f172a; border: 1px solid #1e293b; color: #f8fafc; }
+  .section-heading { color: #ffffff; }
+  .section-subheading { color: #94a3b8; }
+  .count-pill { background-color: #1e293b; border: 1px solid #334155; color: #818cf8; }
+  .stack-icon-box { background-color: rgba(99, 102, 241, 0.2); border: 1px solid rgba(99, 102, 241, 0.4); color: #818cf8; }
+  .heap-icon-box { background-color: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.4); color: #c084fc; }
+  .stack-frame-box { background-color: #0b1120; border: 1px solid #1e293b; }
+  .frame-title { color: #818cf8; }
+  .frame-index { color: #64748b; }
+  .metaphor-box { background-color: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); color: #fde68a; }
+  .var-card-val { background-color: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: #a7f3d0; }
+  .var-card-val .var-name { color: #ffffff; }
+  .var-card-ref { background-color: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: #e9d5ff; }
+  .var-card-ref .var-name { color: #ffffff; }
+  .value-badge-pill { background-color: #1e293b; border: 1px solid #334155; color: #ffffff; }
+  .heap-object-box { background-color: #0b1120; border: 1px solid #1e293b; }
+  .heap-metaphor-box { background-color: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: #e9d5ff; }
+  .object-typename { color: #ffffff; }
+  .heap-fields-box { background-color: #020617; border: 1px solid #1e293b; }
+  .empty-heap-text { color: #64748b; }
+}
+
+html.theme-oled {
+  .intro-banner { background-color: #000000; border: 1px solid #27272a; color: #ffffff; }
+  .memory-card { background-color: #09090b; border: 1px solid #27272a; color: #ffffff; }
+  .section-heading { color: #ffffff; }
+  .section-subheading { color: #a1a1aa; }
+  .count-pill { background-color: #18181b; border: 1px solid #3f3f46; color: #a78bfa; }
+  .stack-icon-box { background-color: #18181b; border: 1px solid #3f3f46; color: #818cf8; }
+  .heap-icon-box { background-color: #18181b; border: 1px solid #3f3f46; color: #c084fc; }
+  .stack-frame-box { background-color: #000000; border: 1px solid #27272a; }
+  .frame-title { color: #a78bfa; }
+  .frame-index { color: #71717a; }
+  .metaphor-box { background-color: #121215; border: 1px solid #fbbf24; color: #fef08a; }
+  .var-card-val { background-color: #121215; border: 1px solid #34d399; color: #a7f3d0; }
+  .var-card-val .var-name { color: #ffffff; }
+  .var-card-ref { background-color: #121215; border: 1px solid #a78bfa; color: #e9d5ff; }
+  .var-card-ref .var-name { color: #ffffff; }
+  .value-badge-pill { background-color: #000000; border: 1px solid #3f3f46; color: #ffffff; }
+  .heap-object-box { background-color: #000000; border: 1px solid #27272a; }
+  .heap-metaphor-box { background-color: #121215; border: 1px solid #a78bfa; color: #e9d5ff; }
+  .object-typename { color: #ffffff; }
+  .heap-fields-box { background-color: #09090b; border: 1px solid #27272a; }
+  .empty-heap-text { color: #71717a; }
 }
 
 /* ==========================================================================
