@@ -50,8 +50,8 @@ html.theme-light {
   --border-app: #e2e8f0;
   --border-panel: #cbd5e1;
   --text-main: #000000;
-  --text-muted: #334155;
-  --text-faint: #64748b;
+  --text-muted: #1e293b;
+  --text-faint: #475569;
   --code-bg: #f8fafc;
   --accent-indigo: #4338ca;
   --accent-emerald: #047857;
@@ -150,25 +150,18 @@ button {
 }
 
 /* ==========================================================================
-   DAY MODE: High-Contrast Pure White & Black Polish
+   DAY MODE: High-Contrast Pure White & Black Polish (Zero Unreadable Text)
    ========================================================================== */
 
 html.theme-light body,
 html.theme-light #root,
-html.theme-light .bg-slate-950 {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
+html.theme-light .bg-slate-950,
 html.theme-light .bg-slate-900,
 html.theme-light .bg-slate-900\/90,
+html.theme-light .bg-slate-900\/80,
 html.theme-light .bg-slate-900\/70,
 html.theme-light .bg-slate-900\/60,
-html.theme-light .bg-slate-900\/40 {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
+html.theme-light .bg-slate-900\/40,
 html.theme-light .bg-slate-850,
 html.theme-light .bg-slate-850\/60,
 html.theme-light .bg-slate-800,
@@ -201,7 +194,8 @@ html.theme-light .text-slate-300 {
 }
 
 html.theme-light .text-slate-400 {
-  color: #334155 !important;
+  color: #1e293b !important;
+  font-weight: 500;
 }
 
 html.theme-light .text-slate-500,
@@ -214,7 +208,7 @@ html.theme-light input[type="text"],
 html.theme-light textarea {
   background-color: #ffffff !important;
   color: #000000 !important;
-  border-color: #cbd5e1 !important;
+  border: 1px solid #cbd5e1 !important;
 }
 
 html.theme-light input::placeholder {
@@ -241,19 +235,120 @@ html.theme-light .bg-indigo-600 * {
   color: #ffffff !important;
 }
 
-html.theme-light .border-indigo-500\/40 {
-  border-color: #000000 !important;
+html.theme-light .border-indigo-500\/40,
+html.theme-light .border-indigo-500\/30,
+html.theme-light .border-indigo-500\/50 {
+  border-color: #cbd5e1 !important;
 }
 
 /* Collapsed Side Strips in Day Mode */
 html.theme-light [class*="vertical-lr"] {
   color: #000000 !important;
+  font-weight: 700 !important;
 }
 
 /* Code Snippet Box in Day Mode */
 html.theme-light pre,
 html.theme-light .font-mono {
-  color: #0f172a;
+  color: #0f172a !important;
+}
+
+/* ==========================================================================
+   DAY MODE: Component-Specific High-Contrast Fixes
+   ========================================================================== */
+
+/* 1. Everyday Analogy Banner in Day Mode */
+html.theme-light [class*="from-amber-950"] {
+  background: #fffbeb !important;
+  border-color: #fde047 !important;
+}
+html.theme-light [class*="from-amber-950"] p,
+html.theme-light [class*="from-amber-950"] span,
+html.theme-light .text-amber-100,
+html.theme-light .text-amber-100\/90 {
+  color: #78350f !important;
+  font-weight: 500;
+}
+html.theme-light .text-amber-400 {
+  color: #b45309 !important;
+  font-weight: 700;
+}
+
+/* 2. Memory Trick & Mnemonic Banner in Day Mode */
+html.theme-light [class*="from-purple-950"] {
+  background: #faf5ff !important;
+  border-color: #d8b4fe !important;
+}
+html.theme-light [class*="from-purple-950"] h4,
+html.theme-light .text-purple-300 {
+  color: #6b21a8 !important;
+  font-weight: 700;
+}
+html.theme-light [class*="from-purple-950"] p,
+html.theme-light .text-purple-200 {
+  color: #3b0764 !important;
+  font-weight: 500;
+}
+
+/* 3. Step-by-Step Breakdown Cards in Day Mode */
+html.theme-light .space-y-2\.5 > div {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+html.theme-light .space-y-2\.5 h4 {
+  color: #000000 !important;
+  font-weight: 700;
+}
+html.theme-light .space-y-2\.5 p {
+  color: #1e293b !important;
+}
+html.theme-light .space-y-2\.5 [class*="bg-indigo-600/30"] {
+  background-color: #000000 !important;
+  border-color: #000000 !important;
+  color: #ffffff !important;
+}
+html.theme-light [class*="bg-slate-950/60"] {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* 4. Memory Visualizer (Stack & Heap) in Day Mode */
+html.theme-light [class*="bg-slate-950/80"] {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+html.theme-light [class*="bg-purple-950/30"] {
+  background-color: #faf5ff !important;
+  border-color: #d8b4fe !important;
+}
+html.theme-light [class*="bg-purple-950/30"] * {
+  color: #581c87 !important;
+}
+html.theme-light [class*="bg-emerald-950/30"] {
+  background-color: #f0fdf4 !important;
+  border-color: #86efac !important;
+}
+html.theme-light [class*="bg-emerald-950/30"] * {
+  color: #14532d !important;
+}
+html.theme-light [class*="bg-emerald-900/60"],
+html.theme-light [class*="bg-purple-900/60"] {
+  background-color: #000000 !important;
+  border-color: #000000 !important;
+  color: #ffffff !important;
+}
+html.theme-light [class*="bg-amber-950/60"] {
+  background-color: #000000 !important;
+  border-color: #000000 !important;
+  color: #ffffff !important;
+}
+html.theme-light [class*="bg-amber-950/20"] {
+  background-color: #fffbeb !important;
+  border-color: #fef08a !important;
+  color: #78350f !important;
 }
 
 /* ==========================================================================
