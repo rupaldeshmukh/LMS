@@ -38,7 +38,7 @@
   --accent-amber: #f59e0b;
 }
 
-/* DAY MODE (Pure Clean White & Black High-Contrast Aesthetic) */
+/* DAY MODE (Pure Clean Black & White Minimalist High-Contrast) */
 html.theme-light {
   --bg-app: #ffffff;
   --bg-surface: #ffffff;
@@ -47,15 +47,15 @@ html.theme-light {
   --bg-card-hover: #f8fafc;
   --bg-subtle: #f8fafc;
   --bg-active: #000000;
-  --border-app: #e2e8f0;
-  --border-panel: #cbd5e1;
+  --border-app: #cbd5e1;
+  --border-panel: #94a3b8;
   --text-main: #000000;
   --text-muted: #1e293b;
   --text-faint: #475569;
   --code-bg: #f8fafc;
-  --accent-indigo: #4338ca;
-  --accent-emerald: #047857;
-  --accent-amber: #b45309;
+  --accent-indigo: #000000;
+  --accent-emerald: #000000;
+  --accent-amber: #000000;
 }
 
 /* OLED PURE BLACK NIGHT MODE */
@@ -150,7 +150,7 @@ button {
 }
 
 /* ==========================================================================
-   DAY MODE: High-Contrast Pure White & Black Polish (Zero Unreadable Text)
+   DAY MODE: PURE BLACK & WHITE MINIMALIST HIGH CONTRAST (ALL SECTIONS)
    ========================================================================== */
 
 html.theme-light body,
@@ -173,7 +173,7 @@ html.theme-light .bg-slate-750 {
   color: #000000 !important;
 }
 
-/* Crisp Clean Borders in Day Mode */
+/* Crisp Clean Black & Gray Borders in Day Mode */
 html.theme-light .border-slate-800,
 html.theme-light .border-slate-800\/80,
 html.theme-light .border-slate-800\/60,
@@ -182,20 +182,25 @@ html.theme-light .border-slate-700,
 html.theme-light .border-slate-700\/80,
 html.theme-light .border-slate-700\/60,
 html.theme-light .border-slate-600 {
-  border-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
 }
 
-/* High-Contrast Text in Day Mode */
+/* High-Contrast Pure Black Text in Day Mode */
 html.theme-light .text-white,
 html.theme-light .text-slate-100,
 html.theme-light .text-slate-200,
-html.theme-light .text-slate-300 {
+html.theme-light .text-slate-300,
+html.theme-light h1,
+html.theme-light h2,
+html.theme-light h3,
+html.theme-light h4 {
   color: #000000 !important;
+  font-weight: 700;
 }
 
-html.theme-light .text-slate-400 {
+html.theme-light .text-slate-400,
+html.theme-light p {
   color: #1e293b !important;
-  font-weight: 500;
 }
 
 html.theme-light .text-slate-500,
@@ -215,86 +220,116 @@ html.theme-light input::placeholder {
   color: #64748b !important;
 }
 
-/* Buttons in Day Mode */
-html.theme-light button:not(.bg-indigo-600):not(.bg-emerald-600):not(.bg-purple-600):not(.bg-amber-400):not(.bg-rose-600) {
-  border-color: #e2e8f0;
+/* Clean Black and White Buttons in Day Mode */
+html.theme-light button {
+  border-color: #cbd5e1;
+  color: #000000;
 }
 
-html.theme-light button:hover:not(.bg-indigo-600):not(.bg-emerald-600):not(.bg-purple-600):not(.bg-amber-400):not(.bg-rose-600) {
+html.theme-light button:hover {
   background-color: #f8fafc !important;
   color: #000000 !important;
 }
 
-/* Active Highlight Elements in Day Mode */
-html.theme-light .bg-indigo-600 {
+/* Solid Black Active Highlight Elements */
+html.theme-light .bg-indigo-600,
+html.theme-light .bg-emerald-600,
+html.theme-light .bg-purple-600 {
   background-color: #000000 !important;
   color: #ffffff !important;
 }
 
-html.theme-light .bg-indigo-600 * {
+html.theme-light .bg-indigo-600 *,
+html.theme-light .bg-emerald-600 *,
+html.theme-light .bg-purple-600 * {
   color: #ffffff !important;
 }
 
 html.theme-light .border-indigo-500\/40,
 html.theme-light .border-indigo-500\/30,
-html.theme-light .border-indigo-500\/50 {
+html.theme-light .border-indigo-500\/50,
+html.theme-light .border-purple-500\/30,
+html.theme-light .border-emerald-500\/30 {
   border-color: #cbd5e1 !important;
 }
 
 /* Collapsed Side Strips in Day Mode */
 html.theme-light [class*="vertical-lr"] {
   color: #000000 !important;
-  font-weight: 700 !important;
+  font-weight: 800 !important;
 }
 
 /* Code Snippet Box in Day Mode */
 html.theme-light pre,
 html.theme-light .font-mono {
-  color: #0f172a !important;
+  color: #000000 !important;
+  background-color: #f8fafc !important;
 }
 
 /* ==========================================================================
-   DAY MODE: Component-Specific High-Contrast Fixes
+   DAY MODE: ALL BANNERS & SECTIONS IN CLEAN BLACK & WHITE
    ========================================================================== */
 
-/* 1. Everyday Analogy Banner in Day Mode */
+/* 1. Everyday Analogy Banner -> Clean Pure White & Black */
 html.theme-light [class*="from-amber-950"] {
-  background: #fffbeb !important;
-  border-color: #fde047 !important;
+  background: #ffffff !important;
+  border: 1.5px solid #000000 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 html.theme-light [class*="from-amber-950"] p,
 html.theme-light [class*="from-amber-950"] span,
+html.theme-light .text-amber-400,
 html.theme-light .text-amber-100,
 html.theme-light .text-amber-100\/90 {
-  color: #78350f !important;
-  font-weight: 500;
+  color: #000000 !important;
+  font-weight: 600;
 }
-html.theme-light .text-amber-400 {
-  color: #b45309 !important;
-  font-weight: 700;
+html.theme-light [class*="bg-amber-500/20"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+html.theme-light [class*="bg-amber-500/20"] svg {
+  color: #ffffff !important;
 }
 
-/* 2. Memory Trick & Mnemonic Banner in Day Mode */
+/* 2. Memory Trick & Mnemonic Banner -> Clean Pure White & Black */
 html.theme-light [class*="from-purple-950"] {
-  background: #faf5ff !important;
-  border-color: #d8b4fe !important;
+  background: #ffffff !important;
+  border: 1.5px solid #000000 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 html.theme-light [class*="from-purple-950"] h4,
-html.theme-light .text-purple-300 {
-  color: #6b21a8 !important;
-  font-weight: 700;
-}
 html.theme-light [class*="from-purple-950"] p,
+html.theme-light .text-purple-300,
 html.theme-light .text-purple-200 {
-  color: #3b0764 !important;
-  font-weight: 500;
+  color: #000000 !important;
+  font-weight: 600;
+}
+html.theme-light [class*="bg-purple-500/20"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+html.theme-light [class*="bg-purple-500/20"] svg {
+  color: #ffffff !important;
 }
 
-/* 3. Step-by-Step Breakdown Cards in Day Mode */
+/* 3. Intro Architecture / Metaphor Banner -> Clean Pure White & Black */
+html.theme-light [class*="border-amber-500/30"],
+html.theme-light [class*="border-indigo-500/30"] {
+  background: #ffffff !important;
+  border: 1.5px solid #000000 !important;
+  color: #000000 !important;
+}
+html.theme-light [class*="border-amber-500/30"] *,
+html.theme-light [class*="border-indigo-500/30"] * {
+  color: #000000 !important;
+}
+
+/* 4. Step-by-Step Breakdown Cards -> Clean Pure White & Black */
 html.theme-light .space-y-2\.5 > div {
   background-color: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 html.theme-light .space-y-2\.5 h4 {
   color: #000000 !important;
@@ -310,45 +345,37 @@ html.theme-light .space-y-2\.5 [class*="bg-indigo-600/30"] {
 }
 html.theme-light [class*="bg-slate-950/60"] {
   background-color: #f8fafc !important;
-  border: 1px solid #e2e8f0 !important;
-  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #000000 !important;
 }
 
-/* 4. Memory Visualizer (Stack & Heap) in Day Mode */
+/* 5. Memory Visualizer (Stack & Heap) -> Clean Pure White & Black */
 html.theme-light [class*="bg-slate-950/80"] {
   background-color: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 1px solid #cbd5e1 !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
-html.theme-light [class*="bg-purple-950/30"] {
-  background-color: #faf5ff !important;
-  border-color: #d8b4fe !important;
-}
-html.theme-light [class*="bg-purple-950/30"] * {
-  color: #581c87 !important;
-}
+html.theme-light [class*="bg-purple-950/30"],
 html.theme-light [class*="bg-emerald-950/30"] {
-  background-color: #f0fdf4 !important;
-  border-color: #86efac !important;
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
 }
+html.theme-light [class*="bg-purple-950/30"] *,
 html.theme-light [class*="bg-emerald-950/30"] * {
-  color: #14532d !important;
+  color: #000000 !important;
 }
 html.theme-light [class*="bg-emerald-900/60"],
-html.theme-light [class*="bg-purple-900/60"] {
-  background-color: #000000 !important;
-  border-color: #000000 !important;
-  color: #ffffff !important;
-}
+html.theme-light [class*="bg-purple-900/60"],
 html.theme-light [class*="bg-amber-950/60"] {
   background-color: #000000 !important;
   border-color: #000000 !important;
   color: #ffffff !important;
 }
-html.theme-light [class*="bg-amber-950/20"] {
-  background-color: #fffbeb !important;
-  border-color: #fef08a !important;
-  color: #78350f !important;
+html.theme-light [class*="bg-amber-950/20"],
+html.theme-light [class*="bg-purple-950/20"] {
+  background-color: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #000000 !important;
 }
 
 /* ==========================================================================

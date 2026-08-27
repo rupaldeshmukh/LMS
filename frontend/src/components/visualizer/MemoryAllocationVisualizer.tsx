@@ -69,15 +69,15 @@ export const MemoryAllocationVisualizer: React.FC<MemoryAllocationVisualizerProp
             {stackFrames.map((frame, idx) => (
               <div
                 key={frame.frameId || idx}
-                className="bg-slate-950/80 border border-indigo-500/30 rounded-xl p-3.5 space-y-2.5"
+                className="bg-slate-950/80 border border-indigo-500/30 rounded-xl p-3 space-y-2"
               >
-                <div className="flex items-center justify-between text-xs font-semibold text-indigo-300 border-b border-slate-800/80 pb-1.5">
-                  <span>Stack Frame: {frame.methodName}</span>
-                  <span className="text-[10px] text-slate-500 font-mono">Frame #{idx}</span>
+                <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-semibold text-indigo-300 border-b border-slate-800/80 pb-1.5">
+                  <span className="truncate max-w-[200px]">Stack Frame: {frame.methodName}</span>
+                  <span className="text-[10px] text-slate-500 font-mono shrink-0">Frame #{idx}</span>
                 </div>
 
                 {isSimple && frame.simpleMetaphor && (
-                  <p className="text-[11px] text-amber-200/90 italic bg-amber-950/20 p-2 rounded-lg border border-amber-500/20">
+                  <p className="text-[11px] text-amber-200/90 italic bg-amber-950/20 p-2 rounded-lg border border-amber-500/20 leading-relaxed">
                     💡 {frame.simpleMetaphor}
                   </p>
                 )}
@@ -87,30 +87,30 @@ export const MemoryAllocationVisualizer: React.FC<MemoryAllocationVisualizerProp
                   {frame.variables.map((variable, vIdx) => (
                     <div
                       key={vIdx}
-                      className={`p-2.5 rounded-lg border text-xs flex items-center justify-between transition-all ${
+                      className={`p-2 rounded-lg border text-xs flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 transition-all ${
                         variable.isReferenceType
                           ? 'bg-purple-950/30 border-purple-500/40 text-purple-200'
                           : 'bg-emerald-950/30 border-emerald-500/40 text-emerald-200'
                       }`}
                     >
-                      <div className="space-y-0.5 min-w-0 pr-2">
-                        <div className="flex items-center gap-1.5">
+                      <div className="space-y-0.5 min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="font-bold text-white">{variable.name}</span>
                           <span className="text-[10px] text-slate-400 font-mono">({variable.type})</span>
                         </div>
-                        <p className="text-[11px] text-slate-300">
+                        <p className="text-[11px] text-slate-300 leading-snug">
                           {isSimple ? variable.simpleMetaphor : `${variable.memoryLocation} • ${variable.sizeBytes} Bytes`}
                         </p>
                       </div>
 
                       <div className="text-right shrink-0">
                         {variable.isReferenceType ? (
-                          <div className="flex items-center gap-1 text-purple-300 font-mono text-[11px] bg-purple-900/60 px-2 py-1 rounded border border-purple-600/50">
-                            <Link className="w-3 h-3" />
+                          <div className="flex items-center gap-1 text-purple-300 font-mono text-[10px] bg-purple-900/60 px-2 py-1 rounded border border-purple-600/50 whitespace-nowrap">
+                            <Link className="w-3 h-3 shrink-0" />
                             <span>{variable.targetHeapAddress || variable.value}</span>
                           </div>
                         ) : (
-                          <span className="font-mono text-emerald-300 font-bold bg-emerald-900/60 px-2 py-1 rounded border border-emerald-600/50">
+                          <span className="font-mono text-emerald-300 font-bold bg-emerald-900/60 px-2 py-0.5 rounded border border-emerald-600/50 text-[11px] whitespace-nowrap">
                             {variable.value}
                           </span>
                         )}
@@ -137,7 +137,7 @@ export const MemoryAllocationVisualizer: React.FC<MemoryAllocationVisualizerProp
                 </p>
               </div>
             </div>
-            <span className="text-[10px] font-mono bg-slate-800 text-purple-300 px-2 py-0.5 rounded">
+            <span className="text-[10px] font-mono bg-slate-800 text-purple-300 px-2 py-0.5 rounded shrink-0 whitespace-nowrap">
               {heapObjects.length} Object(s)
             </span>
           </div>
@@ -152,23 +152,23 @@ export const MemoryAllocationVisualizer: React.FC<MemoryAllocationVisualizerProp
               heapObjects.map((obj, idx) => (
                 <div
                   key={obj.address || idx}
-                  className="bg-slate-950/80 border border-purple-500/30 rounded-xl p-3.5 space-y-2.5"
+                  className="bg-slate-950/80 border border-purple-500/30 rounded-xl p-3 space-y-2"
                 >
-                  <div className="flex items-center justify-between text-xs font-semibold text-purple-300 border-b border-slate-800/80 pb-1.5">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-amber-300 bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-700/40">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-semibold text-purple-300 border-b border-slate-800/80 pb-1.5">
+                    <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+                      <span className="font-mono text-amber-300 bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-700/40 text-[10px] whitespace-nowrap shrink-0">
                         {obj.address}
                       </span>
-                      <span className="text-white">{obj.typeName}</span>
+                      <span className="text-white font-bold truncate max-w-[150px]">{obj.typeName}</span>
                     </div>
 
-                    <span className="text-[10px] bg-purple-900/60 text-purple-300 px-2 py-0.5 rounded-full font-mono">
+                    <span className="text-[10px] bg-purple-900/60 text-purple-300 px-2 py-0.5 rounded font-mono whitespace-nowrap shrink-0">
                       Gen {obj.generation} • {obj.sizeBytes}B
                     </span>
                   </div>
 
                   {isSimple ? (
-                    <p className="text-[11px] text-purple-200/90 italic bg-purple-950/20 p-2 rounded-lg border border-purple-500/20">
+                    <p className="text-[11px] text-purple-200/90 italic bg-purple-950/20 p-2 rounded-lg border border-purple-500/20 leading-relaxed">
                       📦 {obj.simpleMetaphor}
                     </p>
                   ) : (
