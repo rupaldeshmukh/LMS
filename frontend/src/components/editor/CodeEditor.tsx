@@ -63,6 +63,22 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
     {
       name: "7. Async/Await & ThreadPool",
       code: `using System;\nusing System.Threading.Tasks;\n\nclass Program\n{\n    static async Task<string> FetchDataAsync()\n    {\n        await Task.Delay(100); // Non-blocking\n        return "Payload received!";\n    }\n\n    static async Task Main()\n    {\n        Console.WriteLine("Starting async fetch...");\n        string res = await FetchDataAsync();\n        Console.WriteLine(res);\n    }\n}`
+    },
+    {
+      name: "8. Cloud Container Health Diagnostics",
+      code: `using System;\nusing System.Net;\n\nclass Program\n{\n    static void Main()\n    {\n        string host = Dns.GetHostName();\n        string port = Environment.GetEnvironmentVariable("ASPNETCORE_HTTP_PORTS") ?? "8080";\n        string env = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT") ?? "Production";\n\n        Console.WriteLine("=== .NET 9 Cloud Container Health Diagnostics ===");\n        Console.WriteLine($"Container Hostname : {host}");\n        Console.WriteLine($"Bound Port         : :{port}");\n        Console.WriteLine($"Environment Mode   : {env}");\n        Console.WriteLine("Health Check       : HTTP GET /healthz -> 200 OK [Healthy]");\n    }\n}`
+    },
+    {
+      name: "9. .NET Model Context Protocol (MCP) Tool",
+      code: `using System;\nusing System.Text.Json;\n\nclass McpToolSimulator\n{\n    static string ExecuteTool(string toolName, decimal amount, decimal rate)\n    {\n        decimal tax = amount * rate;\n        decimal total = amount + tax;\n        return JsonSerializer.Serialize(new { tool = toolName, subtotal = amount, tax = tax, total = total });\n    }\n\n    static void Main()\n    {\n        Console.WriteLine("=== .NET 9 MCP (Model Context Protocol) Server ===");\n        string result = ExecuteTool("calculate_invoice_tax", 150.00m, 0.08m);\n        Console.WriteLine($"AI Tool Execution Result: {result}");\n    }\n}`
+    },
+    {
+      name: "10. Microsoft.Extensions.AI Chat Completion",
+      code: `using System;\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine("=== Microsoft.Extensions.AI (C# 13 & .NET 9) ===");\n        string systemPrompt = "You are an expert .NET 9 and Cloud DevOps tutor.";\n        string userPrompt = "Explain Ubuntu Chiseled containers in one sentence.";\n        string simulatedResponse = "Ubuntu Chiseled containers strip package managers, shells, and curl, delivering ultra-small (~95MB) non-root images with zero CVE vulnerabilities.";\n\n        Console.WriteLine($"[User]: {userPrompt}");\n        Console.WriteLine($"[AI Stream]: {simulatedResponse}");\n        Console.WriteLine("Tokens: 28 prompt + 24 completion = 52 total.");\n    }\n}`
+    },
+    {
+      name: "11. Step-by-Step Azure Container App Deploy",
+      code: `using System;\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine("=== Step-by-Step Azure Cloud Deployment Guide ===");\n        Console.WriteLine("[Step 1] az login --use-device-code");\n        Console.WriteLine("[Step 2] az group create -n rg-dotnetlab -l eastus");\n        Console.WriteLine("[Step 3] az acr create -n crlearnlab --sku Basic --admin-enabled true");\n        Console.WriteLine("[Step 4] az containerapp env create -n cae-learnlab -g rg-dotnetlab");\n        Console.WriteLine("[Step 5] az containerapp create -n api -g rg-dotnetlab --environment cae-learnlab --image crlearnlab.azurecr.io/api:1.0 --target-port 8080 --ingress external");\n        Console.WriteLine("\nStatus: 200 OK -> Live at https://api.eastus.azurecontainerapps.io");\n    }\n}`
     }
   ];
 
