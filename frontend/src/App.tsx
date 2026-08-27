@@ -12,6 +12,7 @@ import { ApiService } from './services/api';
 import { Header } from './components/layout/Header';
 import { SplitView } from './components/layout/SplitView';
 import { ModuleSidebar } from './components/layout/ModuleSidebar';
+import { Workspace4Col } from './components/layout/Workspace4Col';
 import { LessonViewer } from './components/learning/LessonViewer';
 import { QuizComponent } from './components/learning/QuizComponent';
 import { FlashcardDeck } from './components/learning/FlashcardDeck';
@@ -25,8 +26,14 @@ import { BadgeCabinet } from './components/gamification/BadgeCabinet';
 import { LeaderboardModal } from './components/gamification/LeaderboardModal';
 import { MicrosoftAuthModal } from './components/auth/MicrosoftAuthModal';
 import { simulateCodeAnalysis } from './services/simulator';
+import { ThemeMode } from './types';
 
 export const App: React.FC = () => {
+  // Theme Mode: 1. Day (White), 2. Slate (Current Navy), 3. Night (OLED Black)
+  const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
+    return (localStorage.getItem('dotnet_learnlab_theme') as ThemeMode) || 'slate';
+  });
+
   // Curriculum & Navigation State
   const [modules, setModules] = useState<CourseModule[]>([]);
   const [activeModuleId, setActiveModuleId] = useState<string>('ch1');
@@ -54,8 +61,12 @@ export const App: React.FC = () => {
 
   // Visualizer View Mode: Simple (Metaphors) vs Advanced (Technical CLR)
   const [viewMode, setViewMode] = useState<'simple' | 'advanced'>('simple');
-  // Right Studio Layout: Split (Editor + Runtime), Editor Only, or Visualizer Only
-  const [studioLayout, setStudioLayout] = useState<'split' | 'editor' | 'visualizer'>('split');
+
+  // Sync Theme Mode to document root class and localStorage
+  useEffect(() => {
+    document.documentElement.className = `theme-${themeMode}`;
+    localStorage.setItem('dotnet_learnlab_theme', themeMode);
+  }, [themeMode]);
 
   // Load initial data
   useEffect(() => {
@@ -242,6 +253,8 @@ export const App: React.FC = () => {
       <Header
         user={user}
         personas={personas}
+        themeMode={themeMode}
+        onToggleTheme={setThemeMode}
         onSwitchPersona={handleSwitchPersona}
         onOpenDashboard={() => setShowDashboard(true)}
         onOpenLeaderboard={() => setShowLeaderboard(true)}
@@ -251,181 +264,121 @@ export const App: React.FC = () => {
         isPrintMode={isPrintMode}
       />
 
-      {/* Main Workspace Body */}
-      <div className="flex-1 flex overflow-hidden">
-        {/* Module Sidebar */}
-        <ModuleSidebar
-          modules={modules}
-          activeModuleId={activeModuleId}
-          activeLessonId={activeLessonId}
-          activeTab={learningTab}
-          completedLessonIds={user.completedLessonIds}
-          completedQuizIds={user.completedQuizIds}
-          completedChallengeIds={user.completedChallengeIds}
-          bookmarkedLessonIds={user.bookmarkedLessonIds}
-          onSelectLesson={handleSelectLesson}
-          onSelectTab={setLearningTab}
-        />
+      {/* Main 4-Column Workspace Grid */}
+      <Workspace4Col
+        activeLessonTitle={currentLesson?.title}
+        /* COLUMN 1: Content & Modules Tree */
+        contentCol={
+          <ModuleSidebar
+            modules={modules}
+            activeModuleId={activeModuleId}
+            activeLessonId={activeLessonId}
+            activeTab={learningTab}
+            completedLessonIds={user.completedLessonIds}
+            completedQuizIds={user.completedQuizIds}
+            completedChallengeIds={user.completedChallengeIds}
+            bookmarkedLessonIds={user.bookmarkedLessonIds}
+            onSelectLesson={handleSelectLesson}
+            onSelectTab={setLearningTab}
+          />
+        }
+        /* COLUMN 2: Learning Area & Theory */
+        theoryCol={
+          <div className="h-full overflow-y-auto">
+            {learningTab === 'lesson' && currentLesson && (
+              <LessonViewer
+                lesson={currentLesson}
+                module={currentModule}
+                isCompleted={user.completedLessonIds.includes(currentLesson.id)}
+                isBookmarked={user.bookmarkedLessonIds.includes(currentLesson.id)}
+                onToggleComplete={handleToggleComplete}
+                onToggleBookmark={handleToggleBookmark}
+                onLoadCodeIntoEditor={(code) => {
+                  setEditorCode(code);
+                  setActiveSnippetName(`${currentLesson.title} Snippet`);
+                  setAnalysisResult(simulateCodeAnalysis(code));
+                }}
+                onOpenQuizTab={() => setLearningTab('quiz')}
+                onOpenFlashcardsTab={() => setLearningTab('flashcards')}
+                onOpenPrintView={() => setIsPrintMode(true)}
+              />
+            )}
 
-        {/* Resizable Split-Screen Workspace */}
-        <SplitView
-          leftTitle="Learning Area & Theory"
-          rightTitle="Behind-the-Scenes & C# Studio"
-          defaultRatio={0.46}
-          leftPane={
-            <div className="h-full overflow-y-auto">
-              {learningTab === 'lesson' && currentLesson && (
-                <LessonViewer
-                  lesson={currentLesson}
-                  module={currentModule}
-                  isCompleted={user.completedLessonIds.includes(currentLesson.id)}
-                  isBookmarked={user.bookmarkedLessonIds.includes(currentLesson.id)}
-                  onToggleComplete={handleToggleComplete}
-                  onToggleBookmark={handleToggleBookmark}
-                  onLoadCodeIntoEditor={(code) => {
-                    setEditorCode(code);
-                    setActiveSnippetName(`${currentLesson.title} Snippet`);
-                    setAnalysisResult(simulateCodeAnalysis(code));
-                  }}
-                  onOpenQuizTab={() => setLearningTab('quiz')}
-                  onOpenFlashcardsTab={() => setLearningTab('flashcards')}
-                  onOpenPrintView={() => setIsPrintMode(true)}
-                />
-              )}
+            {learningTab === 'quiz' && (
+              <QuizComponent
+                quizzes={currentModule.quizzes}
+                moduleTitle={currentModule.title}
+                onCompleteQuiz={handleQuizComplete}
+                onBackToLesson={() => setLearningTab('lesson')}
+              />
+            )}
 
-              {learningTab === 'quiz' && (
-                <QuizComponent
-                  quizzes={currentModule.quizzes}
-                  moduleTitle={currentModule.title}
-                  onCompleteQuiz={handleQuizComplete}
-                  onBackToLesson={() => setLearningTab('lesson')}
-                />
-              )}
+            {learningTab === 'flashcards' && (
+              <FlashcardDeck
+                flashcards={currentModule.flashcards}
+                moduleTitle={currentModule.title}
+                onBackToLesson={() => setLearningTab('lesson')}
+              />
+            )}
 
-              {learningTab === 'flashcards' && (
-                <FlashcardDeck
-                  flashcards={currentModule.flashcards}
-                  moduleTitle={currentModule.title}
-                  onBackToLesson={() => setLearningTab('lesson')}
-                />
-              )}
-
-              {learningTab === 'challenge' && currentModule.dragDropChallenges[0] && (
-                <DragDropChallengeComponent
-                  challenge={currentModule.dragDropChallenges[0]}
-                  onSolveChallenge={handleSolveChallenge}
-                  onSendToEditor={(code) => {
-                    setEditorCode(code);
-                    setActiveSnippetName(`${currentModule.title} Puzzle`);
-                    setAnalysisResult(simulateCodeAnalysis(code));
-                  }}
-                  onBackToLesson={() => setLearningTab('lesson')}
-                />
-              )}
+            {learningTab === 'challenge' && currentModule.dragDropChallenges[0] && (
+              <DragDropChallengeComponent
+                challenge={currentModule.dragDropChallenges[0]}
+                onSolveChallenge={handleSolveChallenge}
+                onSendToEditor={(code) => {
+                  setEditorCode(code);
+                  setActiveSnippetName(`${currentModule.title} Puzzle`);
+                  setAnalysisResult(simulateCodeAnalysis(code));
+                }}
+                onBackToLesson={() => setLearningTab('lesson')}
+              />
+            )}
+          </div>
+        }
+        /* COLUMN 3: C# Code Studio */
+        editorCol={
+          <div className="h-full flex flex-col overflow-hidden">
+            <div className="flex-1 overflow-hidden">
+              <CodeEditor
+                code={editorCode}
+                themeMode={themeMode}
+                onChange={(val) => {
+                  setEditorCode(val);
+                  setAnalysisResult(simulateCodeAnalysis(val));
+                }}
+                onRunCode={handleRunCode}
+                onResetCode={() => {
+                  if (currentLesson?.starterCode) {
+                    setEditorCode(currentLesson.starterCode);
+                    setAnalysisResult(simulateCodeAnalysis(currentLesson.starterCode));
+                  }
+                }}
+                isRunning={isRunning}
+                activeSnippetName={activeSnippetName}
+                onSelectSnippet={(snipCode, name) => {
+                  setEditorCode(snipCode);
+                  setActiveSnippetName(name);
+                  setAnalysisResult(simulateCodeAnalysis(snipCode));
+                }}
+              />
             </div>
-          }
-          rightPane={
-            <div className="h-full flex flex-col overflow-hidden">
-              {/* Studio Layout Control Header */}
-              <div className="h-9 px-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
-                <div className="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[11px]">
-                  <button
-                    onClick={() => setStudioLayout('split')}
-                    className={`px-2.5 py-0.5 rounded-md font-semibold transition-all ${
-                      studioLayout === 'split'
-                        ? 'bg-indigo-600 text-white shadow-xs'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    Split Studio
-                  </button>
-                  <button
-                    onClick={() => setStudioLayout('editor')}
-                    className={`px-2.5 py-0.5 rounded-md font-semibold transition-all ${
-                      studioLayout === 'editor'
-                        ? 'bg-indigo-600 text-white shadow-xs'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    C# Editor Only
-                  </button>
-                  <button
-                    onClick={() => setStudioLayout('visualizer')}
-                    className={`px-2.5 py-0.5 rounded-md font-semibold transition-all ${
-                      studioLayout === 'visualizer'
-                        ? 'bg-indigo-600 text-white shadow-xs'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    Behind-the-Scenes Only
-                  </button>
-                </div>
 
-                <span className="text-[10px] text-slate-500 font-mono hidden sm:inline">
-                  Roslyn Compiler & CoreCLR RyuJIT Virtual Runtime
-                </span>
-              </div>
-
-              {/* Upper Section: Monaco C# Editor & Behind-the-Scenes */}
-              <div className="flex-1 flex flex-col xl:flex-row overflow-hidden border-b border-slate-800">
-                {/* C# Code Editor (Shown in 'split' or 'editor' layout) */}
-                {studioLayout !== 'visualizer' && (
-                  <div
-                    className={`flex flex-col overflow-hidden border-b xl:border-b-0 ${
-                      studioLayout === 'split' ? 'flex-1 xl:border-r border-slate-800' : 'w-full flex-1'
-                    }`}
-                  >
-                    <CodeEditor
-                      code={editorCode}
-                      onChange={(val) => {
-                        setEditorCode(val);
-                        setAnalysisResult(simulateCodeAnalysis(val));
-                      }}
-                      onRunCode={handleRunCode}
-                      onResetCode={() => {
-                        if (currentLesson?.starterCode) {
-                          setEditorCode(currentLesson.starterCode);
-                          setAnalysisResult(simulateCodeAnalysis(currentLesson.starterCode));
-                        }
-                      }}
-                      isRunning={isRunning}
-                      activeSnippetName={activeSnippetName}
-                      onSelectSnippet={(snipCode, name) => {
-                        setEditorCode(snipCode);
-                        setActiveSnippetName(name);
-                        setAnalysisResult(simulateCodeAnalysis(snipCode));
-                      }}
-                    />
-                  </div>
-                )}
-
-                {/* Behind-the-Scenes Runtime & Memory Visualizer (Shown in 'split' or 'visualizer' layout) */}
-                {studioLayout !== 'editor' && (
-                  <div
-                    className={`flex flex-col overflow-hidden bg-slate-950 ${
-                      studioLayout === 'split' ? 'flex-1' : 'w-full flex-1'
-                    }`}
-                  >
-                    <BehindTheScenesView
-                      analysis={analysisResult}
-                      viewMode={viewMode}
-                      onToggleViewMode={setViewMode}
-                    />
-                  </div>
-                )}
-              </div>
-
-              {/* Lower Section: Real-time Live Console Output (Shown when editor is visible) */}
-              {studioLayout !== 'visualizer' && (
-                <ConsoleOutput
-                  result={executionResult}
-                  isRunning={isRunning}
-                />
-              )}
-            </div>
-          }
-        />
-      </div>
+            {/* Real-time Console Output */}
+            <ConsoleOutput
+              result={executionResult}
+              isRunning={isRunning}
+            />
+          </div>
+        }
+        /* COLUMN 4: Behind the Scene Runtime Lab */
+        runtimeCol={
+          <BehindTheScenesView
+            analysis={analysisResult}
+            viewMode={viewMode}
+            onToggleViewMode={setViewMode}
+          />
+        }
+      />
 
       {/* Gamification & Profile Modals */}
       {showDashboard && (

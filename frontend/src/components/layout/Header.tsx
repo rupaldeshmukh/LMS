@@ -9,13 +9,19 @@ import {
   Trophy,
   LayoutDashboard,
   ShieldCheck,
-  ChevronDown
+  ChevronDown,
+  Sun,
+  Moon,
+  Sparkles,
+  Columns
 } from 'lucide-react';
-import { UserProfile, StudentPersona } from '../../types';
+import { UserProfile, StudentPersona, ThemeMode } from '../../types';
 
 interface HeaderProps {
   user: UserProfile;
   personas: StudentPersona[];
+  themeMode: ThemeMode;
+  onToggleTheme: (mode: ThemeMode) => void;
   onSwitchPersona: (personaId: string) => void;
   onOpenDashboard: () => void;
   onOpenLeaderboard: () => void;
@@ -28,6 +34,8 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   user,
   personas,
+  themeMode,
+  onToggleTheme,
   onSwitchPersona,
   onOpenDashboard,
   onOpenLeaderboard,
@@ -101,6 +109,51 @@ export const Header: React.FC<HeaderProps> = ({
           <LayoutDashboard className="w-4 h-4 text-blue-400" />
           <span>Milestones</span>
         </button>
+
+        {/* 3-Stage Display Theme Toggle */}
+        <div className="flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-xs">
+          {/* Day Mode (White Display) */}
+          <button
+            onClick={() => onToggleTheme('light')}
+            title="Day Mode: High-contrast white display"
+            className={`flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-all ${
+              themeMode === 'light'
+                ? 'bg-amber-400 text-slate-950 font-bold shadow-xs'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Sun className="w-3.5 h-3.5 text-amber-500" />
+            <span className="hidden sm:inline">Day</span>
+          </button>
+
+          {/* Slate Mode (Current UI) */}
+          <button
+            onClick={() => onToggleTheme('slate')}
+            title="Slate Mode: Modern deep navy & slate classroom"
+            className={`flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-all ${
+              themeMode === 'slate'
+                ? 'bg-indigo-600 text-white font-bold shadow-xs'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5 text-indigo-300" />
+            <span className="hidden sm:inline">Slate</span>
+          </button>
+
+          {/* OLED Night Mode (Pure Black) */}
+          <button
+            onClick={() => onToggleTheme('oled')}
+            title="Night Mode: OLED pitch black & high contrast"
+            className={`flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-all ${
+              themeMode === 'oled'
+                ? 'bg-purple-600 text-white font-bold shadow-xs'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Moon className="w-3.5 h-3.5 text-purple-300" />
+            <span className="hidden sm:inline">Night</span>
+          </button>
+        </div>
 
         {/* Print / Study Cheatsheet Mode Toggle */}
         <button

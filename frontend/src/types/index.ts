@@ -1,3 +1,5 @@
+export type ThemeMode = 'light' | 'slate' | 'oled';
+
 export interface CourseModule {
   id: string;
   title: string;

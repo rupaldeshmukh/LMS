@@ -10,6 +10,8 @@ import {
   Terminal
 } from 'lucide-react';
 
+import { ThemeMode } from '../../types';
+
 interface CodeEditorProps {
   code: string;
   onChange: (value: string) => void;
@@ -17,6 +19,7 @@ interface CodeEditorProps {
   onResetCode: () => void;
   isRunning: boolean;
   activeSnippetName?: string;
+  themeMode?: ThemeMode;
   onSelectSnippet: (snippetCode: string, name: string) => void;
 }
 
@@ -27,6 +30,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
   onResetCode,
   isRunning,
   activeSnippetName = "Custom Playground",
+  themeMode = 'slate',
   onSelectSnippet
 }) => {
   const [dropdownOpen, setDropdownOpen] = React.useState(false);
@@ -132,7 +136,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
         <Editor
           height="100%"
           language="csharp"
-          theme="vs-dark"
+          theme={themeMode === 'light' ? 'vs' : 'vs-dark'}
           value={code}
           onChange={(val) => onChange(val || '')}
           options={{
