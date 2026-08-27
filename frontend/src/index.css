@@ -38,25 +38,27 @@
   --accent-amber: #f59e0b;
 }
 
+/* DAY MODE (Pure Clean White & Black High-Contrast Aesthetic) */
 html.theme-light {
-  --bg-app: #f1f5f9;
-  --bg-surface: #f8fafc;
+  --bg-app: #ffffff;
+  --bg-surface: #ffffff;
   --bg-panel: #ffffff;
   --bg-card: #ffffff;
-  --bg-card-hover: #f1f5f9;
+  --bg-card-hover: #f8fafc;
   --bg-subtle: #f8fafc;
-  --bg-active: #e0e7ff;
-  --border-app: #cbd5e1;
-  --border-panel: #e2e8f0;
-  --text-main: #0f172a;
-  --text-muted: #475569;
+  --bg-active: #000000;
+  --border-app: #e2e8f0;
+  --border-panel: #cbd5e1;
+  --text-main: #000000;
+  --text-muted: #334155;
   --text-faint: #64748b;
   --code-bg: #f8fafc;
-  --accent-indigo: #4f46e5;
-  --accent-emerald: #059669;
-  --accent-amber: #d97706;
+  --accent-indigo: #4338ca;
+  --accent-emerald: #047857;
+  --accent-amber: #b45309;
 }
 
+/* OLED PURE BLACK NIGHT MODE */
 html.theme-oled {
   --bg-app: #000000;
   --bg-surface: #000000;
@@ -84,7 +86,7 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 /* Custom Scrollbars */
@@ -147,44 +149,117 @@ button {
   cursor: pointer;
 }
 
-/* Day Mode Component Overrides for high readability */
+/* ==========================================================================
+   DAY MODE: High-Contrast Pure White & Black Polish
+   ========================================================================== */
+
+html.theme-light body,
+html.theme-light #root,
 html.theme-light .bg-slate-950 {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
 }
 
-html.theme-light .bg-slate-900 {
+html.theme-light .bg-slate-900,
+html.theme-light .bg-slate-900\/90,
+html.theme-light .bg-slate-900\/70,
+html.theme-light .bg-slate-900\/60,
+html.theme-light .bg-slate-900\/40 {
   background-color: #ffffff !important;
-  color: #0f172a !important;
+  color: #000000 !important;
 }
 
 html.theme-light .bg-slate-850,
-html.theme-light .bg-slate-800 {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
+html.theme-light .bg-slate-850\/60,
+html.theme-light .bg-slate-800,
+html.theme-light .bg-slate-800\/80,
+html.theme-light .bg-slate-800\/70,
+html.theme-light .bg-slate-800\/60,
+html.theme-light .bg-slate-750 {
+  background-color: #ffffff !important;
+  color: #000000 !important;
 }
 
+/* Crisp Clean Borders in Day Mode */
 html.theme-light .border-slate-800,
-html.theme-light .border-slate-700 {
+html.theme-light .border-slate-800\/80,
+html.theme-light .border-slate-800\/60,
+html.theme-light .border-slate-800\/40,
+html.theme-light .border-slate-700,
+html.theme-light .border-slate-700\/80,
+html.theme-light .border-slate-700\/60,
+html.theme-light .border-slate-600 {
   border-color: #e2e8f0 !important;
 }
 
+/* High-Contrast Text in Day Mode */
+html.theme-light .text-white,
 html.theme-light .text-slate-100,
 html.theme-light .text-slate-200,
 html.theme-light .text-slate-300 {
-  color: #0f172a !important;
+  color: #000000 !important;
 }
 
 html.theme-light .text-slate-400 {
-  color: #475569 !important;
+  color: #334155 !important;
 }
 
 html.theme-light .text-slate-500,
 html.theme-light .text-slate-600 {
+  color: #475569 !important;
+}
+
+/* Inputs & Search Bars in Day Mode */
+html.theme-light input[type="text"],
+html.theme-light textarea {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.theme-light input::placeholder {
   color: #64748b !important;
 }
 
-/* OLED Pure Black Overrides */
+/* Buttons in Day Mode */
+html.theme-light button:not(.bg-indigo-600):not(.bg-emerald-600):not(.bg-purple-600):not(.bg-amber-400):not(.bg-rose-600) {
+  border-color: #e2e8f0;
+}
+
+html.theme-light button:hover:not(.bg-indigo-600):not(.bg-emerald-600):not(.bg-purple-600):not(.bg-amber-400):not(.bg-rose-600) {
+  background-color: #f8fafc !important;
+  color: #000000 !important;
+}
+
+/* Active Highlight Elements in Day Mode */
+html.theme-light .bg-indigo-600 {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.theme-light .bg-indigo-600 * {
+  color: #ffffff !important;
+}
+
+html.theme-light .border-indigo-500\/40 {
+  border-color: #000000 !important;
+}
+
+/* Collapsed Side Strips in Day Mode */
+html.theme-light [class*="vertical-lr"] {
+  color: #000000 !important;
+}
+
+/* Code Snippet Box in Day Mode */
+html.theme-light pre,
+html.theme-light .font-mono {
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   OLED PURE BLACK OVERRIDES
+   ========================================================================== */
+
 html.theme-oled .bg-slate-950 {
   background-color: #000000 !important;
 }
@@ -202,7 +277,10 @@ html.theme-oled .border-slate-800 {
   border-color: #27272a !important;
 }
 
-/* Printer-Friendly Rules */
+/* ==========================================================================
+   PRINTER-FRIENDLY RULES
+   ========================================================================== */
+
 @media print {
   body {
     background: white !important;

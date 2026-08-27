@@ -7,15 +7,15 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: #020617;
-  color: #f8fafc;
+  background-color: var(--bg-app);
+  color: var(--text-main);
   overflow: hidden;
 }
 
 /* Header Styles */
 .header-bar {
-  background-color: #0f172a;
-  border-bottom: 1px solid #1e293b;
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border-app);
   padding: 0.65rem 1rem;
   display: flex;
   align-items: center;
@@ -27,8 +27,8 @@
 
 /* Sidebar Styles */
 .sidebar-container {
-  background-color: #0f172a;
-  border-right: 1px solid #1e293b;
+  background-color: var(--bg-panel);
+  border-right: 1px solid var(--border-app);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -37,21 +37,21 @@
 
 .module-card {
   border-radius: 0.75rem;
-  border: 1px solid #1e293b;
-  background-color: rgba(15, 23, 42, 0.5);
+  border: 1px solid var(--border-app);
+  background-color: var(--bg-card);
   transition: all 0.2s ease;
   overflow: hidden;
   margin-bottom: 0.5rem;
 }
 
 .module-card:hover {
-  border-color: #334155;
-  background-color: rgba(30, 41, 59, 0.5);
+  border-color: var(--border-panel);
+  background-color: var(--bg-card-hover);
 }
 
 .module-card.active {
-  border-color: rgba(99, 102, 241, 0.5);
-  background-color: rgba(30, 41, 59, 0.7);
+  border-color: var(--accent-indigo);
+  background-color: var(--bg-card-hover);
 }
 
 /* Split-Screen Workspace */
@@ -60,12 +60,12 @@
   flex: 1;
   overflow: hidden;
   position: relative;
-  background-color: #020617;
+  background-color: var(--bg-app);
 }
 
 .learning-pane {
-  background-color: rgba(15, 23, 42, 0.6);
-  border-right: 1px solid #1e293b;
+  background-color: var(--bg-panel);
+  border-right: 1px solid var(--border-app);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -73,7 +73,7 @@
 }
 
 .studio-pane {
-  background-color: #020617;
+  background-color: var(--bg-app);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -82,38 +82,38 @@
 
 /* Card Containers & Badges */
 .theory-card {
-  background-color: #0f172a;
-  border: 1px solid #1e293b;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-app);
   border-radius: 1rem;
   padding: 1.25rem;
   margin-bottom: 1rem;
 }
 
 .analogy-card {
-  background: linear-gradient(135deg, rgba(69, 26, 3, 0.35), rgba(120, 53, 15, 0.15));
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: var(--bg-card);
+  border: 1px solid rgba(245, 158, 11, 0.4);
   border-radius: 1rem;
   padding: 1rem 1.25rem;
-  color: #fef3c7;
+  color: var(--text-main);
 }
 
 .mnemonic-card {
-  background: linear-gradient(135deg, rgba(59, 7, 100, 0.4), rgba(49, 46, 129, 0.3));
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: var(--bg-card);
+  border: 1px solid rgba(168, 85, 247, 0.4);
   border-radius: 0.75rem;
   padding: 0.85rem 1rem;
-  color: #f3e8ff;
+  color: var(--text-main);
 }
 
 /* Code Snippet Box */
 .code-box {
-  background-color: #020617;
-  border: 1px solid #1e293b;
+  background-color: var(--code-bg);
+  border: 1px solid var(--border-app);
   border-radius: 0.75rem;
   padding: 1rem;
   font-family: 'Fira Code', 'Cascadia Code', Consolas, monospace;
   font-size: 0.8rem;
-  color: #f8fafc;
+  color: var(--text-main);
   overflow-x: auto;
   line-height: 1.6;
 }
@@ -122,7 +122,7 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(2, 6, 23, 0.8);
+  background-color: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -132,14 +132,34 @@
 }
 
 .modal-card {
-  background-color: #0f172a;
-  border: 1px solid #334155;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-panel);
   border-radius: 1.25rem;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   width: 100%;
   max-width: 42rem;
   overflow: hidden;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
+  color: var(--text-main);
+}
+
+/* Day Mode Explicit Overrides for Custom Elements */
+html.theme-light .analogy-card {
+  background-color: #fefce8 !important;
+  border-color: #fef08a !important;
+  color: #713f12 !important;
+}
+
+html.theme-light .mnemonic-card {
+  background-color: #faf5ff !important;
+  border-color: #e9d5ff !important;
+  color: #581c87 !important;
+}
+
+html.theme-light .code-box {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
 }
