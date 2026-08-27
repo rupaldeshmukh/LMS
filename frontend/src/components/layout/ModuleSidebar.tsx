@@ -153,16 +153,16 @@ export const ModuleSidebar: React.FC<ModuleSidebarProps> = ({
                       {module.description || module.shortDescription}
                     </p>
                     <div className="flex items-center gap-1.5 mt-0.5">
-                      <span className={`text-[10px] px-1.5 py-0.2 rounded font-medium ${
+                      <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold ${
                         module.difficulty === 'Beginner'
-                          ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/40'
+                          ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800/40'
                           : module.difficulty === 'Intermediate'
-                          ? 'bg-amber-950 text-amber-400 border border-amber-800/40'
-                          : 'bg-purple-950 text-purple-400 border border-purple-800/40'
+                          ? 'bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-400 border border-amber-300 dark:border-amber-800/40'
+                          : 'bg-purple-100 dark:bg-purple-950 text-purple-900 dark:text-purple-400 border border-purple-300 dark:border-purple-800/40'
                       }`}>
                         {module.difficulty}
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
                         {module.estimatedMinutes} min
                       </span>
                     </div>
@@ -171,16 +171,16 @@ export const ModuleSidebar: React.FC<ModuleSidebarProps> = ({
 
                 <div className="flex items-center gap-1 shrink-0">
                   {isFullyCompleted ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
                   ) : (
-                    <span className="text-[10px] text-slate-400 font-mono">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
                       {completedCount}/{totalLessons}
                     </span>
                   )}
                   {isExpanded ? (
-                    <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+                    <ChevronDown className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                   ) : (
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                   )}
                 </div>
               </button>
@@ -203,13 +203,13 @@ export const ModuleSidebar: React.FC<ModuleSidebarProps> = ({
                         }}
                         className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-all text-left ${
                           isActive
-                            ? 'bg-indigo-600 text-white font-semibold shadow-sm'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                            ? 'bg-indigo-600 text-white font-bold shadow-sm'
+                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-800 hover:text-white'
                         }`}
                       >
                         <div className="flex items-center gap-2 truncate pr-2">
                           <BookOpen className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`} />
-                          <span className="truncate">{lesson.title}</span>
+                          <span className={`truncate ${isActive ? 'text-white font-bold' : ''}`}>{lesson.title}</span>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
                           {isBookmarked && <Bookmark className="w-3 h-3 text-amber-400 fill-amber-400" />}

@@ -4,16 +4,13 @@ import {
   Flame,
   Award,
   Printer,
-  User,
-  LogOut,
-  Trophy,
-  LayoutDashboard,
-  ShieldCheck,
   ChevronDown,
   Sun,
   Moon,
   Sparkles,
-  Columns
+  Trophy,
+  LayoutDashboard,
+  ShieldCheck
 } from 'lucide-react';
 import { UserProfile, StudentPersona, ThemeMode } from '../../types';
 
@@ -45,58 +42,59 @@ export const Header: React.FC<HeaderProps> = ({
   isPrintMode
 }) => {
   const [personaDropdownOpen, setPersonaDropdownOpen] = React.useState(false);
+  const isLight = themeMode === 'light';
 
   return (
-    <header className="bg-slate-900 border-b border-slate-800 text-white px-4 py-2.5 flex items-center justify-between sticky top-0 z-40 shadow-sm print:hidden">
+    <header className="h-14 px-4 bg-slate-900 border-b border-slate-800 text-white flex items-center justify-between sticky top-0 z-40 shadow-xs print:hidden transition-colors">
       {/* Brand & Title */}
       <div className="flex items-center gap-3">
-        <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-xl text-white shadow-md shadow-indigo-500/20 flex items-center justify-center">
+        <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-xl text-white shadow-md shadow-indigo-500/20 flex items-center justify-center shrink-0">
           <Code2 className="w-5 h-5 text-white" />
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-bold text-base tracking-tight text-white flex items-center gap-1.5">
-              .NET <span className="text-indigo-400">LearnLab</span>
+            <h1 className="font-bold text-sm sm:text-base tracking-tight text-white flex items-center gap-1.5">
+              .NET <span className={isLight ? "text-slate-900 font-extrabold" : "text-indigo-400"}>LearnLab</span>
             </h1>
-            <span className="bg-indigo-950 text-indigo-300 text-[10px] font-semibold px-2 py-0.5 rounded-full border border-indigo-700/50">
+            <span className="hidden md:inline bg-indigo-950 text-indigo-300 text-[10px] font-semibold px-2 py-0.2 rounded-full border border-indigo-700/50">
               Interactive C# Studio
             </span>
           </div>
-          <p className="text-xs text-slate-400 hidden sm:block">
+          <p className="text-[11px] text-slate-400 hidden sm:block">
             Split-Screen C# Virtual Classroom & Behind-the-Scenes Runtime Lab
           </p>
         </div>
       </div>
 
-      {/* Center Actions: Gamification Stats */}
-      <div className="flex items-center gap-2 sm:gap-4">
+      {/* Center Actions: Gamification Stats & Theme Selector */}
+      <div className="flex items-center gap-1.5 sm:gap-3">
         {/* Streak Counter */}
         <button
           onClick={onOpenDashboard}
           title="Daily Learning Streak"
-          className="flex items-center gap-1.5 bg-slate-800/80 hover:bg-slate-800 border border-amber-500/30 px-2.5 py-1 rounded-lg text-xs font-semibold text-amber-400 transition-all hover:scale-105"
+          className="flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-750 border border-amber-500/40 px-2.5 py-1 rounded-lg text-xs font-semibold text-amber-400 transition-all hover:scale-105"
         >
-          <Flame className="w-4 h-4 text-amber-500 fill-amber-500 animate-pulse" />
-          <span>{user.currentStreak} Day Streak</span>
+          <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+          <span className="font-bold">{user.currentStreak} Day Streak</span>
         </button>
 
         {/* XP Points */}
         <button
           onClick={onOpenBadges}
           title="Total Knowledge XP"
-          className="flex items-center gap-1.5 bg-slate-800/80 hover:bg-slate-800 border border-purple-500/30 px-2.5 py-1 rounded-lg text-xs font-semibold text-purple-300 transition-all hover:scale-105"
+          className="flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-750 border border-purple-500/40 px-2.5 py-1 rounded-lg text-xs font-semibold text-purple-300 transition-all hover:scale-105"
         >
-          <Award className="w-4 h-4 text-purple-400" />
-          <span>{user.totalXp} XP</span>
+          <Award className="w-3.5 h-3.5 text-purple-400" />
+          <span className="font-bold">{user.totalXp} XP</span>
         </button>
 
         {/* Leaderboard Button */}
         <button
           onClick={onOpenLeaderboard}
           title="Classroom Leaderboard"
-          className="hidden md:flex items-center gap-1.5 bg-slate-800/80 hover:bg-slate-800 border border-emerald-500/30 px-2.5 py-1 rounded-lg text-xs font-semibold text-emerald-400 transition-all hover:scale-105"
+          className="hidden md:flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-750 border border-emerald-500/40 px-2.5 py-1 rounded-lg text-xs font-semibold text-emerald-400 transition-all hover:scale-105"
         >
-          <Trophy className="w-4 h-4 text-emerald-400" />
+          <Trophy className="w-3.5 h-3.5 text-emerald-400" />
           <span>Ranks</span>
         </button>
 
@@ -104,9 +102,9 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={onOpenDashboard}
           title="Student Milestones & Radar"
-          className="hidden lg:flex items-center gap-1.5 bg-slate-800/80 hover:bg-slate-800 border border-blue-500/30 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-400 transition-all hover:scale-105"
+          className="hidden lg:flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-750 border border-blue-500/40 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-400 transition-all hover:scale-105"
         >
-          <LayoutDashboard className="w-4 h-4 text-blue-400" />
+          <LayoutDashboard className="w-3.5 h-3.5 text-blue-400" />
           <span>Milestones</span>
         </button>
 
@@ -118,7 +116,7 @@ export const Header: React.FC<HeaderProps> = ({
             title="Day Mode: High-contrast white display"
             className={`flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-all ${
               themeMode === 'light'
-                ? 'bg-amber-400 text-slate-950 font-bold shadow-xs'
+                ? 'bg-amber-400 text-black font-bold shadow-xs'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -161,12 +159,12 @@ export const Header: React.FC<HeaderProps> = ({
           title="Toggle Black & White Printer-Friendly Study Cheatsheet"
           className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border ${
             isPrintMode
-              ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-md font-bold'
+              ? 'bg-amber-400 text-black border-amber-300 shadow-md font-bold'
               : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
           }`}
         >
           <Printer className="w-3.5 h-3.5" />
-          <span>{isPrintMode ? 'Back to Lab' : 'Print Study Notes'}</span>
+          <span className="hidden sm:inline">{isPrintMode ? 'Back to Lab' : 'Print Notes'}</span>
         </button>
       </div>
 

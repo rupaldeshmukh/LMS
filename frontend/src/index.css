@@ -16,72 +16,68 @@
 }
 
 /* ==========================================================================
-   3-Stage Theme System (1. Day / White Display, 2. Slate / Current UI, 3. OLED / Night View)
+   CSS CUSTOM PROPERTIES: 3-STAGE THEME PALETTE
    ========================================================================== */
 
 :root, html.theme-slate {
-  --bg-app: #020617;
+  --bg-white: #ffffff;
+  --bg-light: #fafbfc;
+  --text-black: #000000;
+  --text-white: #ffffff;
+  --hover-bg-dark: #000000;
+  --hover-bg-light: #ffffff;
+  --transition: 180ms ease;
+
+  --bg-color: #020617;
   --bg-surface: #0b1120;
   --bg-panel: #0f172a;
   --bg-card: #131d33;
-  --bg-card-hover: #1e293b;
-  --bg-subtle: #0f172a;
-  --bg-active: #312e81;
-  --border-app: #1e293b;
-  --border-panel: #334155;
-  --text-main: #f8fafc;
+  --text-color: #f8fafc;
   --text-muted: #94a3b8;
-  --text-faint: #64748b;
+  --hover-bg: #1e293b;
+  --hover-text: #ffffff;
+  --border-color: #1e293b;
+  --active-bg: #4f46e5;
+  --active-text: #ffffff;
   --code-bg: #020617;
-  --accent-indigo: #6366f1;
-  --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
 }
 
-/* DAY MODE (Pure Clean Black & White Minimalist High-Contrast) */
+/* DAY MODE PALETTE: Pure White (#FFFFFF) & Pure Black (#000000) */
 html.theme-light {
-  --bg-app: #ffffff;
+  --bg-color: #ffffff;
   --bg-surface: #ffffff;
   --bg-panel: #ffffff;
   --bg-card: #ffffff;
-  --bg-card-hover: #f8fafc;
-  --bg-subtle: #f8fafc;
-  --bg-active: #000000;
-  --border-app: #cbd5e1;
-  --border-panel: #94a3b8;
-  --text-main: #000000;
+  --text-color: #000000;
   --text-muted: #1e293b;
-  --text-faint: #475569;
+  --hover-bg: #000000;
+  --hover-text: #ffffff;
+  --border-color: #cbd5e1;
+  --active-bg: #000000;
+  --active-text: #ffffff;
   --code-bg: #f8fafc;
-  --accent-indigo: #000000;
-  --accent-emerald: #000000;
-  --accent-amber: #000000;
 }
 
 /* OLED PURE BLACK NIGHT MODE */
 html.theme-oled {
-  --bg-app: #000000;
+  --bg-color: #000000;
   --bg-surface: #000000;
   --bg-panel: #09090b;
   --bg-card: #121215;
-  --bg-card-hover: #18181b;
-  --bg-subtle: #050505;
-  --bg-active: #2e1065;
-  --border-app: #27272a;
-  --border-panel: #3f3f46;
-  --text-main: #ffffff;
+  --text-color: #ffffff;
   --text-muted: #a1a1aa;
-  --text-faint: #71717a;
+  --hover-bg: #18181b;
+  --hover-text: #ffffff;
+  --border-color: #27272a;
+  --active-bg: #7c3aed;
+  --active-text: #ffffff;
   --code-bg: #000000;
-  --accent-indigo: #818cf8;
-  --accent-emerald: #34d399;
-  --accent-amber: #fbbf24;
 }
 
 /* Base Body Styles */
 body {
-  background-color: var(--bg-app);
-  color: var(--text-main);
+  background-color: var(--bg-color);
+  color: var(--text-color);
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   margin: 0;
   padding: 0;
@@ -100,12 +96,8 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-app);
+  background: var(--border-color);
   border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--border-panel);
 }
 
 /* 3D Flip Card Animation */
@@ -144,17 +136,19 @@ body {
   animation: scaleUp 0.18s ease-out forwards;
 }
 
-/* Interactive Buttons */
-button {
-  cursor: pointer;
-}
-
 /* ==========================================================================
-   DAY MODE: PURE BLACK & WHITE MINIMALIST HIGH CONTRAST (ALL SECTIONS)
+   DAY MODE: GLOBAL VISIBILITY & 100% CONTRAST ENGINE
    ========================================================================== */
 
+/* 1. All background containers in Day Mode -> Pure White (#FFFFFF) */
 html.theme-light body,
 html.theme-light #root,
+html.theme-light header,
+html.theme-light nav,
+html.theme-light .learning-pane,
+html.theme-light .studio-pane,
+html.theme-light .theory-card,
+html.theme-light .workspace-panel,
 html.theme-light .bg-slate-950,
 html.theme-light .bg-slate-900,
 html.theme-light .bg-slate-900\/90,
@@ -165,217 +159,223 @@ html.theme-light .bg-slate-900\/40,
 html.theme-light .bg-slate-850,
 html.theme-light .bg-slate-850\/60,
 html.theme-light .bg-slate-800,
+html.theme-light .bg-slate-800\/90,
 html.theme-light .bg-slate-800\/80,
 html.theme-light .bg-slate-800\/70,
 html.theme-light .bg-slate-800\/60,
 html.theme-light .bg-slate-750 {
+  background: #ffffff !important;
   background-color: #ffffff !important;
   color: #000000 !important;
 }
 
-/* Crisp Clean Black & Gray Borders in Day Mode */
-html.theme-light .border-slate-800,
-html.theme-light .border-slate-800\/80,
-html.theme-light .border-slate-800\/60,
-html.theme-light .border-slate-800\/40,
-html.theme-light .border-slate-700,
-html.theme-light .border-slate-700\/80,
-html.theme-light .border-slate-700\/60,
-html.theme-light .border-slate-600 {
-  border-color: #cbd5e1 !important;
-}
-
-/* High-Contrast Pure Black Text in Day Mode */
-html.theme-light .text-white,
-html.theme-light .text-slate-100,
-html.theme-light .text-slate-200,
-html.theme-light .text-slate-300,
+/* 2. All text in Day Mode defaults to Crisp Black (#000000) */
 html.theme-light h1,
 html.theme-light h2,
 html.theme-light h3,
-html.theme-light h4 {
-  color: #000000 !important;
-  font-weight: 700;
-}
-
+html.theme-light h4,
+html.theme-light h5,
+html.theme-light h6,
+html.theme-light p,
+html.theme-light label,
+html.theme-light .text-slate-100,
+html.theme-light .text-slate-200,
+html.theme-light .text-slate-300,
 html.theme-light .text-slate-400,
-html.theme-light p {
-  color: #1e293b !important;
-}
-
 html.theme-light .text-slate-500,
-html.theme-light .text-slate-600 {
-  color: #475569 !important;
+html.theme-light .text-slate-600,
+html.theme-light .text-slate-700,
+html.theme-light .text-amber-400,
+html.theme-light .text-purple-300,
+html.theme-light .text-purple-400,
+html.theme-light .text-emerald-400,
+html.theme-light .text-indigo-300,
+html.theme-light .text-indigo-400,
+html.theme-light .text-blue-300,
+html.theme-light .text-blue-400 {
+  color: #000000 !important;
 }
 
-/* Inputs & Search Bars in Day Mode */
+/* 3. All icons on white backgrounds default to Crisp Black (#000000) */
+html.theme-light svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* 4. Universal Button & Link Styling in Day Mode */
+html.theme-light button,
+html.theme-light [role="button"],
+html.theme-light a {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  transition: all 0.15s ease-in-out;
+}
+
+html.theme-light button *,
+html.theme-light [role="button"] *,
+html.theme-light a * {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* ==========================================================================
+   HOVER & FOCUS INVERSION (UNIVERSAL)
+   White button -> on hover: Solid Black (#000000) with Pure White text (#FFFFFF)
+   ========================================================================== */
+html.theme-light button:hover,
+html.theme-light [role="button"]:hover,
+html.theme-light a:hover {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+
+html.theme-light button:hover *,
+html.theme-light [role="button"]:hover *,
+html.theme-light a:hover * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* ==========================================================================
+   ACTIVE / SOLID BLACK ELEMENTS (Presets, Active Lessons, Active Tabs)
+   Default: Solid Black Background (#000000) with Pure White text (#FFFFFF)
+   ========================================================================== */
+html.theme-light .bg-indigo-600,
+html.theme-light .bg-black,
+html.theme-light [aria-selected="true"],
+html.theme-light [aria-current="true"],
+html.theme-light .active-black-pill {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 1.5px solid #000000 !important;
+}
+
+html.theme-light .bg-indigo-600 *,
+html.theme-light .bg-black *,
+html.theme-light [aria-selected="true"] *,
+html.theme-light [aria-current="true"] *,
+html.theme-light .active-black-pill * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* On hover over an active black button -> Inverts to White background with Black text */
+html.theme-light .bg-indigo-600:hover,
+html.theme-light .bg-black:hover,
+html.theme-light [aria-selected="true"]:hover {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1.5px solid #000000 !important;
+}
+
+html.theme-light .bg-indigo-600:hover *,
+html.theme-light .bg-black:hover *,
+html.theme-light [aria-selected="true"]:hover * {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* ==========================================================================
+   LIGHT PASTEL ACCENTS (Strictly Black Text & High Contrast)
+   ========================================================================== */
+
+/* 1. Everyday Analogy (Kid-Friendly Metaphor) */
+html.theme-light [class*="from-amber"],
+html.theme-light [class*="bg-amber-950"],
+html.theme-light .analogy-card {
+  background: #fef9c3 !important;
+  background-color: #fef9c3 !important;
+  border: 1.5px solid #facc15 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+html.theme-light [class*="from-amber"] *,
+html.theme-light [class*="bg-amber-950"] *,
+html.theme-light .analogy-card * {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* 2. Memory Trick & Mnemonic */
+html.theme-light [class*="from-purple"],
+html.theme-light [class*="bg-purple-950"],
+html.theme-light .mnemonic-card {
+  background: #f3e8ff !important;
+  background-color: #f3e8ff !important;
+  border: 1.5px solid #d8b4fe !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+html.theme-light [class*="from-purple"] *,
+html.theme-light [class*="bg-purple-950"] *,
+html.theme-light .mnemonic-card * {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* 3. Difficulty Tags (Beginner / Intermediate / Advanced) */
+html.theme-light [class*="bg-emerald-100"] {
+  background-color: #dcfce7 !important;
+  border: 1.5px solid #86efac !important;
+  color: #064e3b !important;
+  font-weight: 700 !important;
+}
+html.theme-light [class*="bg-amber-100"] {
+  background-color: #fef9c3 !important;
+  border: 1.5px solid #facc15 !important;
+  color: #78350f !important;
+  font-weight: 700 !important;
+}
+html.theme-light [class*="bg-purple-100"] {
+  background-color: #f3e8ff !important;
+  border: 1.5px solid #d8b4fe !important;
+  color: #581c87 !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   INPUTS, PRE CODE BOXES & ACCESSIBILITY FOCUS
+   ========================================================================== */
 html.theme-light input[type="text"],
 html.theme-light textarea {
   background-color: #ffffff !important;
   color: #000000 !important;
-  border: 1px solid #cbd5e1 !important;
+  border: 1.5px solid #000000 !important;
 }
 
 html.theme-light input::placeholder {
-  color: #64748b !important;
+  color: #475569 !important;
 }
 
-/* Clean Black and White Buttons in Day Mode */
-html.theme-light button {
-  border-color: #cbd5e1;
-  color: #000000;
-}
-
-html.theme-light button:hover {
+html.theme-light pre,
+html.theme-light code {
   background-color: #f8fafc !important;
   color: #000000 !important;
+  border: 1.5px solid #cbd5e1 !important;
 }
 
-/* Solid Black Active Highlight Elements */
-html.theme-light .bg-indigo-600,
-html.theme-light .bg-emerald-600,
-html.theme-light .bg-purple-600 {
+/* 3px Focus Outline for Keyboard Users */
+html.theme-light button:focus-visible,
+html.theme-light a:focus-visible,
+html.theme-light input:focus-visible,
+html.theme-light textarea:focus-visible,
+html.theme-light [tabindex]:focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 2px !important;
   background-color: #000000 !important;
   color: #ffffff !important;
 }
 
-html.theme-light .bg-indigo-600 *,
-html.theme-light .bg-emerald-600 *,
-html.theme-light .bg-purple-600 * {
+html.theme-light button:focus-visible *,
+html.theme-light a:focus-visible * {
   color: #ffffff !important;
+  stroke: #ffffff !important;
 }
 
-html.theme-light .border-indigo-500\/40,
-html.theme-light .border-indigo-500\/30,
-html.theme-light .border-indigo-500\/50,
-html.theme-light .border-purple-500\/30,
-html.theme-light .border-emerald-500\/30 {
-  border-color: #cbd5e1 !important;
-}
-
-/* Collapsed Side Strips in Day Mode */
+/* Collapsed Side Strips */
 html.theme-light [class*="vertical-lr"] {
   color: #000000 !important;
   font-weight: 800 !important;
-}
-
-/* Code Snippet Box in Day Mode */
-html.theme-light pre,
-html.theme-light .font-mono {
-  color: #000000 !important;
-  background-color: #f8fafc !important;
-}
-
-/* ==========================================================================
-   DAY MODE: ALL BANNERS & SECTIONS IN CLEAN BLACK & WHITE
-   ========================================================================== */
-
-/* 1. Everyday Analogy Banner -> Clean Pure White & Black */
-html.theme-light [class*="from-amber-950"] {
-  background: #ffffff !important;
-  border: 1.5px solid #000000 !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-html.theme-light [class*="from-amber-950"] p,
-html.theme-light [class*="from-amber-950"] span,
-html.theme-light .text-amber-400,
-html.theme-light .text-amber-100,
-html.theme-light .text-amber-100\/90 {
-  color: #000000 !important;
-  font-weight: 600;
-}
-html.theme-light [class*="bg-amber-500/20"] {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-}
-html.theme-light [class*="bg-amber-500/20"] svg {
-  color: #ffffff !important;
-}
-
-/* 2. Memory Trick & Mnemonic Banner -> Clean Pure White & Black */
-html.theme-light [class*="from-purple-950"] {
-  background: #ffffff !important;
-  border: 1.5px solid #000000 !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-html.theme-light [class*="from-purple-950"] h4,
-html.theme-light [class*="from-purple-950"] p,
-html.theme-light .text-purple-300,
-html.theme-light .text-purple-200 {
-  color: #000000 !important;
-  font-weight: 600;
-}
-html.theme-light [class*="bg-purple-500/20"] {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-}
-html.theme-light [class*="bg-purple-500/20"] svg {
-  color: #ffffff !important;
-}
-
-/* 3. Intro Architecture / Metaphor Banner -> Clean Pure White & Black */
-html.theme-light [class*="border-amber-500/30"],
-html.theme-light [class*="border-indigo-500/30"] {
-  background: #ffffff !important;
-  border: 1.5px solid #000000 !important;
-  color: #000000 !important;
-}
-html.theme-light [class*="border-amber-500/30"] *,
-html.theme-light [class*="border-indigo-500/30"] * {
-  color: #000000 !important;
-}
-
-/* 4. Step-by-Step Breakdown Cards -> Clean Pure White & Black */
-html.theme-light .space-y-2\.5 > div {
-  background-color: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-html.theme-light .space-y-2\.5 h4 {
-  color: #000000 !important;
-  font-weight: 700;
-}
-html.theme-light .space-y-2\.5 p {
-  color: #1e293b !important;
-}
-html.theme-light .space-y-2\.5 [class*="bg-indigo-600/30"] {
-  background-color: #000000 !important;
-  border-color: #000000 !important;
-  color: #ffffff !important;
-}
-html.theme-light [class*="bg-slate-950/60"] {
-  background-color: #f8fafc !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #000000 !important;
-}
-
-/* 5. Memory Visualizer (Stack & Heap) -> Clean Pure White & Black */
-html.theme-light [class*="bg-slate-950/80"] {
-  background-color: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-}
-html.theme-light [class*="bg-purple-950/30"],
-html.theme-light [class*="bg-emerald-950/30"] {
-  background-color: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-}
-html.theme-light [class*="bg-purple-950/30"] *,
-html.theme-light [class*="bg-emerald-950/30"] * {
-  color: #000000 !important;
-}
-html.theme-light [class*="bg-emerald-900/60"],
-html.theme-light [class*="bg-purple-900/60"],
-html.theme-light [class*="bg-amber-950/60"] {
-  background-color: #000000 !important;
-  border-color: #000000 !important;
-  color: #ffffff !important;
-}
-html.theme-light [class*="bg-amber-950/20"],
-html.theme-light [class*="bg-purple-950/20"] {
-  background-color: #f8fafc !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #000000 !important;
 }
 
 /* ==========================================================================
