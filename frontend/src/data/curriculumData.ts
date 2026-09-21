@@ -1,6 +1,7 @@
 import { CourseModule, StudentPersona } from '../types';
+import beginnerPath from '../../../content/beginner-path.json';
 
-export const initialModulesData: CourseModule[] = [
+const existingModulesData: CourseModule[] = [
   {
     "id": "ch1",
     "title": "Ch 1: Hello, C#! Welcome, .NET!",
@@ -3536,6 +3537,11 @@ export const initialModulesData: CourseModule[] = [
     }
   }
 ];
+
+export const initialModulesData: CourseModule[] = [
+  ...(beginnerPath as CourseModule[]),
+  ...existingModulesData,
+].sort((a, b) => a.order - b.order);
 
 export const studentPersonasData: StudentPersona[] = [
   {

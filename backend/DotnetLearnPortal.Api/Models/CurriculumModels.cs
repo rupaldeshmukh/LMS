@@ -29,6 +29,49 @@ public class Lesson
     public string BlackAndWhiteDiagramSvg { get; set; } = string.Empty;
     public string StarterCode { get; set; } = string.Empty;
     public List<string> ExplanationSteps { get; set; } = new();
+    public LearningGuide? LearningGuide { get; set; }
+}
+
+public class LearningGuide
+{
+    public List<string> Objectives { get; set; } = new();
+    public List<string> Prerequisites { get; set; } = new();
+    public List<LessonVocabulary> Vocabulary { get; set; } = new();
+    public List<LessonSection> Sections { get; set; } = new();
+    public string ExpectedOutput { get; set; } = string.Empty;
+    public LessonPractice Practice { get; set; } = new();
+    public List<string> CommonMistakes { get; set; } = new();
+    public string RunMode { get; set; } = "studio";
+    public string CodeLanguage { get; set; } = "C#";
+    public List<string> SetupInstructions { get; set; } = new();
+    public List<LessonSource> Sources { get; set; } = new();
+}
+
+public class LessonVocabulary
+{
+    public string Term { get; set; } = string.Empty;
+    public string Meaning { get; set; } = string.Empty;
+}
+
+public class LessonSection
+{
+    public string Title { get; set; } = string.Empty;
+    public List<string> Paragraphs { get; set; } = new();
+}
+
+public class LessonPractice
+{
+    public string Task { get; set; } = string.Empty;
+    public string Hint { get; set; } = string.Empty;
+    public string Solution { get; set; } = string.Empty;
+}
+
+public class LessonSource
+{
+    public string Title { get; set; } = string.Empty;
+    public string Chapter { get; set; } = string.Empty;
+    public string PdfPages { get; set; } = string.Empty;
+    public string? Url { get; set; }
 }
 
 public class QuizQuestion

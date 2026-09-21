@@ -49,19 +49,7 @@ export const ModuleSidebar: React.FC<ModuleSidebarProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
-  const categories = [
-    'All',
-    'Language Fundamentals',
-    'Object-Oriented Programming',
-    'Libraries & Tooling',
-    'Data & Databases',
-    'Web & Cloud Services',
-    'Tools & Diagnostics',
-    'Architecture & Patterns',
-    'Testing & Security',
-    'Cloud & DevOps',
-    'Career & Interview'
-  ];
+  const categories = ['All', ...new Set(modules.map(module => module.category))];
 
   const toggleModule = (id: string) => {
     setExpandedModules(prev => ({ ...prev, [id]: !prev[id] }));
@@ -86,7 +74,8 @@ export const ModuleSidebar: React.FC<ModuleSidebarProps> = ({
           <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
           <input
             type="text"
-            placeholder="Search 34 modules, C# 13 & .NET 10..."
+            aria-label="Search modules and lessons"
+            placeholder={`Search ${modules.length} modules and lessons...`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-slate-800/80 border border-slate-700/80 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"

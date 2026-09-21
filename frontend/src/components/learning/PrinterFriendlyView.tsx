@@ -191,11 +191,32 @@ export const PrinterFriendlyView: React.FC<PrinterFriendlyViewProps> = ({
           </div>
         )}
 
+        {currentModule.lessons.filter(lesson => lesson.learningGuide).map(lesson => (
+          <section key={lesson.id} className="space-y-4 border-t-2 border-black pt-6">
+            <h2 className="text-xl font-bold">{lesson.title}</h2>
+            <p className="text-sm">{lesson.beginnerAnalogy}</p>
+            <h3 className="font-bold text-sm">Learning goals</h3>
+            <ul className="list-disc pl-5 text-sm">
+              {lesson.learningGuide!.objectives.map(goal => <li key={goal}>{goal}</li>)}
+            </ul>
+            {lesson.learningGuide!.sections.map(section => (
+              <div key={section.title} className="space-y-2 text-sm leading-relaxed">
+                <h3 className="font-bold">{section.title}</h3>
+                {section.paragraphs.map((text, index) => <p key={index}>{text}</p>)}
+              </div>
+            ))}
+            <h3 className="font-bold text-sm">Practice</h3>
+            <p className="text-sm">{lesson.learningGuide!.practice.task}</p>
+            <h3 className="font-bold text-sm">Worked answer</h3>
+            <p className="whitespace-pre-wrap text-sm">{lesson.learningGuide!.practice.solution}</p>
+          </section>
+        ))}
+
         {/* Footer */}
         <div className="border-t border-gray-400 pt-4 text-center text-[10px] text-gray-500 flex items-center justify-between">
           <span>.NET LearnLab • Interactive Learning Portal</span>
           <span>Printer-Optimized High Contrast</span>
-          <span>Page 1 of 1</span>
+          <span>Study notes</span>
         </div>
       </div>
     </div>

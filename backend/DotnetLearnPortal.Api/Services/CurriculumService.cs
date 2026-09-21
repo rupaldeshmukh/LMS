@@ -1,4 +1,5 @@
 using DotnetLearnPortal.Api.Models;
+using System.Text.Json;
 
 namespace DotnetLearnPortal.Api.Services;
 
@@ -8,7 +9,13 @@ public class CurriculumService : ICurriculumService
 
     public CurriculumService()
     {
-        _modules = InitializeModules();
+        using var stream = typeof(CurriculumService).Assembly
+            .GetManifestResourceStream("Curriculum.BeginnerPath.json")
+            ?? throw new InvalidOperationException("The beginner curriculum resource is missing.");
+        var beginnerModules = JsonSerializer.Deserialize<List<CourseModule>>(stream,
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+            ?? throw new InvalidOperationException("The beginner curriculum is empty.");
+        _modules = beginnerModules.Concat(InitializeModules()).OrderBy(m => m.Order).ToList();
     }
 
     public List<CourseModule> GetAllModules() => _modules;

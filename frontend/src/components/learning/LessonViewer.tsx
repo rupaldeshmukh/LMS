@@ -1,4 +1,5 @@
 import React from 'react';
+import { LearningGuideIntro, LearningGuidePractice } from './LearningGuide';
 import {
   Lesson,
   CourseModule,
@@ -96,7 +97,7 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
             <div className="p-1 bg-amber-500/20 rounded-md">
               <Lightbulb className="w-4 h-4 text-amber-400" />
             </div>
-            <span>Everyday Analogy (Kid-Friendly Metaphor)</span>
+            <span>An everyday example</span>
           </div>
           <p className="text-xs sm:text-sm text-amber-100/90 leading-relaxed font-sans">
             {lesson.beginnerAnalogy}
@@ -148,22 +149,24 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
         </div>
       )}
 
+      {lesson.learningGuide && <LearningGuideIntro guide={lesson.learningGuide} />}
+
       {/* 5. Starter Code Box with "Load into Editor" CTA */}
       {lesson.starterCode && (
         <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
           <div className="bg-slate-850 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
               <FileCode className="w-4 h-4 text-indigo-400" />
-              <span>Interactive Code Snippet</span>
+              <span>{lesson.learningGuide?.runMode === 'local-project' ? `Local example · ${lesson.learningGuide.codeLanguage}` : 'Interactive Code Snippet'}</span>
             </div>
 
-            <button
+            {lesson.learningGuide?.runMode !== 'local-project' && <button
               onClick={() => onLoadCodeIntoEditor(lesson.starterCode)}
               className="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded-lg text-xs font-semibold shadow-md shadow-indigo-600/30 transition-all hover:scale-105"
             >
               <Play className="w-3 h-3 fill-white" />
               <span>Load in C# Studio</span>
-            </button>
+            </button>}
           </div>
 
           <pre className="p-4 bg-slate-950 text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed">
@@ -231,6 +234,8 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
           </div>
         </div>
       )}
+
+      {lesson.learningGuide && <LearningGuidePractice guide={lesson.learningGuide} />}
 
       {/* 7. Lesson Footer Actions: Completion & Next Steps */}
       <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">

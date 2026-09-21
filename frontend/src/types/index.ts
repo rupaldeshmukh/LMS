@@ -33,6 +33,21 @@ export interface Lesson {
   simpleViewExplanation?: string;
   advancedViewExplanation?: string;
   steps?: LessonStep[];
+  learningGuide?: LearningGuide;
+}
+
+export interface LearningGuide {
+  objectives: string[];
+  prerequisites: string[];
+  vocabulary: { term: string; meaning: string }[];
+  sections: { title: string; paragraphs: string[] }[];
+  expectedOutput: string;
+  practice: { task: string; hint: string; solution: string };
+  commonMistakes: string[];
+  runMode: 'studio' | 'local-project';
+  codeLanguage: string;
+  setupInstructions: string[];
+  sources: { title: string; chapter: string; pdfPages: string; url?: string }[];
 }
 
 export interface LessonStep {

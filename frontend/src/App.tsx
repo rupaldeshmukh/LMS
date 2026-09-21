@@ -110,7 +110,7 @@ export const App: React.FC = () => {
 
     const mod = modules.find(m => m.id === moduleId);
     const les = mod?.lessons.find(l => l.id === lessonId);
-    if (les && les.starterCode) {
+    if (les && les.starterCode && les.learningGuide?.runMode !== 'local-project') {
       setEditorCode(les.starterCode);
       setActiveSnippetName(`${les.title} (Starter)`);
       const analysis = simulateCodeAnalysis(les.starterCode);
