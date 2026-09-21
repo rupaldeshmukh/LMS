@@ -66,6 +66,12 @@ public class RoslynCompilerService : IRoslynCompilerService
         var fullCode = WrapCodeIfNeeded(sourceCode);
         var syntaxTree = CSharpSyntaxTree.ParseText(fullCode, new CSharpParseOptions(LanguageVersion.Latest));
 
+        var securityDiagnostics = ValidateSandboxSecurity(syntaxTree);
+        if (securityDiagnostics.Any())
+        {
+            return (false, null, securityDiagnostics);
+        }
+
         var compilation = CSharpCompilation.Create(
             $"DynamicCode_{Guid.NewGuid():N}.dll",
             new[] { syntaxTree },
@@ -555,5 +561,49 @@ public class RoslynCompilerService : IRoslynCompilerService
             GcMetaphor = "Garbage Collection is like an automated night cleaning crew that sweeps away luggage whose claim tags have been thrown away.",
             JitMetaphor = "The JIT (Just-In-Time) compiler is like a live translator who translates CIL recipe instructions into lightning-fast machine code right before the chef cooks."
         };
+    }
+
+    private static List<DiagnosticDto> ValidateSandboxSecurity(SyntaxTree syntaxTree)
+    {
+        var diagnostics = new List<DiagnosticDto>();
+        var root = syntaxTree.GetRoot();
+
+        // Forbidden namespaces, types, and APIs in the online sandbox
+        var forbiddenSubstrings = new[]
+        {
+            "System.Diagnostics.Process",
+            "Process.Start",
+            "Environment.Exit",
+            "Environment.FailFast",
+            "DllImport",
+            "LibraryImport",
+            "AssemblyLoadContext",
+            "AppDomain"
+        };
+
+        foreach (var node in root.DescendantNodes())
+        {
+            var nodeText = node.ToString();
+            foreach (var forbidden in forbiddenSubstrings)
+            {
+                if (nodeText.Contains(forbidden, StringComparison.OrdinalIgnoreCase))
+                {
+                    var lineSpan = node.GetLocation().GetMappedLineSpan();
+                    diagnostics.Add(new DiagnosticDto
+                    {
+                        Id = "SEC001",
+                        Message = $"Security Policy Violation: Invoking '{forbidden}' is restricted in the online educational sandbox.",
+                        Severity = "Error",
+                        Line = lineSpan.StartLinePosition.Line + 1,
+                        Column = lineSpan.StartLinePosition.Character + 1,
+                        EndLine = lineSpan.EndLinePosition.Line + 1,
+                        EndColumn = lineSpan.EndLinePosition.Character + 1
+                    });
+                    return diagnostics;
+                }
+            }
+        }
+
+        return diagnostics;
     }
 }

@@ -10,20 +10,24 @@ import {
   Sparkles,
   Trophy,
   LayoutDashboard,
-  ShieldCheck
+  ShieldCheck,
+  LogOut,
+  UserCheck
 } from 'lucide-react';
 import { UserProfile, StudentPersona, ThemeMode } from '../../types';
 
 interface HeaderProps {
   user: UserProfile;
-  personas: StudentPersona[];
+  personas?: StudentPersona[];
+  isAuthenticated?: boolean;
   themeMode: ThemeMode;
   onToggleTheme: (mode: ThemeMode) => void;
-  onSwitchPersona: (personaId: string) => void;
+  onSwitchPersona?: (personaId: string) => void;
   onOpenDashboard: () => void;
   onOpenLeaderboard: () => void;
   onOpenBadges: () => void;
   onOpenAuth: () => void;
+  onLogout?: () => void;
   onTogglePrintMode: () => void;
   isPrintMode: boolean;
 }
@@ -31,6 +35,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   user,
   personas,
+  isAuthenticated = false,
   themeMode,
   onToggleTheme,
   onSwitchPersona,
@@ -38,10 +43,11 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenLeaderboard,
   onOpenBadges,
   onOpenAuth,
+  onLogout,
   onTogglePrintMode,
   isPrintMode
 }) => {
-  const [personaDropdownOpen, setPersonaDropdownOpen] = React.useState(false);
+  const [accountDropdownOpen, setAccountDropdownOpen] = React.useState(false);
   const isLight = themeMode === 'light';
 
   return (
@@ -66,54 +72,14 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Center Actions: Gamification Stats & Theme Selector */}
+      {/* Center Actions: Theme Selector */}
       <div className="flex items-center gap-1.5 sm:gap-3">
-        {/* Streak Counter */}
-        <button
-          onClick={onOpenDashboard}
-          title="Daily Learning Streak"
-          className="flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-750 border border-amber-500/40 px-2.5 py-1 rounded-lg text-xs font-semibold text-amber-400 transition-all hover:scale-105"
-        >
-          <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-          <span className="font-bold">{user.currentStreak} Day Streak</span>
-        </button>
-
-        {/* XP Points */}
-        <button
-          onClick={onOpenBadges}
-          title="Total Knowledge XP"
-          className="flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-750 border border-purple-500/40 px-2.5 py-1 rounded-lg text-xs font-semibold text-purple-300 transition-all hover:scale-105"
-        >
-          <Award className="w-3.5 h-3.5 text-purple-400" />
-          <span className="font-bold">{user.totalXp} XP</span>
-        </button>
-
-        {/* Leaderboard Button */}
-        <button
-          onClick={onOpenLeaderboard}
-          title="Classroom Leaderboard"
-          className="hidden md:flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-750 border border-emerald-500/40 px-2.5 py-1 rounded-lg text-xs font-semibold text-emerald-400 transition-all hover:scale-105"
-        >
-          <Trophy className="w-3.5 h-3.5 text-emerald-400" />
-          <span>Ranks</span>
-        </button>
-
-        {/* Dashboard Modal Button */}
-        <button
-          onClick={onOpenDashboard}
-          title="Student Milestones & Radar"
-          className="hidden lg:flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-750 border border-blue-500/40 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-400 transition-all hover:scale-105"
-        >
-          <LayoutDashboard className="w-3.5 h-3.5 text-blue-400" />
-          <span>Milestones</span>
-        </button>
-
         {/* 3-Stage Display Theme Toggle */}
         <div className="flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-xs">
           {/* Day Mode (White Display) */}
           <button
             onClick={() => onToggleTheme('light')}
-            title="Day Mode: High-contrast white display"
+            title="Day Mode: Neumorphism.io soft UI light display"
             className={`flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-all ${
               themeMode === 'light'
                 ? 'bg-amber-400 text-black font-bold shadow-xs'
@@ -124,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="hidden sm:inline">Day</span>
           </button>
 
-          {/* Slate Mode (Current UI) */}
+          {/* Slate Mode (Classroom UI) */}
           <button
             onClick={() => onToggleTheme('slate')}
             title="Slate Mode: Modern deep navy & slate classroom"
@@ -138,10 +104,10 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="hidden sm:inline">Slate</span>
           </button>
 
-          {/* OLED Night Mode (Pure Black) */}
+          {/* Night Mode (Neumorphic Dark) */}
           <button
             onClick={() => onToggleTheme('oled')}
-            title="Night Mode: OLED pitch black & high contrast"
+            title="Night Mode: Neumorphism.io soft UI dark display"
             className={`flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-all ${
               themeMode === 'oled'
                 ? 'bg-purple-600 text-white font-bold shadow-xs'
@@ -157,7 +123,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={onTogglePrintMode}
           title="Toggle Black & White Printer-Friendly Study Cheatsheet"
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border ${
+          className={`h-8 flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold transition-all border ${
             isPrintMode
               ? 'bg-amber-400 text-black border-amber-300 shadow-md font-bold'
               : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
@@ -168,65 +134,127 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
       </div>
 
-      {/* Right Actions: Persona Switcher & Microsoft Auth */}
+      {/* Right Actions: Microsoft Authentication & Account */}
       <div className="flex items-center gap-2 relative">
-        <div className="relative">
+        {!isAuthenticated ? (
           <button
-            onClick={() => setPersonaDropdownOpen(!personaDropdownOpen)}
-            className="flex items-center gap-2 bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-slate-600 px-2.5 py-1 rounded-lg text-xs transition-all"
+            onClick={onOpenAuth}
+            className="h-8 flex items-center gap-2 bg-[#0078D4] hover:bg-[#106EBE] text-white px-3 rounded-lg text-xs font-semibold shadow-md shadow-[#0078D4]/20 transition-all hover:scale-102"
+            title="Sign in with your Microsoft Work, School, or Personal Account"
           >
-            <span className="text-base">{user.avatar}</span>
-            <div className="text-left hidden sm:block">
-              <p className="font-semibold text-slate-200 leading-tight">{user.name}</p>
-              <p className="text-[10px] text-slate-400">{user.role}</p>
+            <div className="grid grid-cols-2 gap-0.5 w-3 h-3 shrink-0">
+              <div className="bg-[#F25022] w-1.5 h-1.5" />
+              <div className="bg-[#7FBA00] w-1.5 h-1.5" />
+              <div className="bg-[#00A4EF] w-1.5 h-1.5" />
+              <div className="bg-[#FFB900] w-1.5 h-1.5" />
             </div>
-            <ChevronDown className="w-3 h-3 text-slate-400" />
+            <span>Sign in with Microsoft</span>
           </button>
+        ) : (
+          <div className="relative">
+            <button
+              onClick={() => setAccountDropdownOpen(!accountDropdownOpen)}
+              className="h-8 flex items-center gap-2 bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-slate-600 px-2.5 rounded-lg text-xs transition-all"
+            >
+              <div className="w-5 h-5 rounded-full bg-indigo-600/30 border border-indigo-500/50 flex items-center justify-center text-xs shrink-0">
+                {user.avatar || '💻'}
+              </div>
+              <div className="text-left hidden sm:flex items-center gap-1.5 whitespace-nowrap">
+                <span className="font-semibold text-slate-200 text-xs">{user.name}</span>
+                <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1 bg-emerald-950/60 border border-emerald-800/40 px-1.5 py-0.5 rounded leading-none">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                  <span>Entra ID</span>
+                </span>
+              </div>
+              <ChevronDown className="w-3 h-3 text-slate-400 shrink-0" />
+            </button>
 
-          {/* Persona Selection Dropdown */}
-          {personaDropdownOpen && (
-            <div className="absolute right-0 mt-2 w-64 bg-slate-800 border border-slate-700 rounded-xl shadow-2xl z-50 p-2 text-xs">
-              <div className="px-2 py-1.5 border-b border-slate-700/60 mb-1">
-                <p className="font-semibold text-slate-300">Switch Student Persona</p>
-                <p className="text-[11px] text-slate-400">Test different skill levels & data</p>
-              </div>
-              <div className="space-y-1">
-                {personas.map((p) => (
+            {/* Authenticated Account Menu */}
+            {accountDropdownOpen && (
+              <div className="absolute right-0 mt-2 w-72 bg-slate-850 border border-slate-700 rounded-2xl shadow-2xl z-50 p-3 text-xs space-y-3">
+                <div className="flex items-center gap-2.5 pb-2 border-b border-slate-700/80">
+                  <div className="w-9 h-9 rounded-xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-base">
+                    🛡️
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-bold text-slate-100 truncate">{user.name}</p>
+                    <p className="text-[11px] text-slate-400 truncate">{user.email || 'microsoft.user@domain.com'}</p>
+                    <span className="inline-flex items-center gap-1 text-[9px] font-mono text-emerald-300 bg-emerald-950/80 border border-emerald-800/40 px-1.5 py-0.2 rounded mt-0.5">
+                      <UserCheck className="w-2.5 h-2.5" />
+                      Entra Verified
+                    </span>
+                  </div>
+                </div>
+
+                {/* Learning Stats */}
+                <div className="grid grid-cols-2 gap-2 bg-slate-900/90 p-2 rounded-xl border border-slate-800">
+                  <div className="text-center p-1">
+                    <p className="text-[10px] text-slate-400">Total XP</p>
+                    <p className="text-xs font-bold text-indigo-300">{user.totalXp} XP</p>
+                  </div>
+                  <div className="text-center p-1 border-l border-slate-800">
+                    <p className="text-[10px] text-slate-400">Streak</p>
+                    <p className="text-xs font-bold text-amber-400">{user.currentStreak} Days 🔥</p>
+                  </div>
+                </div>
+
+                {/* Dashboard, Ranks & Badges Actions */}
+                <div className="space-y-1.5">
                   <button
-                    key={p.id}
                     onClick={() => {
-                      onSwitchPersona(p.id);
-                      setPersonaDropdownOpen(false);
+                      setAccountDropdownOpen(false);
+                      onOpenDashboard();
                     }}
-                    className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left transition-colors ${
-                      user.id === p.id
-                        ? 'bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 font-semibold'
-                        : 'hover:bg-slate-700 text-slate-300'
-                    }`}
+                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 text-slate-200 font-medium transition-colors"
                   >
-                    <span className="text-lg">{p.avatar}</span>
-                    <div className="flex-1 truncate">
-                      <p className="font-medium text-slate-200">{p.name}</p>
-                      <p className="text-[10px] text-slate-400 truncate">{p.role}</p>
-                    </div>
+                    <LayoutDashboard className="w-3.5 h-3.5 text-indigo-400" />
+                    <span>Learning Dashboard & Milestones</span>
                   </button>
-                ))}
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      onClick={() => {
+                        setAccountDropdownOpen(false);
+                        onOpenLeaderboard();
+                      }}
+                      className="flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-750 border border-slate-700 text-slate-300 text-[11px] font-medium transition-colors"
+                    >
+                      <Trophy className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>Classroom Ranks</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setAccountDropdownOpen(false);
+                        onOpenBadges();
+                      }}
+                      className="flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-750 border border-slate-700 text-slate-300 text-[11px] font-medium transition-colors"
+                    >
+                      <Award className="w-3.5 h-3.5 text-purple-400" />
+                      <span>Badges</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Sign Out Action */}
+                {onLogout && (
+                  <div className="pt-2 border-t border-slate-700/60">
+                    <button
+                      onClick={() => {
+                        setAccountDropdownOpen(false);
+                        onLogout();
+                      }}
+                      className="w-full flex items-center justify-center gap-2 bg-rose-950/40 hover:bg-rose-900/60 border border-rose-800/40 text-rose-300 font-medium py-1.5 rounded-xl transition-colors"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>Sign Out</span>
+                    </button>
+                  </div>
+                )}
               </div>
-              <div className="mt-2 pt-2 border-t border-slate-700/60">
-                <button
-                  onClick={() => {
-                    setPersonaDropdownOpen(false);
-                    onOpenAuth();
-                  }}
-                  className="w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-1.5 rounded-lg transition-colors"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Microsoft Azure AD Login</span>
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </div>
     </header>
   );

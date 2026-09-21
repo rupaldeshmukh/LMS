@@ -28,6 +28,7 @@ import { MicrosoftAuthModal } from './components/auth/MicrosoftAuthModal';
 import { simulateCodeAnalysis } from './services/simulator';
 import { initialModulesData } from './data/curriculumData';
 import { ThemeMode } from './types';
+import { msalService, MicrosoftUser } from './services/auth/msalService';
 
 export const App: React.FC = () => {
   // Theme Mode: 1. Day (White), 2. Slate (Current Navy), 3. Night (OLED Black)
@@ -41,9 +42,9 @@ export const App: React.FC = () => {
   const [activeLessonId, setActiveLessonId] = useState<string>('ch1_less1');
   const [learningTab, setLearningTab] = useState<'lesson' | 'quiz' | 'flashcards' | 'challenge' | 'cheatsheet'>('lesson');
 
-  // User Profile & Gamification
+  // User Profile & Authentication State
   const [user, setUser] = useState<UserProfile | null>(null);
-  const [personas, setPersonas] = useState<StudentPersona[]>([]);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
 
   // Modals
@@ -54,7 +55,7 @@ export const App: React.FC = () => {
   const [isPrintMode, setIsPrintMode] = useState(false);
 
   // Editor & Execution State
-  const defaultStarter = initialModulesData[0]?.lessons[0]?.starterCode || `using System;\n\nclass Program\n{\n    static void Main()\n    {\n        string name = "Alex";\n        int streak = 5;\n        Console.WriteLine($"Hello, {name}! Current streak: {streak} days.");\n    }\n}`;
+  const defaultStarter = initialModulesData[0]?.lessons[0]?.starterCode || `using System;\n\nclass Program\n{\n    static void Main()\n    {\n        string name = "Student";\n        int streak = 1;\n        Console.WriteLine($"Hello, {name}! Welcome to C# 13 & .NET 9.");\n    }\n}`;
   const [editorCode, setEditorCode] = useState<string>(defaultStarter);
   const [activeSnippetName, setActiveSnippetName] = useState<string>('Ch 1 Lesson 1 (Starter)');
   const [isRunning, setIsRunning] = useState<boolean>(false);
@@ -70,7 +71,7 @@ export const App: React.FC = () => {
     localStorage.setItem('dotnet_learnlab_theme', themeMode);
   }, [themeMode]);
 
-  // Load initial data
+  // Load initial data and initialize MSAL authentication
   useEffect(() => {
     async function loadData() {
       const loadedModules = await ApiService.getModules();
@@ -87,11 +88,50 @@ export const App: React.FC = () => {
         }
       }
 
-      const initialProfile = await ApiService.getUserProfile('user_alex');
-      setUser(initialProfile);
-
-      const loadedPersonas = await ApiService.getPersonas();
-      setPersonas(loadedPersonas);
+      // Initialize Microsoft MSAL
+      try {
+        await msalService.initialize();
+        const activeMsUser = await msalService.getCurrentUser();
+        if (activeMsUser) {
+          const profile = await ApiService.loginMicrosoft(activeMsUser.email, activeMsUser.name);
+          setUser(profile);
+          setIsAuthenticated(true);
+        } else {
+          // Default unauthenticated guest profile
+          const guestProfile: UserProfile = {
+            id: 'guest_student',
+            name: 'Guest Learner',
+            email: '',
+            avatar: '🌱',
+            role: 'C# & .NET Explorer',
+            totalXp: 0,
+            currentStreak: 0,
+            bestStreak: 0,
+            completedLessonIds: [],
+            completedQuizIds: [],
+            completedChallengeIds: [],
+            bookmarkedLessonIds: [],
+            badges: [],
+            joinedDate: new Date().toISOString(),
+            lastActiveDate: new Date().toISOString(),
+            milestones: {
+              syntaxMasteryPercentage: 0,
+              memoryManagementPercentage: 0,
+              oopProficiencyPercentage: 0,
+              concurrencyProficiencyPercentage: 0,
+              runtimeArchitecturePercentage: 0,
+              totalCodeRuns: 0,
+              totalChallengesSolved: 0
+            }
+          };
+          setUser(guestProfile);
+          setIsAuthenticated(false);
+        }
+      } catch (err) {
+        console.warn('MSAL initialization check error:', err);
+        const fallback = await ApiService.getUserProfile('user_guest');
+        setUser(fallback);
+      }
 
       const loadedLeaderboard = await ApiService.getLeaderboard();
       setLeaderboard(loadedLeaderboard);
@@ -215,16 +255,45 @@ export const App: React.FC = () => {
     setUser(updated);
   };
 
-  // Persona Switch Handler
-  const handleSwitchPersona = async (personaId: string) => {
-    const profile = await ApiService.getUserProfile(personaId);
+  // Microsoft Login Success Handler
+  const handleMicrosoftLoginSuccess = async (msUser: MicrosoftUser) => {
+    const profile = await ApiService.loginMicrosoft(msUser.email, msUser.name);
     setUser(profile);
+    setIsAuthenticated(true);
+    setShowAuth(false);
   };
 
-  // Microsoft Login Handler
-  const handleMicrosoftLogin = async (email: string, name: string) => {
-    const profile = await ApiService.loginMicrosoft(email, name);
-    setUser(profile);
+  // Microsoft Logout Handler
+  const handleLogout = async () => {
+    await msalService.logout();
+    setIsAuthenticated(false);
+    const guestProfile: UserProfile = {
+      id: 'guest_student',
+      name: 'Guest Learner',
+      email: '',
+      avatar: '🌱',
+      role: 'C# & .NET Explorer',
+      totalXp: 0,
+      currentStreak: 0,
+      bestStreak: 0,
+      completedLessonIds: [],
+      completedQuizIds: [],
+      completedChallengeIds: [],
+      bookmarkedLessonIds: [],
+      badges: [],
+      joinedDate: new Date().toISOString(),
+      lastActiveDate: new Date().toISOString(),
+      milestones: {
+        syntaxMasteryPercentage: 0,
+        memoryManagementPercentage: 0,
+        oopProficiencyPercentage: 0,
+        concurrencyProficiencyPercentage: 0,
+        runtimeArchitecturePercentage: 0,
+        totalCodeRuns: 0,
+        totalChallengesSolved: 0
+      }
+    };
+    setUser(guestProfile);
   };
 
   if (!user || modules.length === 0) {
@@ -254,14 +323,14 @@ export const App: React.FC = () => {
       {/* Top Navigation Bar */}
       <Header
         user={user}
-        personas={personas}
+        isAuthenticated={isAuthenticated}
         themeMode={themeMode}
         onToggleTheme={setThemeMode}
-        onSwitchPersona={handleSwitchPersona}
         onOpenDashboard={() => setShowDashboard(true)}
         onOpenLeaderboard={() => setShowLeaderboard(true)}
         onOpenBadges={() => setShowBadges(true)}
         onOpenAuth={() => setShowAuth(true)}
+        onLogout={handleLogout}
         onTogglePrintMode={() => setIsPrintMode(true)}
         isPrintMode={isPrintMode}
       />
@@ -407,9 +476,7 @@ export const App: React.FC = () => {
 
       {showAuth && (
         <MicrosoftAuthModal
-          personas={personas}
-          onSelectPersona={handleSwitchPersona}
-          onMicrosoftLogin={handleMicrosoftLogin}
+          onSuccess={handleMicrosoftLoginSuccess}
           onClose={() => setShowAuth(false)}
         />
       )}

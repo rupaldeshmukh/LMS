@@ -35,14 +35,32 @@ public class AuthController : ControllerBase
     [HttpPost("microsoft-login")]
     public ActionResult<AuthResponse> MicrosoftLogin([FromBody] MicrosoftAuthRequest request)
     {
-        // When MSAL.js returns a token, backend registers or fetches user profile
-        var email = request.Email ?? "student.ms@dotnet.edu";
-        var name = request.UserName ?? "Microsoft Student";
-        var userId = $"ms_{Math.Abs((email).GetHashCode()) % 100000}";
+        if (request == null)
+        {
+            return BadRequest(new { Success = false, Message = "Invalid authentication payload." });
+        }
+
+        // Sanitize email and username to prevent injection
+        var rawEmail = (request.Email ?? "student.ms@dotnet.edu").Trim();
+        var email = System.Text.RegularExpressions.Regex.Replace(rawEmail, @"[^\w@.-]", "").ToLowerInvariant();
+        if (string.IsNullOrWhiteSpace(email) || !email.Contains('@'))
+        {
+            email = "student.ms@dotnet.edu";
+        }
+
+        var rawName = (request.UserName ?? "Microsoft Student").Trim();
+        var sanitizedName = System.Text.RegularExpressions.Regex.Replace(rawName, @"[^\w\s.-]", "");
+        if (string.IsNullOrWhiteSpace(sanitizedName))
+        {
+            sanitizedName = email.Split('@')[0];
+        }
+
+        var userId = $"ms_{Math.Abs(email.GetHashCode()) % 100000}";
 
         var profile = _userService.GetUserProfile(userId);
-        profile.Name = name;
+        profile.Name = sanitizedName;
         profile.Email = email;
+        profile.Role = "Microsoft Student (Entra ID)";
 
         return Ok(new AuthResponse
         {

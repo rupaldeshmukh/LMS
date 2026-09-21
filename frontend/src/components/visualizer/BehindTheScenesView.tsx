@@ -37,7 +37,7 @@ export const BehindTheScenesView: React.FC<BehindTheScenesViewProps> = ({
       {/* Sub-Header Toolbar */}
       <div className="px-3 py-2 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
         {/* Visualizer Category Tabs */}
-        <div className="flex items-center gap-1 overflow-x-auto scrollbar-thin max-w-full">
+        <div className="flex items-center gap-1 overflow-x-auto scrollbar-thin max-w-full pb-1.5 pt-0.5">
           {/* Memory Tab */}
           <button
             onClick={() => setActiveTab('memory')}

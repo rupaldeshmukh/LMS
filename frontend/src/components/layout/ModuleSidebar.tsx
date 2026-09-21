@@ -83,7 +83,7 @@ export const ModuleSidebar: React.FC<ModuleSidebarProps> = ({
         </div>
 
         {/* Category Pills Slider */}
-        <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-thin">
+        <div className="flex gap-1 overflow-x-auto pb-1.5 pt-0.5 scrollbar-thin">
           {categories.map(cat => {
             const isSelected = selectedCategory === cat;
             const count = cat === 'All' ? modules.length : modules.filter(m => m.category === cat).length;

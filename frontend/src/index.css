@@ -16,18 +16,10 @@
 }
 
 /* ==========================================================================
-   CSS CUSTOM PROPERTIES: 3-STAGE THEME PALETTE
+   CSS CUSTOM PROPERTIES: NEUMORPHISM.IO 3-STAGE PALETTE
    ========================================================================== */
 
 :root, html.theme-slate {
-  --day-bg: #ffffff;
-  --day-text: #000000;
-  --day-tag-bg: #ffffff;
-  --day-tag-text: #000000;
-  --day-hover-bg: #000000;
-  --day-hover-text: #ffffff;
-  --transition: 180ms ease;
-
   --bg-color: #020617;
   --bg-surface: #0b1120;
   --bg-panel: #0f172a;
@@ -40,38 +32,72 @@
   --active-bg: #4f46e5;
   --active-text: #ffffff;
   --code-bg: #020617;
+
+  --neu-bg: #0b1120;
+  --neu-raised: 6px 6px 14px #040812, -6px -6px 14px #121a2e;
+  --neu-raised-sm: 3px 3px 8px #040812, -3px -3px 8px #121a2e;
+  --neu-raised-hover: 8px 8px 18px #02050c, -8px -8px 18px #162038;
+  --neu-inset: inset 3px 3px 6px #040812, inset -3px -3px 6px #121a2e;
+  --neu-inset-deep: inset 5px 5px 12px #040812, inset -5px -5px 12px #121a2e;
+
+  --scrollbar-thumb: rgba(148, 163, 184, 0.25);
+  --scrollbar-thumb-hover: rgba(129, 140, 248, 0.6);
 }
 
-/* DAY MODE PALETTE: Pure White (#FFFFFF) & Pure Black (#000000) */
+/* DAY MODE: NEUMORPHISM.IO SOFT UI (LIGHT CANVAS) */
 html.theme-light, .daymode {
-  --bg-color: #ffffff;
-  --bg-surface: #ffffff;
-  --bg-panel: #ffffff;
-  --bg-card: #ffffff;
-  --text-color: #000000;
-  --text-muted: #1e293b;
-  --hover-bg: #000000;
-  --hover-text: #ffffff;
-  --border-color: #cbd5e1;
-  --active-bg: #000000;
+  --bg-color: #e0e5ec;
+  --bg-surface: #e0e5ec;
+  --bg-panel: #e0e5ec;
+  --bg-card: #e0e5ec;
+  --text-color: #1e293b;
+  --text-muted: #475569;
+  --hover-bg: #d3dbe6;
+  --hover-text: #0f172a;
+  --border-color: rgba(255, 255, 255, 0.6);
+  --active-bg: #4361ee;
   --active-text: #ffffff;
-  --code-bg: #f8fafc;
+  --code-bg: #d8e0ec;
+
+  --neu-bg: #e0e5ec;
+  --neu-dark-shadow: #a3b1c6;
+  --neu-light-shadow: #ffffff;
+  --neu-raised: 6px 6px 14px #a3b1c6, -6px -6px 14px #ffffff;
+  --neu-raised-sm: 3px 3px 7px #a3b1c6, -3px -3px 7px #ffffff;
+  --neu-raised-hover: 8px 8px 16px #95a5bc, -8px -8px 16px #ffffff;
+  --neu-inset: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff;
+  --neu-inset-deep: inset 5px 5px 12px #a3b1c6, inset -5px -5px 12px #ffffff;
+
+  --scrollbar-thumb: rgba(163, 177, 198, 0.65);
+  --scrollbar-thumb-hover: rgba(100, 116, 139, 0.85);
 }
 
-/* OLED PURE BLACK NIGHT MODE */
-html.theme-oled {
-  --bg-color: #000000;
-  --bg-surface: #000000;
-  --bg-panel: #09090b;
-  --bg-card: #121215;
-  --text-color: #ffffff;
-  --text-muted: #a1a1aa;
-  --hover-bg: #18181b;
+/* NIGHT MODE: NEUMORPHISM.IO SOFT UI (DARK CANVAS) */
+html.theme-oled, .nightmode {
+  --bg-color: #1e2430;
+  --bg-surface: #1e2430;
+  --bg-panel: #1e2430;
+  --bg-card: #1e2430;
+  --text-color: #f1f5f9;
+  --text-muted: #94a3b8;
+  --hover-bg: #272f3e;
   --hover-text: #ffffff;
-  --border-color: #27272a;
+  --border-color: rgba(255, 255, 255, 0.06);
   --active-bg: #7c3aed;
   --active-text: #ffffff;
-  --code-bg: #000000;
+  --code-bg: #141821;
+
+  --neu-bg: #1e2430;
+  --neu-dark-shadow: #12161d;
+  --neu-light-shadow: #2a3243;
+  --neu-raised: 6px 6px 14px #12161d, -6px -6px 14px #2a3243;
+  --neu-raised-sm: 3px 3px 7px #12161d, -3px -3px 7px #2a3243;
+  --neu-raised-hover: 8px 8px 16px #0e1117, -8px -8px 16px #2f384c;
+  --neu-inset: inset 3px 3px 6px #12161d, inset -3px -3px 6px #2a3243;
+  --neu-inset-deep: inset 5px 5px 12px #12161d, inset -5px -5px 12px #2a3243;
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+  --scrollbar-thumb-hover: rgba(167, 139, 250, 0.6);
 }
 
 /* Base Body Styles */
@@ -85,19 +111,95 @@ body {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-/* Custom Scrollbars */
+/* ==========================================================================
+   ELEGANT CUSTOM SCROLLBARS (UNIVERSAL & CROSS-BROWSER)
+   ========================================================================== */
+
+/* Modern Standard CSS Scrollbars for all elements */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+/* WebKit / Blink Engine (Chrome, Edge, Safari, Arc, Electron) */
+*::-webkit-scrollbar,
 ::-webkit-scrollbar {
   width: 6px;
-  height: 6px;
+  height: 5px;
 }
 
+*::-webkit-scrollbar-track,
 ::-webkit-scrollbar-track {
-  background: var(--bg-surface);
+  background: transparent !important;
 }
 
+*::-webkit-scrollbar-thumb,
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 4px;
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 0.2s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+/* PERMANENTLY REMOVE ALL UGLY WHITE ARROW BUTTONS & CORNERS */
+*::-webkit-scrollbar-button,
+::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+*::-webkit-scrollbar-corner,
+::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+/* SLEEK MICRO-SCROLLBAR FOR COMPACT HORIZONTAL PILLS & TABS */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 3.5px !important;
+  width: 3.5px !important;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb) !important;
+  border-radius: 9999px !important;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover) !important;
+}
+
+.scrollbar-thin::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* HIDDEN SCROLLBAR UTILITY */
+.scrollbar-none {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 /* 3D Flip Card Animation */
@@ -137,17 +239,16 @@ body {
 }
 
 /* ==========================================================================
-   DAY MODE: GLOBAL VISIBILITY & 100% CONTRAST ENGINE
+   NEUMORPHISM.IO SOFT UI ENGINE: DAY MODE (LIGHT CANVAS #e0e5ec)
    ========================================================================== */
 
-/* 1. All background containers in Day Mode -> Pure White (#FFFFFF) */
+/* 1. Base Layout Containers */
 html.theme-light body,
 html.theme-light #root,
-html.theme-light header,
 html.theme-light nav,
 html.theme-light .learning-pane,
 html.theme-light .studio-pane,
-html.theme-light .theory-card,
+html.theme-light .runtime-pane,
 html.theme-light .workspace-panel,
 html.theme-light .learning-area,
 html.theme-light .theory-section,
@@ -169,442 +270,236 @@ html.theme-light .bg-slate-800\/80,
 html.theme-light .bg-slate-800\/70,
 html.theme-light .bg-slate-800\/60,
 html.theme-light .bg-slate-750 {
-  background: #ffffff !important;
-  background-color: #ffffff !important;
-  color: #000000 !important;
+  background-color: #e0e5ec !important;
+  color: #1e293b !important;
+  border-color: rgba(163, 177, 198, 0.3) !important;
 }
 
-/* 2. All text in Day Mode defaults to Crisp Black (#000000) */
+/* Header Soft Elevation */
+html.theme-light header {
+  background-color: #e0e5ec !important;
+  box-shadow: 0 4px 12px #a3b1c6, 0 -2px 6px #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6) !important;
+}
+
+/* 2. Crisp Typography & Contrast */
 html.theme-light h1,
 html.theme-light h2,
 html.theme-light h3,
 html.theme-light h4,
 html.theme-light h5,
-html.theme-light h6,
-html.theme-light p,
+html.theme-light h6 {
+  color: #0f172a !important;
+  font-weight: 700;
+}
+
+html.theme-light p {
+  color: #334155 !important;
+}
+
 html.theme-light label,
 html.theme-light .text-slate-100,
 html.theme-light .text-slate-200,
-html.theme-light .text-slate-300,
+html.theme-light .text-slate-300 {
+  color: #1e293b !important;
+}
+
 html.theme-light .text-slate-400,
 html.theme-light .text-slate-500,
-html.theme-light .text-slate-600,
-html.theme-light .text-slate-700,
-html.theme-light .text-amber-400,
-html.theme-light .text-purple-300,
-html.theme-light .text-purple-400,
-html.theme-light .text-emerald-400,
-html.theme-light .text-indigo-300,
-html.theme-light .text-indigo-400,
-html.theme-light .text-blue-300,
-html.theme-light .text-blue-400 {
-  color: #000000 !important;
-}
-
-/* 3. All icons on white backgrounds default to Crisp Black (#000000) */
-html.theme-light svg:not(.banner-icon) {
-  color: #000000 !important;
-  stroke: #000000 !important;
-}
-
-/* 4. Universal Button & Link Styling in Day Mode */
-html.theme-light button,
-html.theme-light [role="button"],
-html.theme-light a {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border: 1.5px solid #cbd5e1 !important;
-  transition: all 0.15s ease-in-out;
-}
-
-html.theme-light button *,
-html.theme-light [role="button"] *,
-html.theme-light a * {
-  color: #000000 !important;
-  stroke: #000000 !important;
-}
-
-/* ==========================================================================
-   TAGS & BADGES VISIBILITY (100% READABLE EVEN ON PARENT HOVER)
-   ========================================================================== */
-/* Beginner Tag (Green) */
-html.theme-light button:hover .tag,
-html.theme-light button:hover [class*="bg-emerald-100"],
-html.theme-light .tag,
-html.theme-light [class*="bg-emerald-100"] {
-  background-color: #dcfce7 !important;
-  color: #064e3b !important;
-  border: 1.5px solid #86efac !important;
-  font-weight: 700 !important;
-}
-
-html.theme-light button:hover .tag *,
-html.theme-light button:hover [class*="bg-emerald-100"] *,
-html.theme-light .tag *,
-html.theme-light [class*="bg-emerald-100"] * {
-  color: #064e3b !important;
-  stroke: #064e3b !important;
-}
-
-/* Intermediate Tag (Amber) */
-html.theme-light button:hover [class*="bg-amber-100"],
-html.theme-light [class*="bg-amber-100"] {
-  background-color: #fef9c3 !important;
-  color: #78350f !important;
-  border: 1.5px solid #facc15 !important;
-  font-weight: 700 !important;
-}
-html.theme-light button:hover [class*="bg-amber-100"] *,
-html.theme-light [class*="bg-amber-100"] * {
-  color: #78350f !important;
-  stroke: #78350f !important;
-}
-
-/* Advanced Tag (Purple) */
-html.theme-light button:hover [class*="bg-purple-100"],
-html.theme-light [class*="bg-purple-100"] {
-  background-color: #f3e8ff !important;
-  color: #581c87 !important;
-  border: 1.5px solid #d8b4fe !important;
-  font-weight: 700 !important;
-}
-html.theme-light button:hover [class*="bg-purple-100"] *,
-html.theme-light [class*="bg-purple-100"] * {
-  color: #581c87 !important;
-  stroke: #581c87 !important;
-}
-
-/* Header Studio Tag (Interactive C# Studio) */
-html.theme-light .header-studio-tag,
-html.theme-light [class*="bg-indigo-950"] {
-  background-color: #f3e8ff !important;
-  color: #581c87 !important;
-  border: 1.5px solid #d8b4fe !important;
-  font-weight: 700 !important;
-}
-html.theme-light .header-studio-tag *,
-html.theme-light [class*="bg-indigo-950"] * {
-  color: #581c87 !important;
-}
-
-/* Direct Tag Hover Inverts Cleanly */
-html.theme-light .tag:hover,
-html.theme-light .tag:focus-visible {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-  border-color: #000000 !important;
-}
-html.theme-light .tag:hover *,
-html.theme-light .tag:focus-visible * {
-  color: #ffffff !important;
-  stroke: #ffffff !important;
-}
-
-/* ==========================================================================
-   HOVER & FOCUS INVERSION (UNIVERSAL)
-   White button -> on hover: Solid Black (#000000) with Pure White text (#FFFFFF)
-   ========================================================================== */
-html.theme-light button:hover,
-html.theme-light [role="button"]:hover,
-html.theme-light a:hover {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-  border-color: #000000 !important;
-}
-
-html.theme-light button:hover *,
-html.theme-light [role="button"]:hover *,
-html.theme-light a:hover * {
-  color: #ffffff !important;
-  stroke: #ffffff !important;
-}
-
-/* ==========================================================================
-   ACTIVE / SOLID BLACK ELEMENTS (Presets, Active Lessons, Active Tabs)
-   ========================================================================== */
-html.theme-light .bg-indigo-600,
-html.theme-light .bg-black,
-html.theme-light [aria-selected="true"],
-html.theme-light [aria-current="true"],
-html.theme-light .active-black-pill {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-  border: 1.5px solid #000000 !important;
-}
-
-html.theme-light .bg-indigo-600 *,
-html.theme-light .bg-black *,
-html.theme-light [aria-selected="true"] *,
-html.theme-light [aria-current="true"] *,
-html.theme-light .active-black-pill * {
-  color: #ffffff !important;
-  stroke: #ffffff !important;
-}
-
-/* Active buttons hover inversion */
-html.theme-light .bg-indigo-600:hover,
-html.theme-light .bg-black:hover,
-html.theme-light [aria-selected="true"]:hover {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border: 1.5px solid #000000 !important;
-}
-
-html.theme-light .bg-indigo-600:hover *,
-html.theme-light .bg-black:hover *,
-html.theme-light [aria-selected="true"]:hover * {
-  color: #000000 !important;
-  stroke: #000000 !important;
-}
-
-/* ==========================================================================
-   BEHIND-THE-SCENES & MEMORY VISUALIZER (DAY MODE PERFECTION)
-   ========================================================================== */
-
-/* Outer Memory Container */
-html.theme-light .memory-visualizer-container {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
-/* Intro Architecture Banner */
-html.theme-light .intro-banner {
-  background-color: #fef9c3 !important;
-  border: 1.5px solid #facc15 !important;
-  color: #000000 !important;
-}
-html.theme-light .intro-banner * {
-  color: #000000 !important;
-  stroke: #000000 !important;
-}
-
-/* The Stack & The Managed Heap Outer Cards */
-html.theme-light .memory-card {
-  background-color: #ffffff !important;
-  border: 1.5px solid #cbd5e1 !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
-}
-
-html.theme-light .section-heading {
-  color: #000000 !important;
-  font-weight: 800 !important;
-}
-
-html.theme-light .section-subheading {
-  color: #475569 !important;
-}
-
-html.theme-light .count-pill {
-  background-color: #ffffff !important;
-  border: 1.5px solid #000000 !important;
-  color: #000000 !important;
-}
-
-html.theme-light .stack-icon-box {
-  background-color: #e0e7ff !important;
-  border: 1px solid #a5b4fc !important;
-}
-html.theme-light .stack-icon-box svg {
-  color: #000000 !important;
-  stroke: #000000 !important;
-}
-
-html.theme-light .heap-icon-box {
-  background-color: #f3e8ff !important;
-  border: 1px solid #d8b4fe !important;
-}
-html.theme-light .heap-icon-box svg {
-  color: #000000 !important;
-  stroke: #000000 !important;
-}
-
-/* Stack Frame Box */
-html.theme-light .stack-frame-box {
-  background-color: #f8fafc !important;
-  border: 1.5px solid #cbd5e1 !important;
-}
-
-html.theme-light .frame-title {
-  color: #000000 !important;
-  font-weight: 800 !important;
-}
-
-html.theme-light .frame-index {
-  color: #475569 !important;
-}
-
-html.theme-light .metaphor-box {
-  background-color: #fef9c3 !important;
-  border: 1.5px solid #facc15 !important;
-  color: #000000 !important;
-}
-
-/* Value Type Card (Green - x = 42) */
-html.theme-light .var-card-val {
-  background-color: #dcfce7 !important;
-  border: 1.5px solid #86efac !important;
-}
-html.theme-light .var-card-val * {
-  color: #000000 !important;
-}
-html.theme-light .var-card-val .var-name {
-  color: #064e3b !important;
-  font-weight: 800 !important;
-}
-html.theme-light .var-card-val .var-type {
-  color: #047857 !important;
-}
-html.theme-light .var-card-val .var-desc {
-  color: #064e3b !important;
-}
-
-/* Reference Type Card (Purple - string) */
-html.theme-light .var-card-ref {
-  background-color: #f3e8ff !important;
-  border: 1.5px solid #d8b4fe !important;
-}
-html.theme-light .var-card-ref * {
-  color: #000000 !important;
-}
-html.theme-light .var-card-ref .var-name {
-  color: #581c87 !important;
-  font-weight: 800 !important;
-}
-html.theme-light .var-card-ref .var-type {
-  color: #6b21a8 !important;
-}
-html.theme-light .var-card-ref .var-desc {
-  color: #581c87 !important;
-}
-
-/* Value Badges (42, 0x00A1F0) */
-html.theme-light .value-badge-pill {
-  background-color: #ffffff !important;
-  border: 1.5px solid #000000 !important;
-  color: #000000 !important;
-}
-html.theme-light .value-badge-pill * {
-  color: #000000 !important;
-  stroke: #000000 !important;
-}
-
-/* Heap Objects */
-html.theme-light .heap-object-box {
-  background-color: #f8fafc !important;
-  border: 1.5px solid #cbd5e1 !important;
-}
-html.theme-light .heap-metaphor-box {
-  background-color: #f3e8ff !important;
-  border: 1.5px solid #d8b4fe !important;
-  color: #581c87 !important;
-}
-html.theme-light .object-typename {
-  color: #000000 !important;
-  font-weight: 800 !important;
-}
-html.theme-light .heap-fields-box {
-  background-color: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #000000 !important;
-}
-html.theme-light .empty-heap-text {
+html.theme-light .text-slate-600 {
   color: #64748b !important;
 }
 
-/* ==========================================================================
-   SLATE & OLED MODES STYLING FOR MEMORY VISUALIZER
-   ========================================================================== */
-:root, html.theme-slate {
-  .intro-banner { background-color: rgba(15, 23, 42, 0.8); border: 1px solid #334155; color: #f8fafc; }
-  .memory-card { background-color: #0f172a; border: 1px solid #1e293b; color: #f8fafc; }
-  .section-heading { color: #ffffff; }
-  .section-subheading { color: #94a3b8; }
-  .count-pill { background-color: #1e293b; border: 1px solid #334155; color: #818cf8; }
-  .stack-icon-box { background-color: rgba(99, 102, 241, 0.2); border: 1px solid rgba(99, 102, 241, 0.4); color: #818cf8; }
-  .heap-icon-box { background-color: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.4); color: #c084fc; }
-  .stack-frame-box { background-color: #0b1120; border: 1px solid #1e293b; }
-  .frame-title { color: #818cf8; }
-  .frame-index { color: #64748b; }
-  .metaphor-box { background-color: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); color: #fde68a; }
-  .var-card-val { background-color: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: #a7f3d0; }
-  .var-card-val .var-name { color: #ffffff; }
-  .var-card-ref { background-color: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: #e9d5ff; }
-  .var-card-ref .var-name { color: #ffffff; }
-  .value-badge-pill { background-color: #1e293b; border: 1px solid #334155; color: #ffffff; }
-  .heap-object-box { background-color: #0b1120; border: 1px solid #1e293b; }
-  .heap-metaphor-box { background-color: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: #e9d5ff; }
-  .object-typename { color: #ffffff; }
-  .heap-fields-box { background-color: #020617; border: 1px solid #1e293b; }
-  .empty-heap-text { color: #64748b; }
+html.theme-light svg:not(.banner-icon) {
+  color: #334155;
+  stroke: #334155;
 }
 
-html.theme-oled {
-  .intro-banner { background-color: #000000; border: 1px solid #27272a; color: #ffffff; }
-  .memory-card { background-color: #09090b; border: 1px solid #27272a; color: #ffffff; }
-  .section-heading { color: #ffffff; }
-  .section-subheading { color: #a1a1aa; }
-  .count-pill { background-color: #18181b; border: 1px solid #3f3f46; color: #a78bfa; }
-  .stack-icon-box { background-color: #18181b; border: 1px solid #3f3f46; color: #818cf8; }
-  .heap-icon-box { background-color: #18181b; border: 1px solid #3f3f46; color: #c084fc; }
-  .stack-frame-box { background-color: #000000; border: 1px solid #27272a; }
-  .frame-title { color: #a78bfa; }
-  .frame-index { color: #71717a; }
-  .metaphor-box { background-color: #121215; border: 1px solid #fbbf24; color: #fef08a; }
-  .var-card-val { background-color: #121215; border: 1px solid #34d399; color: #a7f3d0; }
-  .var-card-val .var-name { color: #ffffff; }
-  .var-card-ref { background-color: #121215; border: 1px solid #a78bfa; color: #e9d5ff; }
-  .var-card-ref .var-name { color: #ffffff; }
-  .value-badge-pill { background-color: #000000; border: 1px solid #3f3f46; color: #ffffff; }
-  .heap-object-box { background-color: #000000; border: 1px solid #27272a; }
-  .heap-metaphor-box { background-color: #121215; border: 1px solid #a78bfa; color: #e9d5ff; }
-  .object-typename { color: #ffffff; }
-  .heap-fields-box { background-color: #09090b; border: 1px solid #27272a; }
-  .empty-heap-text { color: #71717a; }
+/* 3. Neumorphic Extruded Cards & Slabs */
+html.theme-light .theory-card,
+html.theme-light .memory-card,
+html.theme-light .intro-banner,
+html.theme-light .analogy-card,
+html.theme-light [class*="rounded-2xl"]:not(pre):not(code):not(button):not(input),
+html.theme-light [class*="rounded-xl"]:not(pre):not(code):not(button):not(input):not(.tag):not([class*="badge"]) {
+  background-color: #e0e5ec !important;
+  box-shadow: var(--neu-raised) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 16px !important;
 }
 
-/* ==========================================================================
-   INPUTS, PRE CODE BOXES & ACCESSIBILITY FOCUS
-   ========================================================================== */
+/* 4. Neumorphic Buttons & Interactive Controls */
+html.theme-light button:not(.collapsed-strip-btn),
+html.theme-light [role="button"]:not(.collapsed-strip-btn) {
+  background-color: #e0e5ec !important;
+  color: #1e293b !important;
+  box-shadow: var(--neu-raised-sm) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 10px !important;
+  transition: all 0.15s ease-in-out !important;
+}
+
+html.theme-light button:not(.collapsed-strip-btn) *,
+html.theme-light [role="button"]:not(.collapsed-strip-btn) * {
+  color: #1e293b !important;
+  stroke: #1e293b !important;
+}
+
+/* Button Hover State: Elevated soft lift */
+html.theme-light button:hover:not(:disabled):not(.collapsed-strip-btn),
+html.theme-light [role="button"]:hover:not(.collapsed-strip-btn) {
+  box-shadow: var(--neu-raised-hover) !important;
+  transform: translateY(-1px);
+  color: #0f172a !important;
+}
+
+/* Button Active / Pressed State: Neumorphic Inset Well */
+html.theme-light button:active:not(.collapsed-strip-btn),
+html.theme-light [role="button"]:active:not(.collapsed-strip-btn),
+html.theme-light button[aria-selected="true"],
+html.theme-light button[aria-current="true"],
+html.theme-light .active-black-pill,
+html.theme-light .bg-indigo-600 {
+  background-color: #e0e5ec !important;
+  box-shadow: var(--neu-inset) !important;
+  transform: translateY(0);
+  border: 1px solid rgba(163, 177, 198, 0.3) !important;
+  color: #4361ee !important;
+  font-weight: 700 !important;
+}
+
+html.theme-light button[aria-selected="true"] *,
+html.theme-light button[aria-current="true"] *,
+html.theme-light .bg-indigo-600 * {
+  color: #4361ee !important;
+  stroke: #4361ee !important;
+}
+
+/* 5. Inset Wells for Inputs, Search Bars & Textareas */
 html.theme-light input[type="text"],
+html.theme-light input[type="search"],
 html.theme-light textarea {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-  border: 1.5px solid #000000 !important;
+  background-color: #e0e5ec !important;
+  color: #0f172a !important;
+  box-shadow: var(--neu-inset) !important;
+  border: 1px solid rgba(163, 177, 198, 0.25) !important;
+  border-radius: 10px !important;
 }
 
-html.theme-light input::placeholder {
-  color: #475569 !important;
+html.theme-light input::placeholder,
+html.theme-light textarea::placeholder {
+  color: #64748b !important;
 }
 
+/* 6. Code Blocks, Terminal Output & Editors (Neumorphic Deep Well) */
 html.theme-light pre,
-html.theme-light code {
-  background-color: #f8fafc !important;
-  color: #000000 !important;
-  border: 1.5px solid #cbd5e1 !important;
+html.theme-light code:not(pre code),
+html.theme-light .terminal-container,
+html.theme-light .console-output-box {
+  background-color: #dbe2ec !important;
+  box-shadow: var(--neu-inset-deep) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(163, 177, 198, 0.35) !important;
+  border-radius: 12px !important;
 }
 
-/* 3px Focus Outline for Keyboard Users */
+html.theme-light pre code {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* 7. Floating Neumorphic Modals & Menus */
+html.theme-light .snippet-dropdown-menu,
+html.theme-light [role="dialog"],
+html.theme-light .modal-backdrop > div {
+  background-color: #e0e5ec !important;
+  box-shadow: 10px 10px 25px #a3b1c6, -10px -10px 25px #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 16px !important;
+}
+
+html.theme-light .snippet-dropdown-menu button {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  color: #1e293b !important;
+}
+
+html.theme-light .snippet-dropdown-menu button:hover {
+  background-color: rgba(163, 177, 198, 0.25) !important;
+  box-shadow: var(--neu-inset) !important;
+}
+
+/* 8. Neumorphic Tags & Category Badges */
+html.theme-light .tag,
+html.theme-light [class*="bg-emerald-100"] {
+  background-color: #e0e5ec !important;
+  box-shadow: 2px 2px 5px #a3b1c6, -2px -2px 5px #ffffff !important;
+  color: #047857 !important;
+  border: 1px solid #86efac !important;
+  font-weight: 700 !important;
+}
+
+html.theme-light [class*="bg-amber-100"] {
+  background-color: #e0e5ec !important;
+  box-shadow: 2px 2px 5px #a3b1c6, -2px -2px 5px #ffffff !important;
+  color: #b45309 !important;
+  border: 1px solid #fde047 !important;
+  font-weight: 700 !important;
+}
+
+html.theme-light [class*="bg-purple-100"],
+html.theme-light .header-studio-tag {
+  background-color: #e0e5ec !important;
+  box-shadow: 2px 2px 5px #a3b1c6, -2px -2px 5px #ffffff !important;
+  color: #6b21a8 !important;
+  border: 1px solid #d8b4fe !important;
+  font-weight: 700 !important;
+}
+
+/* 9. Behind the Scenes Visualizer (Day Mode) */
+html.theme-light .stack-frame-box,
+html.theme-light .heap-object-box {
+  background-color: #e0e5ec !important;
+  box-shadow: var(--neu-inset) !important;
+  border: 1px solid rgba(163, 177, 198, 0.3) !important;
+  border-radius: 12px !important;
+}
+
+html.theme-light .var-card-val {
+  background-color: #e0e5ec !important;
+  box-shadow: var(--neu-raised-sm) !important;
+  border: 1.5px solid #86efac !important;
+}
+
+html.theme-light .var-card-ref {
+  background-color: #e0e5ec !important;
+  box-shadow: var(--neu-raised-sm) !important;
+  border: 1.5px solid #d8b4fe !important;
+}
+
+html.theme-light .count-pill,
+html.theme-light .value-badge-pill {
+  background-color: #e0e5ec !important;
+  box-shadow: var(--neu-raised-sm) !important;
+  border: 1px solid rgba(163, 177, 198, 0.35) !important;
+  color: #0f172a !important;
+}
+
+/* Keyboard Accessible Focus Rings */
 html.theme-light button:focus-visible,
 html.theme-light a:focus-visible,
 html.theme-light input:focus-visible,
-html.theme-light textarea:focus-visible,
-html.theme-light [tabindex]:focus-visible {
-  outline: 3px solid #000000 !important;
+html.theme-light textarea:focus-visible {
+  outline: 2.5px solid #4361ee !important;
   outline-offset: 2px !important;
-  background-color: #000000 !important;
-  color: #ffffff !important;
 }
 
-html.theme-light button:focus-visible *,
-html.theme-light a:focus-visible * {
-  color: #ffffff !important;
-  stroke: #ffffff !important;
-}
-
-/* Collapsed Side Strips */
+/* Collapsed Side Strip */
 html.theme-light .collapsed-column-strip {
-  background-color: #ffffff !important;
-  border-right: 1.5px solid #cbd5e1 !important;
+  background-color: #e0e5ec !important;
+  border-right: 1px solid rgba(163, 177, 198, 0.35) !important;
 }
 
 html.theme-light .collapsed-strip-btn,
@@ -616,59 +511,280 @@ html.theme-light .collapsed-strip-btn,
   padding: 8px 2px !important;
 }
 
-html.theme-light .collapsed-column-strip:hover {
-  background-color: #000000 !important;
-}
-
-html.theme-light .collapsed-column-strip:hover .collapsed-strip-btn,
-html.theme-light .collapsed-column-strip:hover .collapsed-strip-btn * {
-  color: #ffffff !important;
-  stroke: #ffffff !important;
-}
-
 html.theme-light [class*="vertical-lr"] {
-  color: #000000 !important;
-  font-weight: 800 !important;
+  color: #334155 !important;
+  font-weight: 700 !important;
 }
 
-/* Snippet Dropdown Menu */
-html.theme-light .snippet-dropdown-menu {
-  background-color: #ffffff !important;
-  border: 1.5px solid #cbd5e1 !important;
-  color: #000000 !important;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15) !important;
+
+/* ==========================================================================
+   NEUMORPHISM.IO SOFT UI ENGINE: NIGHT MODE (DARK CANVAS #1e2430)
+   ========================================================================== */
+
+/* 1. Base Layout Containers */
+html.theme-oled body,
+html.theme-oled #root,
+html.theme-oled nav,
+html.theme-oled .learning-pane,
+html.theme-oled .studio-pane,
+html.theme-oled .runtime-pane,
+html.theme-oled .workspace-panel,
+html.theme-oled .learning-area,
+html.theme-oled .theory-section,
+html.theme-oled .content-section,
+html.theme-oled .memory-section,
+html.theme-oled .runtime-section,
+html.theme-oled .bg-slate-950,
+html.theme-oled .bg-slate-900,
+html.theme-oled .bg-slate-900\/90,
+html.theme-oled .bg-slate-900\/80,
+html.theme-oled .bg-slate-900\/70,
+html.theme-oled .bg-slate-900\/60,
+html.theme-oled .bg-slate-900\/40,
+html.theme-oled .bg-slate-850,
+html.theme-oled .bg-slate-850\/60,
+html.theme-oled .bg-slate-800,
+html.theme-oled .bg-slate-800\/90,
+html.theme-oled .bg-slate-800\/80,
+html.theme-oled .bg-slate-800\/70,
+html.theme-oled .bg-slate-800\/60,
+html.theme-oled .bg-slate-750 {
+  background-color: #1e2430 !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
 }
 
-html.theme-light .snippet-dropdown-menu button {
+/* Header Soft Elevation */
+html.theme-oled header {
+  background-color: #1e2430 !important;
+  box-shadow: 0 4px 12px #12161d, 0 -2px 6px #2a3243 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* 2. Night Mode Typography & Contrast */
+html.theme-oled h1,
+html.theme-oled h2,
+html.theme-oled h3,
+html.theme-oled h4,
+html.theme-oled h5,
+html.theme-oled h6 {
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+html.theme-oled p {
+  color: #cbd5e1 !important;
+}
+
+html.theme-oled label,
+html.theme-oled .text-slate-100,
+html.theme-oled .text-slate-200,
+html.theme-oled .text-slate-300 {
+  color: #f1f5f9 !important;
+}
+
+html.theme-oled .text-slate-400,
+html.theme-oled .text-slate-500,
+html.theme-oled .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+html.theme-oled svg:not(.banner-icon) {
+  color: #cbd5e1;
+  stroke: #cbd5e1;
+}
+
+/* 3. Neumorphic Extruded Cards & Slabs (Night) */
+html.theme-oled .theory-card,
+html.theme-oled .memory-card,
+html.theme-oled .intro-banner,
+html.theme-oled .analogy-card,
+html.theme-oled [class*="rounded-2xl"]:not(pre):not(code):not(button):not(input),
+html.theme-oled [class*="rounded-xl"]:not(pre):not(code):not(button):not(input):not(.tag):not([class*="badge"]) {
+  background-color: #1e2430 !important;
+  box-shadow: var(--neu-raised) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 16px !important;
+}
+
+/* 4. Neumorphic Buttons & Interactive Controls (Night) */
+html.theme-oled button:not(.collapsed-strip-btn),
+html.theme-oled [role="button"]:not(.collapsed-strip-btn) {
+  background-color: #1e2430 !important;
+  color: #f1f5f9 !important;
+  box-shadow: var(--neu-raised-sm) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 10px !important;
+  transition: all 0.15s ease-in-out !important;
+}
+
+html.theme-oled button:not(.collapsed-strip-btn) *,
+html.theme-oled [role="button"]:not(.collapsed-strip-btn) * {
+  color: #f1f5f9 !important;
+  stroke: #f1f5f9 !important;
+}
+
+/* Button Hover State: Soft Glow lift */
+html.theme-oled button:hover:not(:disabled):not(.collapsed-strip-btn),
+html.theme-oled [role="button"]:hover:not(.collapsed-strip-btn) {
+  box-shadow: var(--neu-raised-hover) !important;
+  transform: translateY(-1px);
+  color: #ffffff !important;
+}
+
+/* Button Active / Pressed State: Dark Neumorphic Inset Well */
+html.theme-oled button:active:not(.collapsed-strip-btn),
+html.theme-oled [role="button"]:active:not(.collapsed-strip-btn),
+html.theme-oled button[aria-selected="true"],
+html.theme-oled button[aria-current="true"],
+html.theme-oled .bg-purple-600,
+html.theme-oled .bg-indigo-600 {
+  background-color: #1e2430 !important;
+  box-shadow: var(--neu-inset) !important;
+  transform: translateY(0);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #a78bfa !important;
+  font-weight: 700 !important;
+}
+
+html.theme-oled button[aria-selected="true"] *,
+html.theme-oled button[aria-current="true"] *,
+html.theme-oled .bg-purple-600 *,
+html.theme-oled .bg-indigo-600 * {
+  color: #a78bfa !important;
+  stroke: #a78bfa !important;
+}
+
+/* 5. Inset Wells for Inputs, Search Bars & Textareas (Night) */
+html.theme-oled input[type="text"],
+html.theme-oled input[type="search"],
+html.theme-oled textarea {
+  background-color: #1e2430 !important;
+  color: #ffffff !important;
+  box-shadow: var(--neu-inset) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 10px !important;
+}
+
+html.theme-oled input::placeholder,
+html.theme-oled textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* 6. Code Blocks, Terminal Output & Editors (Night Deep Well) */
+html.theme-oled pre,
+html.theme-oled code:not(pre code),
+html.theme-oled .terminal-container,
+html.theme-oled .console-output-box {
+  background-color: #141821 !important;
+  box-shadow: var(--neu-inset-deep) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 12px !important;
+}
+
+html.theme-oled pre code {
   background-color: transparent !important;
-  color: #000000 !important;
+  box-shadow: none !important;
   border: none !important;
 }
 
-html.theme-light .snippet-dropdown-menu button:hover {
-  background-color: #000000 !important;
+/* 7. Floating Neumorphic Modals & Menus (Night) */
+html.theme-oled .snippet-dropdown-menu,
+html.theme-oled [role="dialog"],
+html.theme-oled .modal-backdrop > div {
+  background-color: #1e2430 !important;
+  box-shadow: 10px 10px 25px #12161d, -10px -10px 25px #2a3243 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+}
+
+html.theme-oled .snippet-dropdown-menu button {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  color: #f1f5f9 !important;
+}
+
+html.theme-oled .snippet-dropdown-menu button:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: var(--neu-inset) !important;
+}
+
+/* 8. Neumorphic Tags & Category Badges (Night) */
+html.theme-oled .tag,
+html.theme-oled [class*="bg-emerald-100"] {
+  background-color: #1e2430 !important;
+  box-shadow: 2px 2px 5px #12161d, -2px -2px 5px #2a3243 !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(52, 211, 153, 0.3) !important;
+  font-weight: 700 !important;
+}
+
+html.theme-oled [class*="bg-amber-100"] {
+  background-color: #1e2430 !important;
+  box-shadow: 2px 2px 5px #12161d, -2px -2px 5px #2a3243 !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(251, 191, 36, 0.3) !important;
+  font-weight: 700 !important;
+}
+
+html.theme-oled [class*="bg-purple-100"],
+html.theme-oled .header-studio-tag {
+  background-color: #1e2430 !important;
+  box-shadow: 2px 2px 5px #12161d, -2px -2px 5px #2a3243 !important;
+  color: #c084fc !important;
+  border: 1px solid rgba(192, 132, 252, 0.3) !important;
+  font-weight: 700 !important;
+}
+
+/* 9. Behind the Scenes Visualizer (Night Mode) */
+html.theme-oled .stack-frame-box,
+html.theme-oled .heap-object-box {
+  background-color: #1e2430 !important;
+  box-shadow: var(--neu-inset) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 12px !important;
+}
+
+html.theme-oled .var-card-val {
+  background-color: #1e2430 !important;
+  box-shadow: var(--neu-raised-sm) !important;
+  border: 1.5px solid rgba(52, 211, 153, 0.4) !important;
+}
+
+html.theme-oled .var-card-ref {
+  background-color: #1e2430 !important;
+  box-shadow: var(--neu-raised-sm) !important;
+  border: 1.5px solid rgba(192, 132, 252, 0.4) !important;
+}
+
+html.theme-oled .count-pill,
+html.theme-oled .value-badge-pill {
+  background-color: #1e2430 !important;
+  box-shadow: var(--neu-raised-sm) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
   color: #ffffff !important;
 }
 
-/* ==========================================================================
-   OLED PURE BLACK OVERRIDES
-   ========================================================================== */
-
-html.theme-oled .bg-slate-950 {
-  background-color: #000000 !important;
+/* Keyboard Accessible Focus Rings (Night) */
+html.theme-oled button:focus-visible,
+html.theme-oled a:focus-visible,
+html.theme-oled input:focus-visible,
+html.theme-oled textarea:focus-visible {
+  outline: 2.5px solid #a78bfa !important;
+  outline-offset: 2px !important;
 }
 
-html.theme-oled .bg-slate-900 {
-  background-color: #09090b !important;
+/* Collapsed Side Strip (Night) */
+html.theme-oled .collapsed-column-strip {
+  background-color: #1e2430 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
 
-html.theme-oled .bg-slate-850,
-html.theme-oled .bg-slate-800 {
-  background-color: #121215 !important;
-}
-
-html.theme-oled .border-slate-800 {
-  border-color: #27272a !important;
+html.theme-oled [class*="vertical-lr"] {
+  color: #94a3b8 !important;
+  font-weight: 700 !important;
 }
 
 /* ==========================================================================
