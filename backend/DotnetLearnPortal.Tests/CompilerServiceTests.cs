@@ -54,10 +54,11 @@ public class CurriculumServiceTests
     private readonly CurriculumService _curriculum = new();
 
     [Fact]
-    public void GetAllModules_Returns_34_Modules()
+    public void GetAllModules_Returns_37_Modules()
     {
         var modules = _curriculum.GetAllModules();
-        Assert.Equal(34, modules.Count);
+        Assert.Equal(37, modules.Count);
+        Assert.Equal(Enumerable.Range(1, 37), modules.Select(m => m.Order));
     }
 
     [Fact]
@@ -77,8 +78,32 @@ public class CurriculumServiceTests
         Assert.NotEmpty(tsCh1.Quizzes);
         Assert.NotEmpty(tsCh1.Flashcards);
 
+        var mcpCh1 = _curriculum.GetModuleById("mcp_ch1");
+        Assert.NotNull(mcpCh1);
+        Assert.Equal(34, mcpCh1.Order);
+        Assert.NotEmpty(mcpCh1.Lessons);
+        Assert.NotEmpty(mcpCh1.Quizzes);
+        Assert.NotEmpty(mcpCh1.Flashcards);
+        Assert.NotEmpty(mcpCh1.DragDropChallenges);
+        Assert.NotNull(mcpCh1.Cheatsheet);
+
+        var aiMlCh1 = _curriculum.GetModuleById("ai_ml_ch1");
+        Assert.NotNull(aiMlCh1);
+        Assert.Equal(35, aiMlCh1.Order);
+        Assert.NotEmpty(aiMlCh1.Lessons);
+        Assert.NotEmpty(aiMlCh1.Quizzes);
+        Assert.NotEmpty(aiMlCh1.Flashcards);
+
+        var azureCh1 = _curriculum.GetModuleById("azure_cloud_ch1");
+        Assert.NotNull(azureCh1);
+        Assert.Equal(36, azureCh1.Order);
+        Assert.NotEmpty(azureCh1.Lessons);
+        Assert.NotEmpty(azureCh1.Quizzes);
+        Assert.NotEmpty(azureCh1.Flashcards);
+
         var tsCh19 = _curriculum.GetModuleById("ts_ch19");
         Assert.NotNull(tsCh19);
+        Assert.Equal(37, tsCh19.Order);
         Assert.Equal("TS 19: Career, Teamwork & 60 Interview Q&As", tsCh19.Title);
         Assert.NotEmpty(tsCh19.Quizzes);
         Assert.NotEmpty(tsCh19.Flashcards);

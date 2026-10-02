@@ -40,8 +40,8 @@
   --neu-inset: inset 3px 3px 6px #040812, inset -3px -3px 6px #121a2e;
   --neu-inset-deep: inset 5px 5px 12px #040812, inset -5px -5px 12px #121a2e;
 
-  --scrollbar-thumb: rgba(148, 163, 184, 0.25);
-  --scrollbar-thumb-hover: rgba(129, 140, 248, 0.6);
+  --scrollbar-track: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb-fallback: #8b5cf6;
 }
 
 /* DAY MODE: NEUMORPHISM.IO SOFT UI (LIGHT CANVAS) */
@@ -68,8 +68,8 @@ html.theme-light, .daymode {
   --neu-inset: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff;
   --neu-inset-deep: inset 5px 5px 12px #a3b1c6, inset -5px -5px 12px #ffffff;
 
-  --scrollbar-thumb: rgba(163, 177, 198, 0.65);
-  --scrollbar-thumb-hover: rgba(100, 116, 139, 0.85);
+  --scrollbar-track: #d1dbe6;
+  --scrollbar-thumb-fallback: #8b5cf6;
 }
 
 /* NIGHT MODE: NEUMORPHISM.IO SOFT UI (DARK CANVAS) */
@@ -96,8 +96,8 @@ html.theme-oled, .nightmode {
   --neu-inset: inset 3px 3px 6px #12161d, inset -3px -3px 6px #2a3243;
   --neu-inset-deep: inset 5px 5px 12px #12161d, inset -5px -5px 12px #2a3243;
 
-  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
-  --scrollbar-thumb-hover: rgba(167, 139, 250, 0.6);
+  --scrollbar-track: rgba(255, 255, 255, 0.1);
+  --scrollbar-thumb-fallback: #8b5cf6;
 }
 
 /* Base Body Styles */
@@ -112,39 +112,52 @@ body {
 }
 
 /* ==========================================================================
-   ELEGANT CUSTOM SCROLLBARS (UNIVERSAL & CROSS-BROWSER)
+   ELEGANT GRADIENT PILL SCROLLBARS (MATCHING USER CAPSULE DESIGN)
    ========================================================================== */
 
-/* Modern Standard CSS Scrollbars for all elements */
+/* Modern Standard CSS Scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-thumb) transparent;
+  scrollbar-color: var(--scrollbar-thumb-fallback, #8b5cf6) var(--scrollbar-track);
 }
 
 /* WebKit / Blink Engine (Chrome, Edge, Safari, Arc, Electron) */
 *::-webkit-scrollbar,
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 5px;
+  width: 7px;
+  height: 7px;
 }
 
 *::-webkit-scrollbar-track,
 ::-webkit-scrollbar-track {
-  background: transparent !important;
+  background: var(--scrollbar-track) !important;
+  border-radius: 9999px !important;
 }
 
 *::-webkit-scrollbar-thumb,
 ::-webkit-scrollbar-thumb {
-  background-color: var(--scrollbar-thumb);
-  border-radius: 9999px;
-  border: 1px solid transparent;
-  background-clip: padding-box;
-  transition: background-color 0.2s ease;
+  background: linear-gradient(180deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
 }
 
 *::-webkit-scrollbar-thumb:hover,
 ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--scrollbar-thumb-hover);
+  background: linear-gradient(180deg, #f43f5e 0%, #a855f7 50%, #60a5fa 100%) !important;
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.65);
+}
+
+/* Horizontal scrollbar thumb gradient (Pink -> Purple -> Blue) */
+*::-webkit-scrollbar-thumb:horizontal,
+::-webkit-scrollbar-thumb:horizontal {
+  background: linear-gradient(90deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%) !important;
+}
+
+*::-webkit-scrollbar-thumb:horizontal:hover,
+::-webkit-scrollbar-thumb:horizontal:hover {
+  background: linear-gradient(90deg, #f43f5e 0%, #a855f7 50%, #60a5fa 100%) !important;
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.65);
 }
 
 /* PERMANENTLY REMOVE ALL UGLY WHITE ARROW BUTTONS & CORNERS */
@@ -160,28 +173,31 @@ body {
   background: transparent !important;
 }
 
-/* SLEEK MICRO-SCROLLBAR FOR COMPACT HORIZONTAL PILLS & TABS */
+/* SLEEK GRADIENT MICRO-SCROLLBAR FOR COMPACT HORIZONTAL PILLS & TABS */
 .scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-thumb) transparent;
+  scrollbar-color: var(--scrollbar-thumb-fallback, #8b5cf6) var(--scrollbar-track);
 }
 
 .scrollbar-thin::-webkit-scrollbar {
-  height: 3.5px !important;
-  width: 3.5px !important;
+  height: 5px !important;
+  width: 5px !important;
 }
 
 .scrollbar-thin::-webkit-scrollbar-track {
-  background: transparent !important;
-}
-
-.scrollbar-thin::-webkit-scrollbar-thumb {
-  background-color: var(--scrollbar-thumb) !important;
+  background: var(--scrollbar-track) !important;
   border-radius: 9999px !important;
 }
 
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background-color: var(--scrollbar-thumb-hover) !important;
+  background: linear-gradient(90deg, #f43f5e 0%, #a855f7 50%, #60a5fa 100%) !important;
+  box-shadow: 0 0 8px rgba(236, 72, 153, 0.65);
 }
 
 .scrollbar-thin::-webkit-scrollbar-button {
@@ -315,17 +331,75 @@ html.theme-light svg:not(.banner-icon) {
   stroke: #334155;
 }
 
-/* 3. Neumorphic Extruded Cards & Slabs */
+/* 3. Neumorphic Extruded Cards & Slabs (Day Mode) */
 html.theme-light .theory-card,
 html.theme-light .memory-card,
 html.theme-light .intro-banner,
 html.theme-light .analogy-card,
+html.theme-light .flashcard-surface,
+html.theme-light [class*="rounded-3xl"]:not(pre):not(code):not(button):not(input),
 html.theme-light [class*="rounded-2xl"]:not(pre):not(code):not(button):not(input),
 html.theme-light [class*="rounded-xl"]:not(pre):not(code):not(button):not(input):not(.tag):not([class*="badge"]) {
   background-color: #e0e5ec !important;
+  background-image: none !important;
   box-shadow: var(--neu-raised) !important;
-  border: 1px solid rgba(255, 255, 255, 0.6) !important;
-  border-radius: 16px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 20px !important;
+  color: #0f172a !important;
+}
+
+/* Flashcard Specific Typography & Inner Elements (Day Mode) */
+html.theme-light .flashcard-surface h3,
+html.theme-light .flashcard-surface h2,
+html.theme-light .flashcard-surface [class*="text-2xl"],
+html.theme-light .flashcard-surface [class*="text-3xl"],
+html.theme-light .flashcard-surface .text-white {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+
+html.theme-light .flashcard-surface p {
+  color: #334155 !important;
+}
+
+html.theme-light .flashcard-surface .text-slate-400,
+html.theme-light .flashcard-surface .text-slate-500 {
+  color: #64748b !important;
+}
+
+html.theme-light .flashcard-surface [class*="bg-amber-950"] {
+  background-color: #fef3c7 !important;
+  background-image: none !important;
+  border: 1.5px solid #fcd34d !important;
+  color: #92400e !important;
+}
+
+html.theme-light .flashcard-surface [class*="bg-amber-950"] * {
+  color: #92400e !important;
+  stroke: #92400e !important;
+}
+
+html.theme-light .flashcard-surface [class*="bg-purple-950"] {
+  background-color: #f3e8ff !important;
+  background-image: none !important;
+  border: 1.5px solid #d8b4fe !important;
+  color: #581c87 !important;
+}
+
+html.theme-light .flashcard-surface [class*="bg-purple-950"] * {
+  color: #581c87 !important;
+  stroke: #581c87 !important;
+}
+
+html.theme-light .flashcard-surface [class*="bg-slate-950"] {
+  background-color: #dbe2ec !important;
+  background-image: none !important;
+  border: 1px solid rgba(163, 177, 198, 0.4) !important;
+  color: #0f172a !important;
+}
+
+html.theme-light .flashcard-surface [class*="bg-slate-950"] * {
+  color: #0f172a !important;
 }
 
 /* 4. Neumorphic Buttons & Interactive Controls */
@@ -599,12 +673,14 @@ html.theme-oled .theory-card,
 html.theme-oled .memory-card,
 html.theme-oled .intro-banner,
 html.theme-oled .analogy-card,
+html.theme-oled .flashcard-surface,
+html.theme-oled [class*="rounded-3xl"]:not(pre):not(code):not(button):not(input),
 html.theme-oled [class*="rounded-2xl"]:not(pre):not(code):not(button):not(input),
 html.theme-oled [class*="rounded-xl"]:not(pre):not(code):not(button):not(input):not(.tag):not([class*="badge"]) {
   background-color: #1e2430 !important;
   box-shadow: var(--neu-raised) !important;
   border: 1px solid rgba(255, 255, 255, 0.06) !important;
-  border-radius: 16px !important;
+  border-radius: 20px !important;
 }
 
 /* 4. Neumorphic Buttons & Interactive Controls (Night) */

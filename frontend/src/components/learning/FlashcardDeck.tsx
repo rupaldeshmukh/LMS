@@ -92,7 +92,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
         className="w-full min-h-[300px] cursor-pointer perspective-1000 group relative"
       >
         <div
-          className={`w-full min-h-[300px] rounded-3xl p-6 transition-all duration-500 shadow-2xl flex flex-col justify-between border ${
+          className={`flashcard-surface w-full min-h-[300px] rounded-3xl p-6 transition-all duration-500 shadow-2xl flex flex-col justify-between border ${
             !isFlipped
               ? 'bg-gradient-to-br from-slate-850 via-slate-900 to-slate-950 border-slate-700/80 hover:border-amber-500/50'
               : 'bg-gradient-to-br from-amber-950/40 via-slate-900 to-indigo-950/40 border-amber-500/60'

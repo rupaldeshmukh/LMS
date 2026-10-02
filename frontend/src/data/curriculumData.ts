@@ -1,5 +1,4 @@
 import { CourseModule, StudentPersona } from '../types';
-import beginnerPath from '../../../content/beginner-path.json';
 
 const existingModulesData: CourseModule[] = [
   {
@@ -3056,13 +3055,300 @@ const existingModulesData: CourseModule[] = [
     }
   },
   {
+    "id": "mcp_ch1",
+    "title": "Ch 34: .NET Model Context Protocol (MCP) Server Integration",
+    "description": "Build Model Context Protocol (MCP) servers in .NET 9 to expose enterprise tools, resources, and prompts to Claude, Cursor, and Copilot via JSON-RPC 2.0.",
+    "icon": "Cpu",
+    "category": "AI & Modern Integrations",
+    "estimatedMinutes": 45,
+    "order": 34,
+    "difficulty": "Intermediate",
+    "lessons": [
+      {
+        "id": "mcp_ch1_less1",
+        "moduleId": "mcp_ch1",
+        "title": "Model Context Protocol (MCP) Architecture & JSON-RPC 2.0",
+        "summary": "Understand how MCP standardizes the protocol between AI clients and local/remote developer tools, implement tools and resources in C#, and configure stdio transport.",
+        "order": 1,
+        "beginnerAnalogy": "MCP is like a universal USB-C cable for AI models: instead of every AI client writing custom plugins for every database or tool, MCP provides a standard plug-and-play protocol for tools, resources, and prompts.",
+        "memoryTrick": "T-R-P: Tools (executable actions), Resources (contextual data/files), Prompts (reusable prompt templates).",
+        "blackAndWhiteDiagramSvg": "<svg viewBox=\"0 0 600 200\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"20\" width=\"150\" height=\"160\" rx=\"8\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"35\" y=\"55\" font-family=\"monospace\" font-weight=\"bold\" font-size=\"13\">AI Host / Client</text><text x=\"35\" y=\"85\" font-family=\"monospace\" font-size=\"11\">Claude Desktop</text><text x=\"35\" y=\"110\" font-family=\"monospace\" font-size=\"11\">Cursor IDE</text><text x=\"35\" y=\"135\" font-family=\"monospace\" font-size=\"11\">GitHub Copilot</text><line x1=\"170\" y1=\"100\" x2=\"240\" y2=\"100\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"175\" y=\"90\" font-family=\"monospace\" font-size=\"10\">JSON-RPC 2.0</text><rect x=\"240\" y=\"20\" width=\"340\" height=\"160\" rx=\"8\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"260\" y=\"55\" font-family=\"monospace\" font-weight=\"bold\" font-size=\"13\">.NET 9 MCP Server (Stdio / SSE)</text><text x=\"260\" y=\"85\" font-family=\"monospace\" font-size=\"11\">[McpTool] QueryDatabase(sql)</text><text x=\"260\" y=\"110\" font-family=\"monospace\" font-size=\"11\">[McpResource] ReadMetrics(uri)</text><text x=\"260\" y=\"135\" font-family=\"monospace\" font-size=\"11\">[McpPrompt] AnalyzeCodeReview(diff)</text></svg>",
+        "starterCode": "// Module 34: .NET 9 MCP Server Tool Registration & Dispatch\nusing System;\nusing System.Text.Json;\n\n// Simulate an MCP Tool request received over stdio\nvar requestJson = \"\"\"{\n    \"jsonrpc\": \"2.0\",\n    \"id\": \"msg-101\",\n    \"method\": \"tools/call\",\n    \"params\": {\n        \"name\": \"calculate_tax\",\n        \"arguments\": { \"amount\": 150.00, \"rate\": 0.08 }\n    }\n}\"\"\";\n\nusing var doc = JsonDocument.Parse(requestJson);\nvar root = doc.RootElement;\nstring toolName = root.GetProperty(\"params\").GetProperty(\"name\").GetString()!;\nvar args = root.GetProperty(\"params\").GetProperty(\"arguments\");\ndecimal amount = args.GetProperty(\"amount\").GetDecimal();\ndecimal rate = args.GetProperty(\"rate\").GetDecimal();\n\nConsole.WriteLine($\"[MCP Server] Received tool call: {toolName}\");\ndecimal tax = amount * rate;\ndecimal total = amount + tax;\n\nvar response = new\n{\n    jsonrpc = \"2.0\",\n    id = root.GetProperty(\"id\").GetString(),\n    result = new\n    {\n        content = new[]\n        {\n            new { type = \"text\", text = $\"Amount: {amount:C2}, Tax: {tax:C2}, Total: {total:C2}\" }\n        }\n    }\n};\n\nConsole.WriteLine(\"[MCP Server] Responding:\");\nConsole.WriteLine(JsonSerializer.Serialize(response, new JsonSerializerOptions { WriteIndented = true }));\n",
+        "explanationSteps": [
+          "1. MCP Specification: Built on JSON-RPC 2.0 with standard primitives: tools (functions), resources (data/files), and prompts (reusable templates).",
+          "2. Transports: Stdio (standard in/out for local desktop clients like Claude and Cursor) and Server-Sent Events (SSE with HTTP POST for distributed setups).",
+          "3. Security: MCP tools execute with host user permissions; always validate input arguments, sandbox file paths, and enforce authentication."
+        ]
+      }
+    ],
+    "quizzes": [
+      {
+        "id": "mcp_ch1_q1",
+        "questionText": "Which transport mechanism does Claude Desktop and Cursor primarily use to communicate with local MCP servers?",
+        "options": [
+          "Standard I/O (stdio) via stdin/stdout streams",
+          "Bluetooth Low Energy",
+          "Raw UDP Broadcast",
+          "FTP file polling"
+        ],
+        "correctAnswerIndex": 0,
+        "explanation": "Local MCP clients launch the server process as a child and communicate bidirectionally using newline-delimited JSON-RPC messages over standard input and output streams."
+      },
+      {
+        "id": "mcp_ch1_q2",
+        "questionText": "In the Model Context Protocol specification, what is the key difference between a Resource and a Tool?",
+        "options": [
+          "Resources and Tools are completely identical in every way",
+          "A Resource provides read-only contextual data identified by a URI, whereas a Tool allows the AI model to execute side-effecting operations with arguments",
+          "Resources can only be written in Python, while Tools are written in C#",
+          "Tools only execute inside a browser web worker"
+        ],
+        "correctAnswerIndex": 1,
+        "explanation": "Resources act like GET requests (read-only documents, logs, schema definitions), while Tools are executable functions that take parameters and can perform actions."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "mcp_ch1_f1",
+        "front": "What is the Model Context Protocol (MCP)?",
+        "back": "An open standard created by Anthropic that allows AI applications (Claude, Cursor, Copilot) to securely connect to data sources, local development tools, and custom business logic via JSON-RPC 2.0.",
+        "category": "AI Protocols"
+      },
+      {
+        "id": "mcp_ch1_f2",
+        "front": "Why must MCP servers write diagnostic logs to stderr instead of stdout?",
+        "back": "Because stdout is reserved exclusively for structured JSON-RPC protocol messages. Writing non-JSON text to stdout will corrupt the transport stream and cause the client parser to fail.",
+        "category": "MCP Best Practices"
+      }
+    ],
+    "dragDropChallenges": [
+      {
+        "id": "mcp_ch1_c1",
+        "title": "Construct an MCP JSON-RPC Response",
+        "description": "Arrange the JSON response keys to formulate a compliant MCP tool result.",
+        "targetSnippet": "// 1. Protocol version\n\"jsonrpc\": \"2.0\",\n// 2. Correlation identifier\n\"id\": requestId,\n// 3. Response payload container\n\"result\": new { content = new[] { new { type = \"text\", text = output } } }",
+        "availableBlocks": [
+          { "id": "b1", "content": "// 1. Protocol version\n\"jsonrpc\": \"2.0\",", "correctOrder": 1 },
+          { "id": "b2", "content": "// 2. Correlation identifier\n\"id\": requestId,", "correctOrder": 2 },
+          { "id": "b3", "content": "// 3. Response payload container\n\"result\": new { content = new[] { new { type = \"text\", text = output } } }", "correctOrder": 3 }
+        ],
+        "hint": "Protocol version first, then ID, then result payload container."
+      }
+    ],
+    "cheatsheet": {
+      "moduleId": "mcp_ch1",
+      "title": "Ch 34: .NET MCP Server Cheatsheet",
+      "summary": "Architecture, JSON-RPC 2.0 specifications, and tool registration for .NET MCP servers.",
+      "keyConcepts": [
+        "MCP Primitives: Tools (callable actions), Resources (read-only URIs), Prompts (templates)",
+        "Stdio Transport: stdin/stdout for messages, stderr for logging",
+        "JsonSerializerOptions: CamelCase naming policy for JSON-RPC compliance"
+      ],
+      "codeSnippets": [
+        "// Logging safe from stdio corruption:\nConsole.Error.WriteLine(\"[Debug] Server initializing...\");"
+      ]
+    }
+  },
+  {
+    "id": "ai_ml_ch1",
+    "title": "Ch 35: Generative AI & ML with .NET 9",
+    "description": "Build intelligent applications using Microsoft.Extensions.AI, IChatClient, local models via Ollama, Semantic Kernel, and Retrieval Augmented Generation (RAG) in .NET 9.",
+    "icon": "Brain",
+    "category": "AI & Modern Integrations",
+    "estimatedMinutes": 50,
+    "order": 35,
+    "difficulty": "Advanced",
+    "lessons": [
+      {
+        "id": "ai_ml_ch1_less1",
+        "moduleId": "ai_ml_ch1",
+        "title": "Microsoft.Extensions.AI, IChatClient & Local Ollama Streaming",
+        "summary": "Master the unified Microsoft.Extensions.AI abstractions introduced in .NET 9, stream completions with IChatClient, use local Ollama models, and build RAG pipelines.",
+        "order": 1,
+        "beginnerAnalogy": "Microsoft.Extensions.AI is like ADO.NET or ILogger for AI: instead of locking your code to OpenAI or Anthropic SDKs, you write against IChatClient and can swap between local Ollama, Azure OpenAI, or Claude with a single line of DI config!",
+        "memoryTrick": "C-E-R: ChatClient (streaming/functions), Embeddings (vector representations), RAG (context retrieval).",
+        "blackAndWhiteDiagramSvg": "<svg viewBox=\"0 0 600 200\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"20\" width=\"160\" height=\"160\" rx=\"8\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"35\" y=\"55\" font-family=\"monospace\" font-weight=\"bold\" font-size=\"12\">.NET 9 Application</text><text x=\"35\" y=\"90\" font-family=\"monospace\" font-size=\"11\">IChatClient</text><text x=\"35\" y=\"120\" font-family=\"monospace\" font-size=\"11\">IEmbeddingGenerator</text><text x=\"35\" y=\"150\" font-family=\"monospace\" font-size=\"11\">Semantic Kernel</text><line x1=\"180\" y1=\"100\" x2=\"250\" y2=\"100\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"190\" y=\"90\" font-family=\"monospace\" font-size=\"10\">Unified API</text><rect x=\"250\" y=\"20\" width=\"330\" height=\"160\" rx=\"8\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"270\" y=\"55\" font-family=\"monospace\" font-weight=\"bold\" font-size=\"12\">Model Providers</text><text x=\"270\" y=\"85\" font-family=\"monospace\" font-size=\"11\">* Local Ollama (llama3.2 / phi3)</text><text x=\"270\" y=\"110\" font-family=\"monospace\" font-size=\"11\">* Azure OpenAI / Copilot</text><text x=\"270\" y=\"135\" font-family=\"monospace\" font-size=\"11\">* Vector DB: Qdrant / PgVector (RAG)</text></svg>",
+        "starterCode": "// Module 35: Microsoft.Extensions.AI Mock IChatClient Pipeline\nusing System;\nusing System.Collections.Generic;\nusing System.Threading.Tasks;\n\n// Simulate IChatClient prompt processing and streaming in .NET 9\npublic record ChatMessage(string Role, string Content);\n\npublic interface ISimulatedChatClient\n{\n    IAsyncEnumerable<string> CompleteStreamingAsync(string prompt);\n}\n\npublic class LocalOllamaClient : ISimulatedChatClient\n{\n    public async IAsyncEnumerable<string> CompleteStreamingAsync(string prompt)\n    {\n        string[] tokens = [\"[Local \", \"Ollama] \", \"Analyzed \", \"prompt: \", $\"'{prompt}'. \", \"Result: \", \".NET 9 \", \"AI \", \"integration \", \"ready!\"];\n        foreach (var token in tokens)\n        {\n            await Task.Delay(25); // Simulate model token generation\n            yield return token;\n        }\n    }\n}\n\nISimulatedChatClient client = new LocalOllamaClient();\nConsole.WriteLine(\"=== Streaming Response from .NET 9 IChatClient ===\");\nawait foreach (var token in client.CompleteStreamingAsync(\"Explain C# 13 params collections\"))\n{\n    Console.Write(token);\n}\nConsole.WriteLine(\"\n\n[Done] Successfully processed streaming tokens.\");\n",
+        "explanationSteps": [
+          "1. Microsoft.Extensions.AI: Standard .NET 9 package providing IChatClient, IEmbeddingGenerator, and middleware pipelines.",
+          "2. Middleware Pipeline: Chain caching, rate-limiting, OpenTelemetry telemetry, and function calling decorators seamlessly.",
+          "3. RAG Architecture: Convert user documents into embeddings with IEmbeddingGenerator, store in a vector database, and retrieve relevant chunks before calling IChatClient."
+        ]
+      }
+    ],
+    "quizzes": [
+      {
+        "id": "ai_ml_ch1_q1",
+        "questionText": "What is the primary architectural benefit of using Microsoft.Extensions.AI's IChatClient interface in .NET 9?",
+        "options": [
+          "It eliminates the need for an internet connection or CPU",
+          "It provides a vendor-agnostic abstraction that lets applications switch between OpenAI, Ollama, Anthropic, or Azure with zero code changes",
+          "It automatically rewrites SQL queries into C# code",
+          "It doubles the clock speed of your GPU"
+        ],
+        "correctAnswerIndex": 1,
+        "explanation": "IChatClient decouples your business logic from any specific AI provider SDK, allowing middleware chaining (caching, logging) and easy provider swapping."
+      },
+      {
+        "id": "ai_ml_ch1_q2",
+        "questionText": "In Retrieval-Augmented Generation (RAG), what is the role of an embedding generator?",
+        "options": [
+          "To compile C# code into native assembly",
+          "To convert text chunks into high-dimensional numerical vectors that capture semantic meaning for similarity search",
+          "To encrypt user passwords in the database",
+          "To generate HTML stylesheets for the browser"
+        ],
+        "correctAnswerIndex": 1,
+        "explanation": "Embeddings convert text into dense vectors of floating-point numbers where semantically related concepts are close together in vector space."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "ai_ml_ch1_f1",
+        "front": "What is Microsoft.Extensions.AI?",
+        "back": "The official unified .NET library providing core abstractions (IChatClient, IEmbeddingGenerator) and middleware for integrating generative AI and ML into .NET applications.",
+        "category": "AI & ML"
+      },
+      {
+        "id": "ai_ml_ch1_f2",
+        "front": "How does local LLM execution with Ollama benefit enterprise .NET apps?",
+        "back": "Ensures zero data egress for sensitive internal data, zero API cost per token, and offline reliability by running models like Llama 3 or Phi-3 locally on developer/server hardware.",
+        "category": "Local AI"
+      }
+    ],
+    "dragDropChallenges": [
+      {
+        "id": "ai_ml_ch1_c1",
+        "title": "Configure the IChatClient Middleware Pipeline",
+        "description": "Order the middleware components in the builder pipeline.",
+        "targetSnippet": "// 1. Base provider client\nIChatClient client = new OllamaChatClient(endpoint, \"llama3.2\");\n// 2. Wrap with distributed caching\nclient = new DistributedCachingChatClient(client, cache);\n// 3. Wrap with OpenTelemetry logging\nclient = new OpenTelemetryChatClient(client);",
+        "availableBlocks": [
+          { "id": "b1", "content": "// 1. Base provider client\nIChatClient client = new OllamaChatClient(endpoint, \"llama3.2\");", "correctOrder": 1 },
+          { "id": "b2", "content": "// 2. Wrap with distributed caching\nclient = new DistributedCachingChatClient(client, cache);", "correctOrder": 2 },
+          { "id": "b3", "content": "// 3. Wrap with OpenTelemetry logging\nclient = new OpenTelemetryChatClient(client);", "correctOrder": 3 }
+        ],
+        "hint": "Base provider first, then caching wrapper, then telemetry wrapper."
+      }
+    ],
+    "cheatsheet": {
+      "moduleId": "ai_ml_ch1",
+      "title": "Ch 35: Generative AI & ML in .NET 9 Cheatsheet",
+      "summary": "Microsoft.Extensions.AI, IChatClient streaming, Ollama setup, and RAG architectures.",
+      "keyConcepts": [
+        "IChatClient: Core interface for CompleteAsync and CompleteStreamingAsync",
+        "IEmbeddingGenerator: Core interface for vectorizing queries and documents",
+        "Middleware pipeline: Decorator pattern for caching, retries, and OpenTelemetry logging"
+      ],
+      "codeSnippets": [
+        "// Streaming response pattern:\nawait foreach (var update in chatClient.CompleteStreamingAsync(prompt))\n    Console.Write(update.Text);"
+      ]
+    }
+  },
+  {
+    "id": "azure_cloud_ch1",
+    "title": "Ch 36: Cloud DevOps & Step-by-Step Azure Deployment",
+    "description": "Containerize .NET 9 microservices with multi-stage Dockerfiles, deploy to Azure Container Apps, automate with GitHub Actions CI/CD, and configure Bicep IaC with Managed Identity.",
+    "icon": "Cloud",
+    "category": "Cloud & DevOps",
+    "estimatedMinutes": 55,
+    "order": 36,
+    "difficulty": "Advanced",
+    "lessons": [
+      {
+        "id": "azure_cloud_ch1_less1",
+        "moduleId": "azure_cloud_ch1",
+        "title": "Multi-Stage Dockerfile, Azure Container Apps & GitHub Actions CI/CD",
+        "summary": "Step-by-step production cloud deployment: write hardened multi-stage Docker builds, provision Azure Container Apps with Bicep, use Managed Identity instead of passwords, and automate deployment via GitHub Actions.",
+        "order": 1,
+        "beginnerAnalogy": "Deploying to the cloud is like shipping a modular home: a multi-stage Dockerfile packs only what's necessary to live in without construction debris, while Azure Container Apps manages electricity, water, and auto-scaling neighbors automatically.",
+        "memoryTrick": "B-D-A-M: Build (multi-stage Docker), Deploy (Azure Container Apps), Automate (GitHub Actions), Manage (Managed Identity).",
+        "blackAndWhiteDiagramSvg": "<svg viewBox=\"0 0 600 200\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"20\" width=\"160\" height=\"160\" rx=\"8\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"35\" y=\"55\" font-family=\"monospace\" font-weight=\"bold\" font-size=\"12\">Developer Machine</text><text x=\"35\" y=\"90\" font-family=\"monospace\" font-size=\"11\">git push origin main</text><text x=\"35\" y=\"120\" font-family=\"monospace\" font-size=\"11\">Multi-stage Dockerfile</text><line x1=\"180\" y1=\"100\" x2=\"240\" y2=\"100\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"185\" y=\"90\" font-family=\"monospace\" font-size=\"10\">CI Trigger</text><rect x=\"240\" y=\"20\" width=\"150\" height=\"160\" rx=\"8\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"255\" y=\"55\" font-family=\"monospace\" font-weight=\"bold\" font-size=\"12\">GitHub Actions</text><text x=\"255\" y=\"85\" font-family=\"monospace\" font-size=\"11\">1. dotnet test</text><text x=\"255\" y=\"110\" font-family=\"monospace\" font-size=\"11\">2. docker build</text><text x=\"255\" y=\"135\" font-family=\"monospace\" font-size=\"11\">3. push to ACR</text><line x1=\"390\" y1=\"100\" x2=\"440\" y2=\"100\" stroke=\"#111827\" stroke-width=\"2\"/><rect x=\"440\" y=\"20\" width=\"140\" height=\"160\" rx=\"8\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"450\" y=\"55\" font-family=\"monospace\" font-weight=\"bold\" font-size=\"12\">Azure Cloud</text><text x=\"450\" y=\"85\" font-family=\"monospace\" font-size=\"10\">Container Apps</text><text x=\"450\" y=\"110\" font-family=\"monospace\" font-size=\"10\">Managed Identity</text><text x=\"450\" y=\"135\" font-family=\"monospace\" font-size=\"10\">Azure SQL / KeyVault</text></svg>",
+        "starterCode": "// Module 36: Cloud Health Checks & Cloud Configuration Diagnostic\nusing System;\nusing System.Collections.Generic;\n\nConsole.WriteLine(\"=== Cloud Environment & Deployment Diagnostics ===\");\n\n// Simulate cloud container environment variables\nvar envConfig = new Dictionary<string, string>\n{\n    [\"ASPNETCORE_ENVIRONMENT\"] = \"Production\",\n    [\"DOTNET_RUNNING_IN_CONTAINER\"] = \"true\",\n    [\"AZURE_CLIENT_ID\"] = \"managed-identity-guid-001\",\n    [\"CONTAINER_APP_NAME\"] = \"dotnet-lms-api\",\n    [\"CONTAINER_APP_REVISION\"] = \"dotnet-lms-api--rev1\"\n};\n\nforeach (var (key, val) in envConfig)\n{\n    Console.WriteLine($\"[{key}] = {val}\");\n}\n\n// Simulate zero-secret Managed Identity token acquisition\nConsole.WriteLine(\"\n[Security] Requesting Azure Managed Identity Token...\");\nstring simulatedToken = \"Bearer eyJhbGciOi...[MSI-Authenticated-Token]\";\nConsole.WriteLine($\"[Security] Acquired Token via Managed Identity: {simulatedToken[..25]}...\");\nConsole.WriteLine(\"[Status] Container healthy. Ready to receive traffic on port 8080.\");\n",
+        "explanationSteps": [
+          "1. Multi-Stage Dockerfile: Build in mcr.microsoft.com/dotnet/sdk:9.0; copy compiled binaries into lightweight mcr.microsoft.com/dotnet/aspnet:9.0-chiseled (distroless, non-root user).",
+          "2. Azure Container Apps (ACA): Serverless Kubernetes environment supporting HTTP scaling, KEDA event-driven auto-scaling down to zero, and built-in Dapr.",
+          "3. Zero Secrets via Managed Identity: Instead of connection strings with passwords in appsettings.json, use Azure.Identity DefaultAzureCredential() with Azure RBAC roles.",
+          "4. Automated GitHub Actions: On push to main, build binaries, run unit tests, build Docker image, push to Azure Container Registry (ACR), and trigger ACA rolling revision update."
+        ]
+      }
+    ],
+    "quizzes": [
+      {
+        "id": "azure_cloud_ch1_q1",
+        "questionText": "Why are chiseled (distroless) Ubuntu containers recommended for production .NET 9 microservices?",
+        "options": [
+          "They include a full GUI desktop inside the container",
+          "They strip out all package managers (apt), shells (bash/sh), and unnecessary utilities, radically reducing CVE attack surface and image size to ~50MB",
+          "They allow running Windows 95 applications on Linux",
+          "They bypass all networking firewalls"
+        ],
+        "correctAnswerIndex": 1,
+        "explanation": "Chiseled images contain only the .NET runtime and minimal OS dependencies without package managers or shell interpreters, preventing malicious script execution."
+      },
+      {
+        "id": "azure_cloud_ch1_q2",
+        "questionText": "What is the primary advantage of Azure Managed Identity over storing connection strings in GitHub Secrets or Azure Key Vault?",
+        "options": [
+          "It eliminates credentials entirely: Azure automatically handles token issuance and rotation between services with zero stored secrets",
+          "It makes database queries run 10x faster",
+          "It makes the database accessible to anyone on the internet without authorization",
+          "It requires printing secrets onto paper receipts"
+        ],
+        "correctAnswerIndex": 0,
+        "explanation": "Managed Identity provides Microsoft Entra tokens automatically to Azure resources with no passwords or connection strings to leak, rotate, or commit."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "azure_cloud_ch1_f1",
+        "front": "What is Azure Container Apps (ACA)?",
+        "back": "A fully managed serverless container service built on Kubernetes, Envoy, and KEDA that lets you deploy microservices with auto-scaling down to zero without managing k8s cluster infrastructure.",
+        "category": "Cloud Architecture"
+      },
+      {
+        "id": "azure_cloud_ch1_f2",
+        "front": "What is DefaultAzureCredential in Azure.Identity?",
+        "back": "A credential chain that seamlessly uses Environment variables, Workload/Managed Identity in production, and developer CLI logins (Azure CLI, VS Code) in local development without changing code.",
+        "category": "Cloud Security"
+      }
+    ],
+    "dragDropChallenges": [
+      {
+        "id": "azure_cloud_ch1_c1",
+        "title": "Sequence Multi-Stage Dockerfile Stages",
+        "description": "Order the Dockerfile instructions from build to final runtime container.",
+        "targetSnippet": "// 1. SDK build stage\nFROM mcr.microsoft.com/dotnet/sdk:9.0 AS build\n// 2. Publish optimized binaries\nRUN dotnet publish -c Release -o /app/publish\n// 3. Minimal runtime stage\nFROM mcr.microsoft.com/dotnet/aspnet:9.0-chiseled AS final\n// 4. Copy published output\nCOPY --from=build /app/publish .\nENTRYPOINT [\"dotnet\", \"DotnetLearnPortal.Api.dll\"]",
+        "availableBlocks": [
+          { "id": "b1", "content": "// 1. SDK build stage\nFROM mcr.microsoft.com/dotnet/sdk:9.0 AS build", "correctOrder": 1 },
+          { "id": "b2", "content": "// 2. Publish optimized binaries\nRUN dotnet publish -c Release -o /app/publish", "correctOrder": 2 },
+          { "id": "b3", "content": "// 3. Minimal runtime stage\nFROM mcr.microsoft.com/dotnet/aspnet:9.0-chiseled AS final", "correctOrder": 3 },
+          { "id": "b4", "content": "// 4. Copy published output\nCOPY --from=build /app/publish .\nENTRYPOINT [\"dotnet\", \"DotnetLearnPortal.Api.dll\"]", "correctOrder": 4 }
+        ],
+        "hint": "SDK stage -> dotnet publish -> Minimal runtime stage -> Copy publish -> ENTRYPOINT."
+      }
+    ],
+    "cheatsheet": {
+      "moduleId": "azure_cloud_ch1",
+      "title": "Ch 36: Cloud DevOps & Azure Deployment Cheatsheet",
+      "summary": "Multi-stage Dockerfile patterns, Azure Container Apps, GitHub Actions, and Managed Identity.",
+      "keyConcepts": [
+        "Chiseled containers: Non-root, distroless images without shell or package managers",
+        "Azure Container Apps: Serverless microservices with KEDA scaling and Envoy ingress",
+        "DefaultAzureCredential: Passwordless Entra ID authentication for cloud resources"
+      ],
+      "codeSnippets": [
+        "// Azure CLI Container Apps deployment:\naz containerapp up --name lms-api --ingress external --target-port 8080 --source ."
+      ]
+    }
+  },
+  {
     "id": "ts_ch19",
     "title": "TS 19: Career, Teamwork & 60 Interview Q&As",
     "description": "Working in agile development teams, code review etiquette, high-impact resume crafting, and 60 essential C#/.NET technical interview questions.",
     "icon": "Briefcase",
     "category": "Career & Interview",
     "estimatedMinutes": 60,
-    "order": 34,
+    "order": 37,
     "difficulty": "Intermediate",
     "lessons": [
       {
@@ -3111,26 +3397,10 @@ const existingModulesData: CourseModule[] = [
         "description": "Arrange the STAR technique steps in order.",
         "targetSnippet": "// 1. Situation: Describe the context and challenge.\n// 2. Task: Explain your specific responsibility.\n// 3. Action: Detail the engineering steps you took.\n// 4. Result: Share measurable outcomes and impact.",
         "availableBlocks": [
-          {
-            "id": "b1",
-            "content": "// 1. Situation: Describe the context and challenge.",
-            "correctOrder": 1
-          },
-          {
-            "id": "b2",
-            "content": "// 2. Task: Explain your specific responsibility.",
-            "correctOrder": 2
-          },
-          {
-            "id": "b3",
-            "content": "// 3. Action: Detail the engineering steps you took.",
-            "correctOrder": 3
-          },
-          {
-            "id": "b4",
-            "content": "// 4. Result: Share measurable outcomes and impact.",
-            "correctOrder": 4
-          }
+          { "id": "b1", "content": "// 1. Situation: Describe the context and challenge.", "correctOrder": 1 },
+          { "id": "b2", "content": "// 2. Task: Explain your specific responsibility.", "correctOrder": 2 },
+          { "id": "b3", "content": "// 3. Action: Detail the engineering steps you took.", "correctOrder": 3 },
+          { "id": "b4", "content": "// 4. Result: Share measurable outcomes and impact.", "correctOrder": 4 }
         ],
         "hint": "Situation -> Task -> Action -> Result."
       }
@@ -3148,398 +3418,10 @@ const existingModulesData: CourseModule[] = [
         "// Always demonstrate clean, tested, and secure code patterns in live interviews"
       ]
     }
-  },
-  {
-    "id": "ts_ch20",
-    "title": "TS 20: Cloud DevOps for .NET (Docker, CI/CD & OpenTelemetry)",
-    "description": "Multi-stage Docker builds, non-root Ubuntu Chiseled security, automated GitHub Actions CI/CD pipelines, and OpenTelemetry observability.",
-    "icon": "Container",
-    "category": "Cloud & DevOps",
-    "estimatedMinutes": 55,
-    "order": 35,
-    "difficulty": "Advanced",
-    "lessons": [
-      {
-        "id": "ts_ch20_less1",
-        "moduleId": "ts_ch20",
-        "title": "Multi-Stage Dockerfiles & Ubuntu Chiseled Security",
-        "summary": "Build high-performance, ultra-secure production containers using multi-stage Docker builds and Microsoft Ubuntu Chiseled runtime images.",
-        "order": 1,
-        "beginnerAnalogy": "A multi-stage Dockerfile is like a construction site: heavy cranes, mixers, and scaffolding (SDK tools) are used during building, but only the finished penthouse (compiled binary) is delivered to the customer!",
-        "memoryTrick": "B-B-R-C: Base image -> Build stage -> Restore & Publish -> Chiseled runtime for zero CVE attack surface.",
-        "blackAndWhiteDiagramSvg": "<svg viewBox=\"0 0 600 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"20\" width=\"260\" height=\"140\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"35\" y=\"45\" font-family=\"monospace\" font-weight=\"bold\">Stage 1: SDK Build (Heavy)</text><text x=\"35\" y=\"75\" font-family=\"monospace\" font-size=\"11\">mcr.microsoft.com/dotnet/sdk:9.0</text><text x=\"35\" y=\"105\" font-family=\"monospace\" font-size=\"11\">dotnet publish -c Release -o /app</text><text x=\"35\" y=\"135\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#6b7280\">~850 MB image with compiler &amp; tools</text><rect x=\"320\" y=\"20\" width=\"260\" height=\"140\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"335\" y=\"45\" font-family=\"monospace\" font-weight=\"bold\">Stage 2: Chiseled (Secure)</text><text x=\"335\" y=\"75\" font-family=\"monospace\" font-size=\"11\">dotnet/aspnet:9.0-noble-chiseled</text><text x=\"335\" y=\"105\" font-family=\"monospace\" font-size=\"11\">USER app (UID 1654, No root)</text><text x=\"335\" y=\"135\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#16a34a\">~95 MB image, 0 shell, 0 CVEs!</text></svg>",
-        "starterCode": "// TS Chapter 20: Cloud Container Diagnostic & Health Check\nusing System.Net;\n\nConsole.WriteLine(\"=== .NET 9 Cloud Container Health Diagnostics ===\");\n\nstring host = Dns.GetHostName();\nIPAddress[] ips = Dns.GetHostAddresses(host);\nstring port = Environment.GetEnvironmentVariable(\"ASPNETCORE_HTTP_PORTS\") ?? \"8080\";\nstring env = Environment.GetEnvironmentVariable(\"DOTNET_ENVIRONMENT\") ?? \"Production\";\n\nConsole.WriteLine($\"Container Hostname : {host}\");\nConsole.WriteLine($\"Bound Port         : :{port}\");\nConsole.WriteLine($\"Environment Mode   : {env}\");\nConsole.WriteLine($\"Non-Root UID       : {Environment.UserName}\");\nConsole.WriteLine($\"Active IP Count    : {ips.Length}\");\n\nConsole.WriteLine(\"\nHealth Check Endpoint: HTTP GET /healthz -> 200 OK [Healthy]\");\n",
-        "explanationSteps": [
-          "1. Multi-Stage Builds: Separate compilation SDK from the slim deployment container.",
-          "2. Ubuntu Chiseled Images: Remove package managers (apt), shells (bash/sh), and utilities, eliminating 99% of Common Vulnerabilities (CVEs).",
-          "3. Non-Root Execution: Container runs as unprivileged USER 'app' (UID 1654) on port 8080."
-        ]
-      },
-      {
-        "id": "ts_ch20_less2",
-        "moduleId": "ts_ch20",
-        "title": "Automated GitHub Actions CI/CD Pipeline",
-        "summary": "Author production-grade GitHub Actions workflows to restore, test, scan vulnerabilities, and deploy .NET 9 applications.",
-        "order": 2,
-        "beginnerAnalogy": "A CI/CD pipeline is like an automated vehicle inspection line: every time you push code, robotic testers check the brakes, tire pressure, and engine before shipping the car to the showroom.",
-        "memoryTrick": "L-T-B-P: Lint (Format check) -> Test (Unit & Integration) -> Build (Docker container) -> Push & Deploy.",
-        "blackAndWhiteDiagramSvg": "<svg viewBox=\"0 0 600 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"20\" width=\"560\" height=\"140\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"40\" y=\"50\" font-family=\"monospace\" font-weight=\"bold\">GitHub Actions .NET 9 Pipeline Workflow</text><text x=\"40\" y=\"80\" font-family=\"monospace\" font-size=\"11\">git push -&gt; actions/setup-dotnet -&gt; dotnet test --collect:\"Code Coverage\"</text><text x=\"40\" y=\"110\" font-family=\"monospace\" font-size=\"11\">-&gt; docker build-push-action -&gt; azure/container-apps-deploy-action</text><text x=\"40\" y=\"140\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#16a34a\">Passes: 100% tests green, 0 vulnerabilities detected, zero-downtime deployment.</text></svg>",
-        "starterCode": "// TS Chapter 20: CI/CD Pipeline Simulator\nvar pipelineStages = new[]\n{\n    new { Step = 1, Name = \"Checkout & Setup .NET 9 SDK\", Duration = \"4s\", Status = \"Passed\" },\n    new { Step = 2, Name = \"Restore NuGet Packages & Audit Vulnerabilities\", Duration = \"8s\", Status = \"Passed\" },\n    new { Step = 3, Name = \"Run xUnit Tests & Verify 85%+ Code Coverage\", Duration = \"12s\", Status = \"Passed (48/48)\" },\n    new { Step = 4, Name = \"Build Multi-Stage Chiseled Docker Container\", Duration = \"22s\", Status = \"Passed (94MB)\" },\n    new { Step = 5, Name = \"Deploy to Azure Container Apps (Blue/Green)\", Duration = \"15s\", Status = \"Live (100% Traffic)\" }\n};\n\nConsole.WriteLine(\"=== GitHub Actions CI/CD Pipeline Execution Log ===\");\nforeach (var s in pipelineStages)\n{\n    Console.WriteLine($\"[Step {s.Step}] {s.Name,-45} | {s.Duration,4} | {s.Status}\");\n}\nConsole.WriteLine(\"\nResult: Pipeline Succeeded. Application deployed to production.\");\n",
-        "explanationSteps": [
-          "1. dotnet test --logger 'trx' captures unit test telemetry for pull request status checks.",
-          "2. dotnet list package --vulnerable verifies that third-party dependencies have no known exploits.",
-          "3. Blue/Green revisions ensure users never experience downtime during container image updates."
-        ]
-      }
-    ],
-    "quizzes": [
-      {
-        "id": "ts_ch20_q1",
-        "questionText": "Why are Ubuntu Chiseled containers recommended for production .NET cloud deployments?",
-        "options": [
-          "They include a full GUI desktop",
-          "They strip package managers, shells, and utilities, yielding tiny images with zero root access and minimal attack surface",
-          "They can only run on Windows",
-          "They disable Garbage Collection"
-        ],
-        "correctAnswerIndex": 1,
-        "explanation": "Chiseled images remove unnecessary tools (bash, apt, curl), leaving only the exact dependencies required by the .NET runtime."
-      }
-    ],
-    "flashcards": [
-      {
-        "id": "ts_ch20_f1",
-        "front": "What port does .NET 8/9 listen on by default in containers?",
-        "back": "Port 8080 (via ASPNETCORE_HTTP_PORTS=8080), allowing non-root user execution without elevated port permissions.",
-        "category": "DevOps"
-      }
-    ],
-    "dragDropChallenges": [
-      {
-        "id": "ts_ch20_c1",
-        "title": "Assemble a Multi-Stage Dockerfile",
-        "description": "Order the Dockerfile statements for production .NET deployment.",
-        "targetSnippet": "FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build\nWORKDIR /src\nCOPY . .\nRUN dotnet publish -c Release -o /app\nFROM mcr.microsoft.com/dotnet/aspnet:9.0-noble-chiseled\nWORKDIR /app\nCOPY --from=build /app .\nENTRYPOINT [\"dotnet\", \"MyApp.dll\"]",
-        "availableBlocks": [
-          {
-            "id": "b1",
-            "content": "FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build",
-            "correctOrder": 1
-          },
-          {
-            "id": "b2",
-            "content": "WORKDIR /src\nCOPY . .\nRUN dotnet publish -c Release -o /app",
-            "correctOrder": 2
-          },
-          {
-            "id": "b3",
-            "content": "FROM mcr.microsoft.com/dotnet/aspnet:9.0-noble-chiseled",
-            "correctOrder": 3
-          },
-          {
-            "id": "b4",
-            "content": "WORKDIR /app\nCOPY --from=build /app .\nENTRYPOINT [\"dotnet\", \"MyApp.dll\"]",
-            "correctOrder": 4
-          }
-        ],
-        "hint": "Start with SDK build stage -> compile -> switch to chiseled runtime -> copy output and set entrypoint."
-      }
-    ],
-    "cheatsheet": {
-      "moduleId": "ts_ch20",
-      "title": "TS Chapter 20: Cloud DevOps Cheatsheet",
-      "summary": "Docker commands, Chiseled runtime, and GitHub Actions.",
-      "keyConcepts": [
-        "Build container: docker build -t myapp:1.0 .",
-        "Run container: docker run -p 8080:8080 -e ASPNETCORE_ENVIRONMENT=Production myapp:1.0",
-        "Audit vulnerabilities: dotnet list package --vulnerable --include-transitive"
-      ],
-      "codeSnippets": [
-        "FROM mcr.microsoft.com/dotnet/aspnet:9.0-noble-chiseled AS runtime"
-      ]
-    }
-  },
-  {
-    "id": "ts_ch21",
-    "title": "TS 21: .NET MCP (Model Context Protocol) Server Integration",
-    "description": "Integrate .NET 9 with Anthropic's Model Context Protocol (MCP) using stdio/SSE transports, custom tools, dynamic resources, and prompt templates for AI agents.",
-    "icon": "Cpu",
-    "category": "AI & Modern Protocols",
-    "estimatedMinutes": 50,
-    "order": 36,
-    "difficulty": "Advanced",
-    "lessons": [
-      {
-        "id": "ts_ch21_less1",
-        "moduleId": "ts_ch21",
-        "title": "Model Context Protocol (MCP) Architecture in C#",
-        "summary": "Understand how the open standard Model Context Protocol enables AI agents (Claude Desktop, Cursor, Antigravity) to securely call your .NET business logic.",
-        "order": 1,
-        "beginnerAnalogy": "MCP is like a universal translation headset for AI agents: instead of hallucinating database queries, the AI speaks JSON-RPC to your .NET MCP server, which executes authorized C# functions safely.",
-        "memoryTrick": "T-R-P: Tools (Executable functions) -> Resources (Read-only data/schemas) -> Prompts (Pre-packaged AI templates).",
-        "blackAndWhiteDiagramSvg": "<svg viewBox=\"0 0 600 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"20\" width=\"160\" height=\"140\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"35\" y=\"45\" font-family=\"monospace\" font-weight=\"bold\">AI Host Agent</text><text x=\"35\" y=\"75\" font-family=\"monospace\" font-size=\"11\">Claude / Cursor</text><text x=\"35\" y=\"105\" font-family=\"monospace\" font-size=\"11\">Antigravity AGY</text><line x1=\"180\" y1=\"90\" x2=\"260\" y2=\"90\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"190\" y=\"80\" font-family=\"monospace\" font-size=\"9\">JSON-RPC 2.0</text><rect x=\"260\" y=\"20\" width=\"320\" height=\"140\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"280\" y=\"45\" font-family=\"monospace\" font-weight=\"bold\">.NET 9 MCP Server (C#)</text><text x=\"280\" y=\"75\" font-family=\"monospace\" font-size=\"11\">1. Tools: [McpTool] QuerySql, RunAnalysis</text><text x=\"280\" y=\"100\" font-family=\"monospace\" font-size=\"11\">2. Resources: /db/schema, /logs/live</text><text x=\"280\" y=\"125\" font-family=\"monospace\" font-size=\"11\">3. Prompts: generate_test_cases</text></svg>",
-        "starterCode": "// TS Chapter 21: .NET Model Context Protocol (MCP) Server Tool Simulator\nusing System.Text.Json;\n\npublic class McpServer\n{\n    public static string HandleToolCall(string toolName, string jsonArgs)\n    {\n        return toolName switch\n        {\n            \"calculate_tax\" => CalculateTax(jsonArgs),\n            \"get_student_profile\" => GetStudentProfile(jsonArgs),\n            _ => JsonSerializer.Serialize(new { error = $\"Unknown MCP tool '{toolName}'\" })\n        };\n    }\n\n    private static string CalculateTax(string args)\n    {\n        var doc = JsonDocument.Parse(args);\n        decimal amount = doc.RootElement.GetProperty(\"amount\").GetDecimal();\n        decimal rate = doc.RootElement.GetProperty(\"rate\").GetDecimal();\n        return JsonSerializer.Serialize(new { total = amount * (1 + rate), tax = amount * rate });\n    }\n\n    private static string GetStudentProfile(string args)\n    {\n        return JsonSerializer.Serialize(new { student = \"Alex Rivera\", xp = 420, streak = 5, level = \"Intermediate\" });\n    }\n}\n\nConsole.WriteLine(\"=== .NET 9 Model Context Protocol (MCP) Server Live ===\");\nstring mcpResponse = McpServer.HandleToolCall(\"calculate_tax\", \"{\\\"amount\\\": 100.0, \\\"rate\\\": 0.08}\");\nConsole.WriteLine($\"Tool Response: {mcpResponse}\");\n",
-        "explanationSteps": [
-          "1. JSON-RPC 2.0: AI sends tools/list and tools/call requests over standard in/out or Server-Sent Events (SSE).",
-          "2. MCP Tools: Expose C# methods with JSON Schema validation so the LLM knows exact parameter types.",
-          "3. Zero Hallucination: The AI calls real C# functions to query databases, calculate finance figures, and interact with APIs."
-        ]
-      }
-    ],
-    "quizzes": [
-      {
-        "id": "ts_ch21_q1",
-        "questionText": "What are the three primary capabilities defined by the Model Context Protocol (MCP)?",
-        "options": [
-          "HTML, CSS, and JavaScript",
-          "Tools (Executable methods), Resources (Read-only data), and Prompts (Templates)",
-          "TCP, UDP, and ICMP",
-          "Create, Read, Update, and Delete"
-        ],
-        "correctAnswerIndex": 1,
-        "explanation": "MCP standardizes Tools (functions the model can call), Resources (data feeds the model can inspect), and Prompts (reusable templates)."
-      }
-    ],
-    "flashcards": [
-      {
-        "id": "ts_ch21_f1",
-        "front": "What transport mechanisms are supported by MCP?",
-        "back": "Standard Input/Output (stdio) for local CLI processes and Server-Sent Events (SSE / HTTP) for networked microservices.",
-        "category": "AI Protocols"
-      }
-    ],
-    "dragDropChallenges": [
-      {
-        "id": "ts_ch21_c1",
-        "title": "Define an MCP Tool Registration",
-        "description": "Assemble JSON-RPC tool registration.",
-        "targetSnippet": "var tool = new {\n  name = \"query_weather\",\n  description = \"Get current weather by city\",\n  inputSchema = new { type = \"object\", properties = new { city = new { type = \"string\" } } }\n};\nConsole.WriteLine(System.Text.Json.JsonSerializer.Serialize(tool));",
-        "availableBlocks": [
-          {
-            "id": "b1",
-            "content": "var tool = new {",
-            "correctOrder": 1
-          },
-          {
-            "id": "b2",
-            "content": "  name = \"query_weather\",\n  description = \"Get current weather by city\",",
-            "correctOrder": 2
-          },
-          {
-            "id": "b3",
-            "content": "  inputSchema = new { type = \"object\", properties = new { city = new { type = \"string\" } } }\n};",
-            "correctOrder": 3
-          },
-          {
-            "id": "b4",
-            "content": "Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(tool));",
-            "correctOrder": 4
-          }
-        ],
-        "hint": "Declare tool object, specify name & description, supply inputSchema, print JSON."
-      }
-    ],
-    "cheatsheet": {
-      "moduleId": "ts_ch21",
-      "title": "TS Chapter 21: .NET MCP Server Cheatsheet",
-      "summary": "MCP protocol, tool schema, and client integrations.",
-      "keyConcepts": [
-        "MCP Tools: Functions invoked via JSON-RPC 'tools/call'",
-        "MCP Resources: URI-based data feeds (e.g. 'postgres://schema/tables')",
-        "MCP Transports: Stdio (CLI) and SSE (HTTP streaming)"
-      ],
-      "codeSnippets": [
-        "[McpTool(\"search_kb\", \"Searches the enterprise knowledge base\")]"
-      ]
-    }
-  },
-  {
-    "id": "ts_ch22",
-    "title": "TS 22: AI & ML with .NET 9 (Microsoft.Extensions.AI & Semantic Kernel)",
-    "description": "Unified LLM chat abstractions via Microsoft.Extensions.AI, autonomous multi-agent tool calling with Semantic Kernel, and RAG vector search with embeddings.",
-    "icon": "Sparkles",
-    "category": "AI & Machine Learning",
-    "estimatedMinutes": 55,
-    "order": 37,
-    "difficulty": "Advanced",
-    "lessons": [
-      {
-        "id": "ts_ch22_less1",
-        "moduleId": "ts_ch22",
-        "title": "Unified AI with Microsoft.Extensions.AI & Streaming Chat",
-        "summary": "Master the official unified .NET 9 abstraction Microsoft.Extensions.AI (IChatClient, IEmbeddingGenerator) to swap OpenAI, Azure, Ollama, and local models seamlessly.",
-        "order": 1,
-        "beginnerAnalogy": "Microsoft.Extensions.AI is like ADO.NET for Artificial Intelligence: just like IDbConnection allows swapping SQL Server, PostgreSQL, and SQLite with zero code changes, IChatClient allows swapping GPT-4, Claude, Gemini, and local Ollama models with a single line of config!",
-        "memoryTrick": "C-E-F-R: Chat (IChatClient) -> Embeddings (IEmbeddingGenerator) -> Functions (AIFunction) -> Retrieval (RAG).",
-        "blackAndWhiteDiagramSvg": "<svg viewBox=\"0 0 600 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"20\" width=\"560\" height=\"140\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"40\" y=\"45\" font-family=\"monospace\" font-weight=\"bold\">Microsoft.Extensions.AI Standard Abstraction Layer</text><text x=\"40\" y=\"75\" font-family=\"monospace\" font-size=\"11\">C# App Code -&gt; IChatClient Interface (Single Unified API)</text><text x=\"40\" y=\"105\" font-family=\"monospace\" font-size=\"11\">-&gt; [OpenAIClient] | [AzureOpenAI] | [OllamaClient] | [Anthropic] | [ONNX Local]</text><text x=\"40\" y=\"135\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#16a34a\">Supports full async streaming, automatic token counting, and caching middleware!</text></svg>",
-        "starterCode": "// TS Chapter 22: Microsoft.Extensions.AI Streaming Chat Simulator\nConsole.WriteLine(\"=== Microsoft.Extensions.AI (C# 13 & .NET 9) ===\");\n\nvar messages = new[]\n{\n    new { Role = \"System\", Content = \"You are an expert .NET 9 and C# 13 tutor.\" },\n    new { Role = \"User\", Content = \"Explain Spans in one sentence.\" }\n};\n\nstring simulatedResponse = \"ReadOnlySpan<T> provides a high-performance, zero-allocation memory view over contiguous memory blocks on the Stack, Heap, or Native buffers.\";\n\nConsole.WriteLine($\"User Query: {messages[1].Content}\");\nConsole.Write(\"AI Streaming: \");\n\nforeach (var word in simulatedResponse.Split(' '))\n{\n    Console.Write(word + \" \");\n}\nConsole.WriteLine(\"\n\nTokens Used: 34 prompt + 26 completion = 60 total.\");\n",
-        "explanationSteps": [
-          "1. IChatClient: Universal interface providing CompleteAsync and CompleteStreamingAsync.",
-          "2. Middleware Pipeline: Add logging, rate-limiting, and semantic caching using builder.UseLogging().",
-          "3. Function Calling: Wrap any C# delegate using AIFunctionFactory.Create to give models real computational capabilities."
-        ]
-      }
-    ],
-    "quizzes": [
-      {
-        "id": "ts_ch22_q1",
-        "questionText": "What is the primary benefit of Microsoft.Extensions.AI in .NET 9?",
-        "options": [
-          "It forces developers to only use Microsoft models",
-          "It provides a vendor-agnostic standard abstraction layer (IChatClient, IEmbeddingGenerator) across all AI providers",
-          "It slows down network calls",
-          "It replaces Roslyn"
-        ],
-        "correctAnswerIndex": 1,
-        "explanation": "Microsoft.Extensions.AI creates unified interfaces so developers can switch between OpenAI, Azure, Anthropic, and Ollama without rewriting code."
-      }
-    ],
-    "flashcards": [
-      {
-        "id": "ts_ch22_f1",
-        "front": "What is Retrieval-Augmented Generation (RAG)?",
-        "back": "A pattern where relevant domain documents are retrieved from a vector database using embeddings and injected into the LLM prompt for grounded, hallucination-free answers.",
-        "category": "AI / ML"
-      }
-    ],
-    "dragDropChallenges": [
-      {
-        "id": "ts_ch22_c1",
-        "title": "Build an AI Function Tool",
-        "description": "Assemble C# code to create an AI-callable tool.",
-        "targetSnippet": "static string GetPrice(string sku) => \"$49.99\";\nvar tool = AIFunctionFactory.Create(GetPrice, \"GetPrice\", \"Fetch product price by SKU\");\nConsole.WriteLine($\"Tool Registered: {tool.Metadata.Name}\");",
-        "availableBlocks": [
-          {
-            "id": "b1",
-            "content": "static string GetPrice(string sku) => \"$49.99\";",
-            "correctOrder": 1
-          },
-          {
-            "id": "b2",
-            "content": "var tool = AIFunctionFactory.Create(GetPrice, \"GetPrice\", \"Fetch product price by SKU\");",
-            "correctOrder": 2
-          },
-          {
-            "id": "b3",
-            "content": "Console.WriteLine($\"Tool Registered: {tool.Metadata.Name}\");",
-            "correctOrder": 3
-          }
-        ],
-        "hint": "Declare C# method -> wrap with AIFunctionFactory -> print tool metadata."
-      }
-    ],
-    "cheatsheet": {
-      "moduleId": "ts_ch22",
-      "title": "TS Chapter 22: AI & ML with .NET Cheatsheet",
-      "summary": "Microsoft.Extensions.AI, Semantic Kernel, and Embeddings.",
-      "keyConcepts": [
-        "IChatClient: client.GetResponseAsync(\"prompt\");",
-        "Streaming: await foreach (var chunk in client.GetStreamingResponseAsync(\"prompt\"))",
-        "Embeddings: generator.GenerateEmbeddingVectorAsync(\"text\");"
-      ],
-      "codeSnippets": [
-        "builder.Services.AddChatClient(new OllamaChatClient(\"llama3\"));"
-      ]
-    }
-  },
-  {
-    "id": "ts_ch23",
-    "title": "TS 23: Step-by-Step Azure Cloud Deployment & Infrastructure",
-    "description": "Complete step-by-step cloud deployment to Azure Container Apps (ACA), App Service, Azure Key Vault with Managed Identity, and Bicep Infrastructure-as-Code.",
-    "icon": "Cloud",
-    "category": "Cloud & DevOps",
-    "estimatedMinutes": 60,
-    "order": 38,
-    "difficulty": "Intermediate",
-    "lessons": [
-      {
-        "id": "ts_ch23_less1",
-        "moduleId": "ts_ch23",
-        "title": "Deploying .NET 9 to Azure Container Apps (ACA) Step-by-Step",
-        "summary": "Step-by-step guide to provisioning Azure Container Registry (ACR), Azure Container Apps Environment, custom domains, and automatic KEDA scaling.",
-        "order": 1,
-        "beginnerAnalogy": "Azure Container Apps is like a smart parking garage for your microservices: it gives each container its own secure bay, automatically assigns traffic lanes, and scales from 0 to 50 cars instantly during rush hour!",
-        "memoryTrick": "G-R-E-A: Resource Group -> Registry (ACR) -> Environment (ACA) -> App with zero-downtime ingress.",
-        "blackAndWhiteDiagramSvg": "<svg viewBox=\"0 0 600 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"20\" width=\"560\" height=\"140\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2\"/><text x=\"40\" y=\"45\" font-family=\"monospace\" font-weight=\"bold\">Step-by-Step Azure Cloud Deployment</text><text x=\"40\" y=\"75\" font-family=\"monospace\" font-size=\"11\">1. az group create -n rg-dotnetlab -l eastus</text><text x=\"40\" y=\"100\" font-family=\"monospace\" font-size=\"11\">2. az acr build --registry crdotnetlab --image api:1.0 .</text><text x=\"40\" y=\"125\" font-family=\"monospace\" font-size=\"11\">3. az containerapp create -n api -g rg-dotnetlab --environment cae-dotnetlab --image crdotnetlab.azurecr.io/api:1.0 --target-port 8080 --ingress external</text></svg>",
-        "starterCode": "// TS Chapter 23: Azure Deployment Pipeline & CLI Commands\nvar azureSteps = new[]\n{\n    new { Step = \"Step 1\", Cmd = \"az login\", Desc = \"Authenticate Azure CLI session with Microsoft Entra ID\" },\n    new { Step = \"Step 2\", Cmd = \"az group create --name rg-learnlab-prod --location eastus\", Desc = \"Create Resource Group\" },\n    new { Step = \"Step 3\", Cmd = \"az acr create --name crlearnlab --sku Basic --admin-enabled true\", Desc = \"Provision Azure Container Registry\" },\n    new { Step = \"Step 4\", Cmd = \"az containerapp env create --name cae-learnlab --resource-group rg-learnlab-prod\", Desc = \"Create ACA Managed Environment\" },\n    new { Step = \"Step 5\", Cmd = \"az containerapp create --name web-api --resource-group rg-learnlab-prod --environment cae-learnlab --image crlearnlab.azurecr.io/webapi:v1 --target-port 8080 --ingress external --min-replicas 1 --max-replicas 10\", Desc = \"Deploy .NET 9 Web API with KEDA Autoscaling\" }\n};\n\nConsole.WriteLine(\"=== Step-by-Step Azure Cloud Deployment Guide ===\");\nforeach (var s in azureSteps)\n{\n    Console.WriteLine($\"\n[{s.Step}] {s.Desc}\");\n    Console.WriteLine($\"$ {s.Cmd}\");\n}\n\nConsole.WriteLine(\"\nDeployment Status: 200 OK -> Live URL: https://web-api.wonderfulsea-123.eastus.azurecontainerapps.io\");\n",
-        "explanationSteps": [
-          "1. Azure CLI Authentication: Log in securely using modern Entra ID device login.",
-          "2. Zero-Secret Managed Identity: Connect App to Azure SQL and Key Vault using DefaultAzureCredential without database passwords in code.",
-          "3. KEDA Autoscaling: Automatically scale container replicas between 0 and 10 based on incoming HTTP requests or message queue depth."
-        ]
-      }
-    ],
-    "quizzes": [
-      {
-        "id": "ts_ch23_q1",
-        "questionText": "What is the recommended pattern to connect a .NET Azure application to Azure SQL without hardcoding passwords?",
-        "options": [
-          "Storing passwords in public GitHub repositories",
-          "Azure Managed Identity with 'DefaultAzureCredential' from Azure.Identity",
-          "Disabling database authentication",
-          "Hardcoding connection strings in appsettings.json"
-        ],
-        "correctAnswerIndex": 1,
-        "explanation": "Managed Identity issues temporary OAuth tokens automatically, completely eliminating hardcoded secrets and connection string leaks."
-      }
-    ],
-    "flashcards": [
-      {
-        "id": "ts_ch23_f1",
-        "front": "What is Azure Bicep?",
-        "back": "A domain-specific language (DSL) that uses declarative syntax to deploy and manage Azure cloud resources with clean, readable code.",
-        "category": "Cloud / IaC"
-      }
-    ],
-    "dragDropChallenges": [
-      {
-        "id": "ts_ch23_c1",
-        "title": "Configure DefaultAzureCredential",
-        "description": "Assemble zero-secret Azure SQL connection.",
-        "targetSnippet": "var credential = new Azure.Identity.DefaultAzureCredential();\nvar token = await credential.GetTokenAsync(\n  new Azure.Core.TokenRequestContext([\"https://database.windows.net/.default\"])\n);\nConsole.WriteLine(\"Acquired Entra ID Token!\");",
-        "availableBlocks": [
-          {
-            "id": "b1",
-            "content": "var credential = new Azure.Identity.DefaultAzureCredential();",
-            "correctOrder": 1
-          },
-          {
-            "id": "b2",
-            "content": "var token = await credential.GetTokenAsync(",
-            "correctOrder": 2
-          },
-          {
-            "id": "b3",
-            "content": "  new Azure.Core.TokenRequestContext([\"https://database.windows.net/.default\"])\n);",
-            "correctOrder": 3
-          },
-          {
-            "id": "b4",
-            "content": "Console.WriteLine(\"Acquired Entra ID Token!\");",
-            "correctOrder": 4
-          }
-        ],
-        "hint": "Create credential -> request Azure SQL token -> print success."
-      }
-    ],
-    "cheatsheet": {
-      "moduleId": "ts_ch23",
-      "title": "TS Chapter 23: Azure Deployment Cheatsheet",
-      "summary": "Azure CLI, Container Apps, and Bicep commands.",
-      "keyConcepts": [
-        "Deploy ACA: az containerapp up --name myapp --source .",
-        "Managed Identity: new DefaultAzureCredential()",
-        "Bicep deploy: az deployment group create -g rg-prod -f main.bicep"
-      ],
-      "codeSnippets": [
-        "builder.Configuration.AddAzureKeyVault(new Uri(\"https://myvault.vault.azure.net/\"), new DefaultAzureCredential());"
-      ]
-    }
   }
 ];
 
 export const initialModulesData: CourseModule[] = [
-  ...(beginnerPath as CourseModule[]),
   ...existingModulesData,
 ].sort((a, b) => a.order - b.order);
 
